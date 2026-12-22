@@ -65,7 +65,7 @@ anthropic = Anthropic()
 def generate_training_examples(
     seed_examples: list[dict],
     n_generate: int = 1000,
-    model: str = "gpt-4o",
+    model: str = "gpt-6.1-terra",
 ) -> list[dict]:
     """
     Self-instruct style: use a strong model to generate training data
@@ -80,7 +80,7 @@ Return ONLY valid JSON with keys: instruction, input, output"""
 
     for seed in seed_examples[:min(len(seed_examples), n_generate // len(seed_examples) + 1)]:
         for _ in range(n_generate // len(seed_examples)):
-            response = client.chat.completions.create(
+            response = client.chat.completions.create(reasoning_effort='none',
                 model=model,
                 messages=[
                     {"role": "system", "content": SYSTEM_PROMPT},
@@ -114,8 +114,8 @@ Return JSON: {"score": <1-5>, "reason": "<brief reason>"}"""
     high_quality = []
 
     for example in examples:
-        response = client.chat.completions.create(
-            model="gpt-4o-mini",
+        response = client.chat.completions.create(reasoning_effort='none',
+            model="gpt-6-luna",
             messages=[
                 {"role": "system", "content": JUDGE_PROMPT},
                 {"role": "user", "content": json.dumps(example)}
@@ -149,7 +149,7 @@ def to_openai_format(examples: list[dict], output_file: str):
 # Fine-tune via OpenAI API
 def finetune_openai_model(
     training_file: str,
-    base_model: str = "gpt-4o-mini-2024-07-18",
+    base_model: str = "gpt-6-luna",  # must be a model OpenAI currently lists as fine-tunable; check before running
     n_epochs: int = 3,
     hyperparameters: dict | None = None,
 ):
@@ -254,7 +254,7 @@ tools = [web_search, arxiv_search, write_to_file]
 tool_node = ToolNode(tools)
 
 # ── LLM with tools ───────────────────────────────────────────
-llm = ChatOpenAI(model="gpt-4o", temperature=0)
+llm = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none", temperature=0)
 llm_with_tools = llm.bind_tools(tools)
 
 # ── Agent nodes ───────────────────────────────────────────────
@@ -361,7 +361,7 @@ from crewai import Agent, Task, Crew, Process
 from crewai_tools import SerperDevTool, WebsiteSearchTool
 from langchain_openai import ChatOpenAI
 
-llm = ChatOpenAI(model="gpt-4o", temperature=0.1)
+llm = ChatOpenAI(model="gpt-6.1-terra", reasoning_effort="none", temperature=0.1)
 
 # ── Define specialized agents ─────────────────────────────────
 researcher = Agent(
@@ -536,8 +536,8 @@ def safe_classify_review(review_text: str) -> dict:
             return {"error": "Potential prompt injection detected", "blocked": True}
 
     # 4. Call LLM with structured output
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
+    response = client.chat.completions.create(reasoning_effort='none',
+        model="gpt-6-luna",
         response_format={"type": "json_object"},
         messages=[
             {
@@ -589,7 +589,7 @@ def moderate_content(text: str, use_openai_moderation: bool = True) -> dict:
 class SafeLLMClient:
     """LLM client with input/output safety checks."""
 
-    def __init__(self, model: str = "gpt-4o"):
+    def __init__(self, model: str = "gpt-6.1-terra"):
         from openai import OpenAI
         self.client = OpenAI()
         self.model = model
@@ -615,14 +615,14 @@ class SafeLLMClient:
         # LLM call with retry
         for attempt in range(max_retries):
             try:
-                response = self.client.chat.completions.create(
+                response = self.client.chat.completions.create(reasoning_effort='none',
                     model=self.model,
                     messages=[
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": clean_input}
                     ],
                     temperature=0.7,
-                    max_tokens=2048,
+                    max_completion_tokens=2048,
                 )
                 output = response.choices[0].message.content
 
@@ -677,8 +677,8 @@ def detect_prompt_injection(user_input: str, llm_judge: bool = True) -> dict:
         from openai import OpenAI
         client = OpenAI()
 
-        response = client.chat.completions.create(
-            model="gpt-4o-mini",
+        response = client.chat.completions.create(reasoning_effort='none',
+            model="gpt-6-luna",
             messages=[
                 {
                     "role": "system",
@@ -729,7 +729,7 @@ class GraphRAGBuilder:
     """
 
     def __init__(self):
-        self.llm = ChatOpenAI(model="gpt-4o", temperature=0)
+        self.llm = ChatOpenAI(model="gpt-6.1-terra", reasoning_effort="none", temperature=0)
         self.embeddings = OpenAIEmbeddings()
         self.graph = nx.DiGraph()
         self.node_embeddings = {}
@@ -858,7 +858,7 @@ client = AsyncAnthropic()
 async def stream_claude_response(messages: list[dict], system: str = ""):
     """Stream Claude's response token by token."""
     async with client.messages.stream(
-        model="claude-opus-4-6",
+        model="claude-opus-5-6",
         max_tokens=2048,
         system=system,
         messages=messages,

@@ -179,8 +179,8 @@ cascade_pipeline = [
 
 | Service | Use |
 |---------|-----|
-| **Bedrock Claude Opus 4.7** | SynthesisAgent Bayesian reasoning narrative (complex multi-step analysis) |
-| **Bedrock Claude Sonnet 4.6** | Institution agents: interpret model output and formulate uncertainty bounds |
+| **Bedrock Claude Opus 5.6** | SynthesisAgent Bayesian reasoning narrative (complex multi-step analysis) |
+| **Bedrock Claude Sonnet 5.6** | Institution agents: interpret model output and formulate uncertainty bounds |
 | **Bedrock Guardrails** | Prevent any agent from leaking raw institutional data |
 | **Lambda + EventBridge** | Monthly trigger for institution agent updates (sleep-time consolidation) |
 | **Step Functions** | Orchestrate EVINCE debate rounds with timeout and escalation |

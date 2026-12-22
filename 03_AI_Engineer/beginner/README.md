@@ -54,8 +54,11 @@ The context window is how much text the model can "see" at once:
 ```
 GPT-3.5-turbo:  16K tokens  (~12,000 words)
 GPT-4o:         128K tokens (~96,000 words) — most books fit!
-Claude Sonnet:  200K tokens (~150,000 words)
-Gemini 1.5 Pro: 1M tokens   (~750,000 words)
+
+# Current generation (December 2026) — 1M tokens is now the standard tier:
+Claude 5 family (Fable/Opus/Sonnet/Haiku): 1M tokens
+GPT-6 family (Astra/Sol/Terra/Luna):       ~1.05M tokens
+Gemini 4 family (Carbon/Neon/Helium):      1M tokens
 ```
 
 **Implication:** For RAG systems, you need to fit retrieved documents + question + conversation history within this limit.
@@ -102,25 +105,26 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 # ============================================
 # Basic completion
 # ============================================
-response = client.chat.completions.create(
-    model="gpt-4o",
+response = client.chat.completions.create(reasoning_effort='none',
+    model="gpt-6.1-terra",
     messages=[
         {"role": "system", "content": "You are a helpful data science tutor."},
         {"role": "user", "content": "Explain overfitting in simple terms."}
     ],
     temperature=0.7,
-    max_tokens=500,
+    max_completion_tokens=500,
 )
 
 print(response.choices[0].message.content)
 print(f"\nTokens used: {response.usage.total_tokens}")
-print(f"Cost estimate: ${response.usage.total_tokens * 0.000005:.6f}")
+cost = (response.usage.prompt_tokens * 1.00 + response.usage.completion_tokens * 5.00) / 1_000_000  # gpt-6.1-terra: $1 in / $5 out per MTok
+print(f"Cost estimate: ${cost:.6f}")
 
 # ============================================
 # Streaming (word-by-word output like ChatGPT)
 # ============================================
-stream = client.chat.completions.create(
-    model="gpt-4o",
+stream = client.chat.completions.create(reasoning_effort='none',
+    model="gpt-6.1-terra",
     messages=[{"role": "user", "content": "Write a haiku about machine learning."}],
     stream=True,
 )
@@ -134,8 +138,8 @@ print()  # Newline at the end
 # ============================================
 import json
 
-response = client.chat.completions.create(
-    model="gpt-4o",
+response = client.chat.completions.create(reasoning_effort='none',
+    model="gpt-6.1-terra",
     response_format={"type": "json_object"},
     messages=[
         {"role": "system", "content": "Return JSON only."},
@@ -158,8 +162,8 @@ print(json.dumps(analysis, indent=2))
 # ============================================
 # Vision: Analyze an image
 # ============================================
-response = client.chat.completions.create(
-    model="gpt-4o",
+response = client.chat.completions.create(reasoning_effort='none',
+    model="gpt-6.1-terra",
     messages=[{
         "role": "user",
         "content": [
@@ -185,18 +189,18 @@ client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
 # Basic message
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     system="You are an expert Python programmer. Give concise, practical advice.",
     messages=[
         {"role": "user", "content": "What are the top 5 Python performance tips?"}
     ]
 )
-print(message.content[0].text)
+print(next(b.text for b in message.content if b.type == 'text'))
 
 # Streaming
 with client.messages.stream(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5-6",
     max_tokens=500,
     messages=[{"role": "user", "content": "Explain RAG in 5 sentences."}]
 ) as stream:
@@ -209,12 +213,12 @@ conversation = []
 def chat(user_message, system="You are a helpful assistant."):
     conversation.append({"role": "user", "content": user_message})
     response = client.messages.create(
-        model="claude-sonnet-4-6",
+        model="claude-sonnet-5-6",
         max_tokens=1024,
         system=system,
         messages=conversation
     )
-    assistant_message = response.content[0].text
+    assistant_message = next(b.text for b in response.content if b.type == 'text')
     conversation.append({"role": "assistant", "content": assistant_message})
     return assistant_message
 
@@ -232,13 +236,13 @@ def estimate_tokens(text):
     """Rough estimate: 1 token ≈ 4 characters"""
     return len(text) // 4
 
-def estimate_cost(input_text, output_tokens=500, model="gpt-4o"):
+def estimate_cost(input_text, output_tokens=500, model="gpt-6.1-terra"):
     """Estimate API cost in USD."""
     costs = {
-        "gpt-4o": {"input": 0.005, "output": 0.015},       # per 1K tokens
-        "gpt-4o-mini": {"input": 0.00015, "output": 0.0006},
-        "claude-sonnet-4-6": {"input": 0.003, "output": 0.015},
-        "claude-haiku": {"input": 0.00025, "output": 0.00125},
+        "gpt-6.1-terra": {"input": 0.001, "output": 0.005},       # per 1K tokens
+        "gpt-6-luna": {"input": 0.0001, "output": 0.0005},
+        "claude-sonnet-5-6": {"input": 0.002, "output": 0.010},
+        "claude-haiku-5-5": {"input": 0.0001, "output": 0.0005},
     }
     if model not in costs:
         return "Unknown model"
@@ -254,7 +258,7 @@ def estimate_cost(input_text, output_tokens=500, model="gpt-4o"):
         "total_cost": f"${input_cost + output_cost:.6f}"
     }
 
-print(estimate_cost("Explain quantum computing in detail" * 100, model="gpt-4o"))
+print(estimate_cost("Explain quantum computing in detail" * 100, model="gpt-6.1-terra"))
 ```
 
 ---
@@ -300,11 +304,11 @@ Now classify:
 Review: "Shipping was slower than expected but the product quality is excellent."
 Sentiment:"""
 
-response = client.chat.completions.create(
-    model="gpt-4o",
+response = client.chat.completions.create(reasoning_effort='none',
+    model="gpt-6.1-terra",
     messages=[{"role": "user", "content": few_shot_prompt}],
     temperature=0,  # Zero temp for classification tasks
-    max_tokens=20
+    max_completion_tokens=20
 )
 print(response.choices[0].message.content)  # → POSITIVE
 ```
@@ -322,8 +326,8 @@ How much does the ball cost?
 Let's think step by step:
 """
 
-response = client.chat.completions.create(
-    model="gpt-4o",
+response = client.chat.completions.create(reasoning_effort='none',
+    model="gpt-6.1-terra",
     messages=[{"role": "user", "content": cot_prompt}],
     temperature=0
 )
@@ -363,8 +367,8 @@ def get_user_data(user_id):
     return {"id": user_id, "password": password}
 """
 
-response = client.chat.completions.create(
-    model="gpt-4o",
+response = client.chat.completions.create(reasoning_effort='none',
+    model="gpt-6.1-terra",
     messages=[
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": f"Review this code:\n\n```python\n{code_to_review}\n```"}
@@ -413,8 +417,8 @@ Requirements:
 Perks: unlimited PTO, flexible remote, weekly team lunches
 """
 
-response = client.chat.completions.create(
-    model="gpt-4o",
+response = client.chat.completions.create(reasoning_effort='none',
+    model="gpt-6.1-terra",
     response_format={"type": "json_object"},
     messages=[
         {"role": "system", "content": f"Analyze job postings. Return JSON matching this schema: {JobAnalysis.model_json_schema()}"},
@@ -479,7 +483,7 @@ class ConversationMemory:
 class AIAssistant:
     """A configurable AI assistant with persistent memory."""
 
-    def __init__(self, name: str = "Assistant", model: str = "gpt-4o-mini",
+    def __init__(self, name: str = "Assistant", model: str = "gpt-6-luna",
                  system_prompt: str = None):
         self.name = name
         self.model = model
@@ -490,14 +494,14 @@ class AIAssistant:
     def chat(self, user_input: str) -> str:
         self.memory.add_user_message(user_input)
 
-        response = client.chat.completions.create(
+        response = client.chat.completions.create(reasoning_effort='none',
             model=self.model,
             messages=[
                 {"role": "system", "content": self.memory.system_prompt},
                 *self.memory.get_messages()
             ],
             temperature=0.7,
-            max_tokens=1000,
+            max_completion_tokens=1000,
         )
 
         reply = response.choices[0].message.content
@@ -529,7 +533,7 @@ class AIAssistant:
 # Create a specialized assistant
 ds_tutor = AIAssistant(
     name="DataSciBot",
-    model="gpt-4o-mini",  # Cheaper for practice
+    model="gpt-6-luna",  # Cheaper for practice
     system_prompt="""You are DataSciBot, an expert data science tutor.
     Your teaching style:
     - Use concrete, real-world examples
@@ -633,7 +637,7 @@ print("Vector store created!")
 # ============================================
 # Step 4: Build the RAG chain
 # ============================================
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none", temperature=0)
 
 # Custom prompt to prevent hallucinations
 prompt_template = """You are a helpful assistant. Answer the question based ONLY
@@ -710,7 +714,7 @@ st.markdown("*Your personalized data science tutor*")
 # ============================================
 with st.sidebar:
     st.header("⚙️ Settings")
-    model = st.selectbox("Model", ["gpt-4o-mini", "gpt-4o"])
+    model = st.selectbox("Model", ["gpt-6-luna", "gpt-6.1-terra"])
     temperature = st.slider("Creativity", 0.0, 1.0, 0.7)
     subject = st.selectbox("Subject", [
         "Data Science", "Machine Learning", "Python",
@@ -741,7 +745,7 @@ if prompt := st.chat_input("Ask me anything about data science..."):
     # Generate AI response
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
-            stream = client.chat.completions.create(
+            stream = client.chat.completions.create(reasoning_effort='none',
                 model=model,
                 messages=[
                     {"role": "system", "content": f"""

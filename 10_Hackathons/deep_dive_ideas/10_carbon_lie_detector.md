@@ -220,9 +220,9 @@ def get_industry_benchmarks(naics_code: str) -> dict:
 
 | Service | Use |
 |---------|-----|
-| **Bedrock Claude Opus 4.7** | GreenwashScorer audit narrative (detailed, legally precise language) |
-| **Bedrock Claude Sonnet 4.6** | ClaimParser: extract structured commitments from ESG reports |
-| **Bedrock Claude Haiku 4.5** | Bulk satellite divergence classification |
+| **Bedrock Claude Opus 5.6** | GreenwashScorer audit narrative (detailed, legally precise language) |
+| **Bedrock Claude Sonnet 5.6** | ClaimParser: extract structured commitments from ESG reports |
+| **Bedrock Claude Haiku 5.5** | Bulk satellite divergence classification |
 | **S3** | TROPOMI satellite data archive (NetCDF format) |
 | **Lambda** | ColPali preprocessing: NetCDF → RGB visualization for indexing |
 | **Bedrock Knowledge Bases** | IPCC AR6 + Ecoinvent managed RAG with MongoDB connector |

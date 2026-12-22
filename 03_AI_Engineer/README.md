@@ -2,7 +2,11 @@
 
 > **"Build intelligent products that millions of people use every day."**
 
-AI Engineers build AI-powered applications and systems using Large Language Models (LLMs) and other foundation models. This is the fastest-growing engineering specialty in 2024-2025, and the barrier to entry is lower than you might think.
+AI Engineers build AI-powered applications and systems using Large Language Models (LLMs) and other foundation models. This is the fastest-growing engineering specialty of 2024–2026, and the barrier to entry is lower than you might think.
+
+---
+
+> **Model IDs (updated 22 December 2026):** Examples in this track use current model IDs — Claude 5 (`claude-sonnet-5-6`, `claude-haiku-5-5`, …) and GPT-6 (`gpt-6-luna`, `gpt-6.1-terra`). OpenAI Chat Completions calls pass `reasoning_effort='none'` so that `temperature` and tool calling keep behaving the way the lessons describe. The OpenAI changes follow OpenAI's published migration guidance but **were not executed against the live API** — if a cell fails, start with the [migration guides](../11_Recent_Topics/migration_guides/README.md) and please open an issue.
 
 ---
 
@@ -52,7 +56,7 @@ PHASE 4: Expert (Ongoing)
 | Category | Skills |
 |----------|--------|
 | LLM APIs | OpenAI, Anthropic Claude, Google Gemini, Mistral, open-source |
-| Frameworks | LangChain, LlamaIndex, AutoGen, CrewAI |
+| Frameworks | LangChain / LangGraph 1.x, LlamaIndex, CrewAI, vendor agent SDKs (Claude Agent SDK, OpenAI Agents SDK, Google ADK) |
 | Vector Databases | Chroma, Pinecone, Weaviate, Qdrant, pgvector |
 | Embeddings | OpenAI Embeddings, SentenceTransformers |
 | Prompt Engineering | Zero-shot, few-shot, CoT, ReAct, meta-prompting |
@@ -119,6 +123,7 @@ PHASE 4: Expert (Ongoing)
 | 10-12 | AI Ethics, Safety & Guardrails | [Ethics & Safety Guide](advanced/03_safety_guardrails.ipynb) | Implement a responsible AI toolkit (bias detection, guardrails) |
 | 13-15 | GraphRAG & Knowledge Graphs | [GraphRAG Guide](advanced/05_graphrag.ipynb) | Knowledge graph RAG |
 | 16-18 | Custom LLM Evaluation | [Advanced Evals](advanced/06_advanced_evals.ipynb) | Custom eval framework |
+| 18 | Reasoning Control and Model Migration | [Adaptive Thinking and Effort](advanced/08_adaptive_thinking_and_effort.ipynb) · [Migration Regression Lab](../05_Hands_On_Labs/notebooks/21_model_migration_regression_eval.ipynb) | Effort router + release gate |
 | 19-21 | AI Product Case Studies | Case Studies (find and analyze 3 public post-mortems) | Analyze + present |
 
 **[→ Start Advanced Phase](advanced/)**
@@ -141,7 +146,7 @@ PHASE 4: Expert (Ongoing)
 
 ### Advanced Projects
 - [ ] Fine-tuned LLM for a specific domain (legal, medical, etc.)
-- [ ] Multi-agent research system (AutoGen / CrewAI)
+- [ ] Multi-agent research system (LangGraph / CrewAI / a vendor agent SDK)
 - [ ] AI-powered SaaS product (idea → full product)
 - [ ] Custom Evaluation Framework for LLM outputs
 
@@ -240,7 +245,8 @@ Thought → Action → Observation → Thought → ... → Final Answer
 - IBM AI Engineering Professional Certificate (Coursera) — RAG, agents, LangChain end-to-end
 - IBM RAG and Agentic AI Professional Certificate (Coursera)
 - AWS Certified AI Practitioner
-- Microsoft Certified: Azure AI Engineer Associate
+- AWS Certified Machine Learning Engineer — Associate (if you deploy on AWS)
+- ~~Microsoft Certified: Azure AI Engineer Associate (AI-102)~~ — **retired**; check [Microsoft Learn credentials](https://learn.microsoft.com/en-us/credentials/) for the current AI engineering exam before you book anything
 
 ### Essential Reading (Free)
 | Resource | Link |

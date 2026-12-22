@@ -122,11 +122,11 @@ def judge_response(question: str, context: str, response: str) -> dict:
         question=question, context=context, response=response
     )
     result = client.messages.create(
-        model="claude-sonnet-4-6",
+        model="claude-sonnet-5-6",
         max_tokens=500,
         messages=[{"role": "user", "content": prompt}],
     )
-    return json.loads(result.content[0].text)
+    return json.loads(next(b.text for b in result.content if b.type == 'text'))
 
 # Example usage
 scores = judge_response(

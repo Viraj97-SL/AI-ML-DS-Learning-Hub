@@ -154,8 +154,8 @@ client = OpenAI()
 
 complaint = "I ordered the blue shirt 3 weeks ago and it still hasn't arrived. The tracking says it's been in Memphis for 10 days. I'm very frustrated!"
 
-response = client.chat.completions.create(
-    model="gpt-4o",
+response = client.chat.completions.create(reasoning_effort='none',
+    model="gpt-6.1-terra",
     response_format={"type": "json_object"},
     messages=[
         {"role": "system", "content": "You are a customer service specialist. Return JSON only."},
@@ -214,15 +214,15 @@ def answer_question(question: str, vectorstore, k: int = 4) -> str:
 
     # Generate answer
     client = OpenAI()
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
+    response = client.chat.completions.create(reasoning_effort='none',
+        model="gpt-6-luna",
         messages=[
             {"role": "system", "content": "Answer based only on the provided context. "
              "If unsure, say 'I don't know based on the available documents.'"},
             {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"}
         ],
         temperature=0,
-        max_tokens=500,
+        max_completion_tokens=500,
     )
     return response.choices[0].message.content
 
@@ -344,6 +344,68 @@ Anti-hallucination measures:
 ## Context Engineering (2026)
 
 Interviewers increasingly distinguish **context engineering** from prompt engineering: prompt engineering is about wording a single instruction well; context engineering is about deciding *what information the model sees at all* — what to retrieve, what to summarize, what to drop, and how to structure it within the context window as a task gets longer or more agentic. Expect questions on: managing context window budget across multi-turn/multi-tool sessions, when to summarize vs. truncate vs. retrieve-on-demand, and how context rot (irrelevant/stale content crowding out the signal) degrades agent performance over long sessions.
+
+---
+
+## What Changed in Late 2026 (Expect Questions)
+
+Interviewers use recent shifts to check whether you actually build with current systems or learned from a two-year-old tutorial.
+
+**Q11: Your service sets `temperature=0` everywhere for reproducibility. After a model upgrade the API starts returning 400 errors. What happened and what do you do?**
+
+> Current reasoning-first models reject or ignore sampling parameters (`temperature`, `top_p`, `top_k`).
+>
+> - `temperature=0` never gave true determinism anyway — it reduced variance
+> - Get reliability from **structured outputs** (schema-constrained responses), not from sampling knobs
+> - Control cost and depth with the **effort** level instead
+> - Make "the same input gives an acceptable output" a property you **measure with an eval suite**, not one you assume from a parameter
+
+**Q12: The model you depend on has a shutdown date three weeks away. Walk me through the migration.**
+
+> This is now a routine operational task, and the answer is a process, not a find-and-replace.
+>
+> 1. **Inventory** every call site and the parameters each one sends (the provider's usage export helps)
+> 2. **Read the migration guide** for behaviour changes — e.g. thinking on by default, removed parameters, a different recommended endpoint
+> 3. **Run your regression eval** on old vs. new model before switching anything
+> 4. **Re-tune prompts and effort**, because newer models often need *less* scaffolding and over-prompting can hurt
+> 5. **Roll out behind a flag**, watch cost, latency and quality, then remove the old path
+> 6. **Prevent the next fire drill**: pin model IDs in config, not in code, and track vendor deprecation pages
+
+**Q13: What changed in the 2026 MCP specification, and why does it matter operationally?**
+
+> The `2026-07-28` spec made the protocol core **stateless**: no `initialize` handshake and no session header, with each request carrying its protocol version and an optional `server/discover` call.
+>
+> - An MCP server becomes an ordinary HTTP service: it scales horizontally behind a plain load balancer and runs on serverless platforms
+> - Requests carry routing headers, so gateways can route and cache without parsing bodies
+> - Long-running work moved to a **Tasks extension**; server-initiated requests became multi-round-trip results
+> - Servers that relied on session identifiers need migration work
+
+**Q14: With 1M-token context windows, is RAG dead?**
+
+> No — but "retrieve by default" is no longer the right starting assumption.
+>
+> - **Load it all** when the corpus is small, stable and you can cache the prefix
+> - **Retrieve** when the corpus exceeds the window, changes often, needs per-user access control, or when cost at volume matters
+> - Long context still suffers **context rot**: relevant facts buried in irrelevant text get used less reliably
+> - The modern pattern is **agentic retrieval** — the model decides when and what to search — rather than one fixed retrieval step
+
+**Q15: A model scores near the top of a public coding benchmark. How much does that tell you?**
+
+> Less than it used to.
+>
+> - Widely used benchmarks have **saturated** and suffer from contamination and flawed tests; some labs have stopped reporting them
+> - Evaluation outcomes can be **artifacts of design choices** — prompt format, sampling, how ties are scored
+> - A benchmark measures the benchmark's tasks. Build a **task-specific eval set from your own traffic**, with clear pass/fail criteria, and treat it as a first-class artifact
+> - Report variance across runs, not a single number
+
+**Q16: Reasoning effort vs. a bigger model — how do you choose?**
+
+> Treat them as two separate dials.
+>
+> - **Raise effort first** when a task needs more careful multi-step work; it is usually cheaper than moving up a tier
+> - **Move up a tier** when your evals show the smaller model failing even at high effort
+> - **Lower effort** for classification, extraction and routing, where extra thinking adds latency without adding accuracy
+> - Remember that thinking tokens are billed as output and count against the output limit
 
 ---
 

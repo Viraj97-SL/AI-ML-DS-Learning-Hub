@@ -46,7 +46,7 @@ from langchain.chains import ConversationalRetrievalChain
 from langchain.memory import ConversationBufferMemory
 
 print("All imports successful.")
-print(f"LangChain ready | Model: gpt-4o-mini | Embeddings: text-embedding-3-small")
+print(f"LangChain ready | Model: gpt-6-luna | Embeddings: text-embedding-3-small")
 ```
 
 ### Step 2: Document Ingestion and Chunking
@@ -134,11 +134,11 @@ def save_and_load_store(vector_store: FAISS, path: str = "./faiss_index") -> FAI
 ```python
 def build_qa_chain(
     vector_store: FAISS,
-    model_name: str = "gpt-4o-mini",
+    model_name: str = "gpt-6-luna",
     top_k: int = 4,
 ) -> ConversationalRetrievalChain:
     """Create a conversational RAG chain with memory."""
-    llm = ChatOpenAI(model=model_name, temperature=0)
+    llm = ChatOpenAI(model=model_name, reasoning_effort="none", temperature=0)
 
     retriever = vector_store.as_retriever(
         search_type="mmr",              # Maximal Marginal Relevance for diversity

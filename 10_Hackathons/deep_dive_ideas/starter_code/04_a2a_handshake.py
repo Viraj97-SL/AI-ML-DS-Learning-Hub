@@ -177,11 +177,11 @@ class SummarizerAgent(A2AAgent):
 
         text = task["payload"].get("text", "")
         response = await anthropic_client.messages.create(
-            model="claude-haiku-4-5-20251001",
+            model="claude-haiku-5-5",
             max_tokens=512,
             messages=[{"role": "user", "content": f"Summarize in 3 bullet points:\n\n{text}"}]
         )
-        summary = response.content[0].text
+        summary = next(b.text for b in response.content if b.type == 'text')
         self.send_result(task["task_id"], {"summary": summary})
         print(f"[{self.card.name}] Summary completed for task {task['task_id'][:8]}")
 

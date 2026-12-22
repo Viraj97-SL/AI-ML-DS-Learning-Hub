@@ -199,7 +199,7 @@ from langchain.schema.output_parser import StrOutputParser
 # HyDE solution: generate a hypothetical document that ANSWERS the question,
 # then use THAT as the search query (its embedding is closer to real documents)
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none", temperature=0)
 
 hyde_prompt = ChatPromptTemplate.from_template("""
 Write a short, factual paragraph that would appear in a technical document
@@ -242,7 +242,7 @@ from langchain_core.runnables import RunnableParallel, RunnablePassthrough, Runn
 from langchain_community.vectorstores import Chroma
 from langchain_core.messages import HumanMessage, AIMessage
 
-llm = ChatOpenAI(model="gpt-4o-mini")
+llm = ChatOpenAI(model="gpt-6-luna")
 embeddings = OpenAIEmbeddings()
 
 # ── Basic LCEL Chain ─────────────────────────────────────────
@@ -351,7 +351,7 @@ from pydantic import BaseModel, Field
 import datetime
 import requests
 
-llm = ChatOpenAI(model="gpt-4o", temperature=0)
+llm = ChatOpenAI(model="gpt-6.1-terra", reasoning_effort="none", temperature=0)
 
 
 # ── Define Custom Tools ───────────────────────────────────────
@@ -511,8 +511,8 @@ def agent_with_function_calling(user_query: str):
     messages = [{"role": "user", "content": user_query}]
 
     while True:
-        response = client.chat.completions.create(
-            model="gpt-4o",
+        response = client.chat.completions.create(reasoning_effort='none',
+            model="gpt-6-luna",
             messages=messages,
             tools=tools,
             tool_choice="auto"

@@ -100,7 +100,7 @@ def consolidate_to_semantic(agent_id: str) -> int:
     )
 
     response = anthropic_client.messages.create(
-        model="claude-haiku-4-5-20251001",
+        model="claude-haiku-5-5",
         max_tokens=1024,
         messages=[{
             "role": "user",
@@ -112,7 +112,7 @@ def consolidate_to_semantic(agent_id: str) -> int:
     )
 
     import json
-    facts = json.loads(response.content[0].text)
+    facts = json.loads(next(b.text for b in response.content if b.type == 'text'))
     for fact in facts:
         semantic_col.update_one(
             {"agent_id": agent_id, "fact": fact},
@@ -179,13 +179,13 @@ Use this context to inform your response. Be concise."""
     }]
 
     response = anthropic_client.messages.create(
-        model="claude-sonnet-4-6",
+        model="claude-sonnet-5-6",
         max_tokens=2048,
         system=system_prompt,
         messages=messages
     )
 
-    answer = response.content[0].text
+    answer = next(b.text for b in response.content if b.type == 'text')
     new_messages = messages + [{"role": "assistant", "content": answer}]
 
     # Store this interaction as an episode

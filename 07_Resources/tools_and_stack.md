@@ -1,6 +1,8 @@
-# The Modern AI/ML/DS Toolbox (2025)
+# The Modern AI/ML/DS Toolbox (2025–2026)
 
 > The definitive guide to tools you actually use on the job — organized by category and role.
+>
+> For current versions, prices and deprecations (updated December 2026) see [Stack Watch](../11_Recent_Topics/stack_watch.md).
 
 ---
 
@@ -138,9 +140,9 @@
 ### LLM APIs
 | Provider | Models | Notes |
 |----------|--------|-------|
-| **OpenAI** | GPT-4o, GPT-4.1, o3, o4 | Most widely used |
-| **Anthropic** | Claude Sonnet 4.6, Claude Opus 4.6 | Strong reasoning, long context |
-| **Google** | Gemini 2.0, Gemini 2.5 Pro | Strong for multimodal |
+| **OpenAI** | GPT-6 family (Astra, Sol, Terra, Luna) | Most widely used; `gpt-4o` and earlier shut down Jan 2027 |
+| **Anthropic** | Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 | Strong reasoning and coding; 1M-token context |
+| **Google** | Gemini 4 family (Carbon, Neon, Helium), Gemini 3.8 Flash | Strong for multimodal |
 | **Mistral AI** | Mistral Large, Codestral | Good open-source models |
 | **Cohere** | Command R+, Embed | RAG-optimized |
 | **Together AI** | Llama, Mixtral, etc. | Cheap open-source model API |
@@ -151,12 +153,14 @@
 ### LLM Application Frameworks
 | Tool | Use Case |
 |------|----------|
-| **LangChain** | LLM application framework — most popular |
+| **LangChain / LangGraph** (1.x) | LLM application framework and stateful agent runtime — most popular |
 | **LlamaIndex** | Data framework for LLM apps — especially RAG |
-| **AutoGen** | Multi-agent conversational AI (Microsoft) |
+| **Microsoft Agent Framework** | Microsoft's agent framework; successor to AutoGen and Semantic Kernel |
+| **Claude Agent SDK / OpenAI Agents SDK / Google ADK** | Vendor agent SDKs — shortest path if you are committed to one model provider |
+| **MCP** | Model Context Protocol — the standard way to expose tools and data to any agent |
 | **CrewAI** | Role-based multi-agent framework |
 | **Haystack** | Production NLP pipelines |
-| **Semantic Kernel** | LLM orchestration (Microsoft) |
+| **Semantic Kernel** | LLM orchestration (Microsoft) — being folded into Microsoft Agent Framework |
 | **Instructor** | Structured LLM output with Pydantic |
 | **Outlines** | Structured text generation |
 | **DSPy** | Programmatic prompting (Stanford) |

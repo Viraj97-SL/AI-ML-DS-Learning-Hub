@@ -9,7 +9,7 @@
 [![GitHub Actions](https://img.shields.io/github/actions/workflow/status/viraj97-sl/ai-ml-ds-learning-hub/check-links.yml?style=for-the-badge&label=Link+Check)](https://github.com/viraj97-sl/ai-ml-ds-learning-hub/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](CONTRIBUTING.md)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-August%202026-blue.svg?style=for-the-badge)](.)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-December%202026-blue.svg?style=for-the-badge)](.)
 [![Beginner Friendly](https://img.shields.io/badge/Beginner-Friendly-orange.svg?style=for-the-badge)](00_Overview/how_to_use.md)
 
 <br/>
@@ -18,11 +18,30 @@
 
 <br/>
 
-**3 Career Tracks** | **100+ Curated Resources** | **50+ Hands-On Projects** | **100 Hackathon Ideas** | **10 Deep Dive Blueprints** | **12 Paper Digests**
+**3 Career Tracks** | **100+ Curated Resources** | **50+ Hands-On Projects** | **100 Hackathon Ideas** | **10 Deep Dive Blueprints** | **16 Paper Digests** | **3 Migration Guides**
 
 </div>
 
 ---
+
+## What's New (December 2026)
+
+> Every major lab shipped a new model generation in the second half of 2026, and several model IDs used in older tutorials have been shut down. This update brings the hub in line with that.
+
+| Addition | Description |
+|----------|-------------|
+| **December 2026 model landscape** | [Stack Watch](11_Recent_Topics/stack_watch.md) rewritten with the Claude 5, GPT-6 and Gemini 4 families — API IDs, prices and context windows taken from the vendors' own pages. |
+| **Model ID migration table** | [What to change in your code](11_Recent_Topics/stack_watch.md#model-id-migration-table-what-to-change-in-your-code): shutdown dates and replacements for `gpt-4o`, `o3`, Claude 3.x/4.x and Gemini 2.5, plus the API gotchas (adaptive thinking, effort levels, removed `temperature`). |
+| **🆕 Migration Guides (new folder)** | [11_Recent_Topics/migration_guides/](11_Recent_Topics/migration_guides/) — a provider-neutral migration playbook plus step-by-step guides for [OpenAI GPT-4o → GPT-6](11_Recent_Topics/migration_guides/openai_gpt4o_to_gpt6.md), [Claude 3.x/4.x → Claude 5](11_Recent_Topics/migration_guides/claude_4x_to_5x.md) and [Gemini → Gemini 4](11_Recent_Topics/migration_guides/gemini_to_gemini4.md). |
+| **🆕 Timeline: August – December 2026** | [A dated, sourced record](11_Recent_Topics/timeline_2026_h2.md) of every model release, shutdown, protocol and regulatory milestone since the last update, with upcoming deadlines. |
+| **🆕 Two new notebooks** | [Model Migration Regression Testing](05_Hands_On_Labs/notebooks/21_model_migration_regression_eval.ipynb) (golden set, old-vs-new comparison, release gate — runs offline, no API key) and [Adaptive Thinking and Effort Control](03_AI_Engineer/advanced/08_adaptive_thinking_and_effort.ipynb). |
+| **Tutorial code brought forward** | Claude **and OpenAI** examples across the AI Engineer track, labs and mini-projects now use current model IDs (Claude 5, GPT-6), safe response parsing and current prices. OpenAI changes follow the vendor's migration guidance but were not run against the live API — see the note in the [AI Engineer track](03_AI_Engineer/README.md). |
+| **Agent protocols** | [MCP digest](11_Recent_Topics/paper_digests/mcp.md) updated for the stateless `2026-07-28` spec; [A2A digest](11_Recent_Topics/paper_digests/a2a_protocol.md) updated for v1.0 and the Agentic AI Foundation. |
+| **Three new paper digests** | [Agent Memory in Late 2026](11_Recent_Topics/paper_digests/agent_memory_2026.md) (five papers), [Benchmark Saturation](11_Recent_Topics/paper_digests/benchmark_saturation_2026.md) (why coding-agent leaderboards stopped ranking), and [Nemotron-Cascade](11_Recent_Topics/paper_digests/nemotron_cascade.md) — the NeurIPS 2026 Best Paper on cascaded RL for reasoning models — plus the full [NeurIPS 2026 award list](11_Recent_Topics/2025_2026_trends.md). |
+| **Trend Tracker: 31 → 39 topics** | Adaptive thinking and effort, stateless MCP, benchmark saturation, model deprecation as an engineering concern, and an **EU AI Act timeline** reflecting the 2026 deadline changes. |
+| **Framework and library versions** | Agent frameworks (LangGraph/LangChain 1.x, vendor agent SDKs, Microsoft Agent Framework), retrieval, LLMOps and the core data stack (pandas 3, Polars 2, Transformers 5) pinned to December 2026 releases. |
+| **Certifications corrected** | Retired exams flagged across all tracks (AWS ML Specialty, Azure AI-102 and DP-100) with current alternatives. |
+| **AI Engineer interview prep** | Six new [late-2026 questions](06_Interview_Prep/ai_engineer/): model migration, stateless MCP, "is RAG dead with 1M context?", benchmark validity, effort vs. model tier. |
 
 ## What's New (August 2026)
 
@@ -189,9 +208,11 @@ Theory needs practice. We provide comprehensive guides for both competitive ML a
 
 Keep up with the bleeding edge. AI/ML moves fast, and this section tracks what is actually viable for production vs. what is still in the lab.
 
-- **[2025–2026 Trend Tracker](11_Recent_Topics/2025_2026_trends.md)** - Emerging paradigms like Reasoning Models (o1, DeepSeek-R1), SLMs, and LLMOps.
-- **[Stack Watch](11_Recent_Topics/stack_watch.md)** - The infrastructure and tooling movements that matter.
-- **[Paper Digests](11_Recent_Topics/paper_digests/)** - 12 digests of landmark 2024–2025 papers: ReasoningBank, A2A, MCP, ColPali, Search-R1, GraphRAG, HippoRAG, and more.
+- **[2025–2026 Trend Tracker](11_Recent_Topics/2025_2026_trends.md)** - 39 topics with maturity ratings: adaptive reasoning, agent protocols, SLMs, LLMOps, regulation.
+- **[Stack Watch](11_Recent_Topics/stack_watch.md)** - Current models, prices, frameworks and tooling, with a model ID migration table.
+- **[Timeline: Aug – Dec 2026](11_Recent_Topics/timeline_2026_h2.md)** - What shipped, what shut down, and what is due next, by date.
+- **[Migration Guides](11_Recent_Topics/migration_guides/)** - Move working code off retired OpenAI, Claude and Gemini models.
+- **[Paper Digests](11_Recent_Topics/paper_digests/)** - 16 digests: ReasoningBank, A2A, MCP, ColPali, GraphRAG, Nemotron-Cascade, agent memory, benchmark saturation, and more.
 
 ---
 
@@ -286,7 +307,7 @@ A massive thank you to everyone who has contributed to this learning hub!
   <img src="https://contrib.rocks/image?repo=viraj97-sl/ai-ml-ds-learning-hub&v=1" alt="Contributors list"/>
 </a>
 
-Made with passion for the learning community | Updated August 2026
+Made with passion for the learning community | Updated December 2026
 
 ---
 

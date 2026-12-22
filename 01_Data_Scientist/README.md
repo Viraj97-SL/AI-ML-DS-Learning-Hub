@@ -241,10 +241,10 @@ Use this to track your progress. Fork this repo and check off as you complete ea
 - [StrataScratch](https://stratascratch.com) — DS interview questions
 
 ### Certifications Worth Getting
-- Microsoft Certified: Azure Data Scientist Associate
+- ~~Microsoft Certified: Azure Data Scientist Associate (DP-100)~~ — retired; check Microsoft Learn for its current replacement
 - Google Advanced Data Analytics Professional Certificate
 - IBM Data Science Professional Certificate
-- AWS Certified Machine Learning — Specialty (if working cloud-side)
+- AWS Certified Machine Learning Engineer — Associate (if working cloud-side; the ML Specialty exam was retired on 31 March 2026)
 
 ---
 

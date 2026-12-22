@@ -87,7 +87,7 @@ Be brief and practical. Prefer examples over long explanations."""
 def ask_claude(
     user_message: str,
     history: list[dict],
-    model: str = "claude-3-5-sonnet-20241022",
+    model: str = "claude-sonnet-5-6",
     max_tokens: int = 1024,
 ) -> str:
     """Send a message to Claude with conversation history. Returns full response."""

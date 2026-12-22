@@ -346,7 +346,7 @@ async def fetch_completion(session, prompt: str) -> str:
         "https://api.openai.com/v1/chat/completions",
         headers={"Authorization": f"Bearer {API_KEY}"},
         json={
-            "model": "gpt-4o",
+            "model": "gpt-6.1-terra",
             "messages": [{"role": "user", "content": prompt}]
         }
     ) as response:

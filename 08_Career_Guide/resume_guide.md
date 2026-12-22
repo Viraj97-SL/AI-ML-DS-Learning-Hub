@@ -169,7 +169,7 @@ EDUCATION
 B.S. Computer Science | State University | 2021 | GPA: 3.7
 ──────────────────────────────────────────────────────────────
 CERTIFICATIONS
-AWS Machine Learning Specialty | Google Professional Data Engineer
+AWS Certified Machine Learning Engineer – Associate | Google Professional Data Engineer
 ```
 
 ---

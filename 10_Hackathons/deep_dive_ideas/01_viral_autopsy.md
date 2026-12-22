@@ -122,7 +122,7 @@ graph TD
 - Flags accounts with > 3 mutations amplified in < 10 min
 
 ### NarrativeTransportScorer
-- Computes emotional valence (joy/fear/anger) using a fine-tuned Haiku 4.5
+- Computes emotional valence (joy/fear/anger) using a fine-tuned Haiku 5.5
 - Narrative transportation = how much the story pulls reader into a "mental movie"
 - Higher score → higher share probability (validated in psychology literature)
 
@@ -194,8 +194,8 @@ vector_pipeline = [
 
 | Service | Use |
 |---------|-----|
-| **Bedrock Claude Sonnet 4.6** | MAD-Sherlock debate agents + NarrativeTransportScorer |
-| **Bedrock Claude Haiku 4.5** | Emotional valence tagging at scale (cost-efficient) |
+| **Bedrock Claude Sonnet 5.6** | MAD-Sherlock debate agents + NarrativeTransportScorer |
+| **Bedrock Claude Haiku 5.5** | Emotional valence tagging at scale (cost-efficient) |
 | **Bedrock Guardrails** | Block generation of new disinformation during demo |
 | **Lambda + EventBridge** | Nightly mutation graph consolidation (sleep-time processing) |
 | **S3** | Raw platform post archive for ColPali indexing |
@@ -242,7 +242,7 @@ vector_pipeline = [
 | 0–6 | Voyage AI embedding pipeline + semantic drift scorer | Dev B |
 | 6–18 | MAD-Sherlock EVINCE debate loop | Dev A |
 | 6–18 | DeepAgent `$graphLookup` + coordinated behavior detector | Dev B |
-| 18–30 | NarrativeTransportScorer (Haiku 4.5 fine-tune) | Dev A |
+| 18–30 | NarrativeTransportScorer (Haiku 5.5 fine-tune) | Dev A |
 | 18–30 | HippoRAG PPR traversal on mutation graph | Dev B |
 | 30–42 | Dashboard: live mutation graph visualization (D3 or Mermaid live) | Dev A + B |
 | 42–60 | End-to-end integration test with real Twitter data | Dev A + B |

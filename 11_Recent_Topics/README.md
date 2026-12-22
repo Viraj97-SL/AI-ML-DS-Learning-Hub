@@ -4,9 +4,9 @@
 
 ### What's New Since 2024 — The Bleeding Edge Every Practitioner Needs
 
-[![Updated](https://img.shields.io/badge/Updated-May%202026-red?style=for-the-badge)](.)
-[![Papers](https://img.shields.io/badge/Paper%20Digests-12-purple?style=for-the-badge)](paper_digests/)
-[![Hot%20Topics](https://img.shields.io/badge/Hot%20Topics-20%2B-orange?style=for-the-badge)](2025_2026_trends.md)
+[![Updated](https://img.shields.io/badge/Updated-December%202026-red?style=for-the-badge)](.)
+[![Papers](https://img.shields.io/badge/Paper%20Digests-16-purple?style=for-the-badge)](paper_digests/)
+[![Hot%20Topics](https://img.shields.io/badge/Hot%20Topics-39-orange?style=for-the-badge)](2025_2026_trends.md)
 
 </div>
 
@@ -29,9 +29,11 @@
 
 | Section | What It Contains |
 |---------|----------------|
-| [📈 2025–2026 Trend Tracker](2025_2026_trends.md) | 20+ hot topics table with maturity ratings, hackathon-readiness, and cross-links |
-| [🛠️ Stack Watch](stack_watch.md) | Infrastructure movements: MongoDB, AWS Bedrock, model releases, frameworks |
-| [📄 Paper Digests](paper_digests/) | Deep dives on 12 anchor papers — each with a "Hackathon Angle" section |
+| [📈 2025–2026 Trend Tracker](2025_2026_trends.md) | 39 hot topics with maturity ratings, hackathon-readiness, NeurIPS 2026 awards, and an EU AI Act timeline |
+| [🛠️ Stack Watch](stack_watch.md) | December 2026 model landscape with prices, a **model ID migration table**, agent protocols, framework versions, retrieval and LLMOps tooling |
+| [🗓️ Timeline: Aug – Dec 2026](timeline_2026_h2.md) | Dated, sourced record of every model release, shutdown, protocol and regulatory milestone in the second half of 2026 |
+| [🔁 Migration Guides](migration_guides/) | Step-by-step guides for moving code off retired OpenAI, Claude and Gemini models, plus a provider-neutral playbook |
+| [📄 Paper Digests](paper_digests/) | Deep dives on 12 anchor papers, model/training digests and two late-2026 roundups — each with a practical angle |
 
 ---
 
@@ -54,6 +56,15 @@ These are the papers powering the `10_Hackathons/` ideas. Each has a full digest
 | [GraphRAG](paper_digests/graphrag.md) | Knowledge graph communities + LLM summarization for global reasoning | Theme 3 |
 | [HippoRAG 2](paper_digests/hipporag.md) | Hippocampus-inspired Personalized PageRank for multi-hop retrieval | Theme 3 |
 
+### Beyond the Anchor Papers
+
+| Digest | TL;DR |
+|--------|-------|
+| [Nemotron-Cascade](paper_digests/nemotron_cascade.md) | NeurIPS 2026 Best Paper: train a reasoning model with RL one domain at a time; the 14B student beats its teacher |
+| [Claude Fable 5](paper_digests/claude_fable_5.md) | Frontier reasoning model, updated for Fable 5.2, adaptive thinking and effort |
+| [Agent Memory in Late 2026](paper_digests/agent_memory_2026.md) | Five papers that shift memory from "store faithfully" to "prove it helps" |
+| [Benchmark Saturation](paper_digests/benchmark_saturation_2026.md) | Why SWE-bench Verified stopped ranking models, and how to score agents instead |
+
 ---
 
 ## How to Use in Hackathons
@@ -74,6 +85,7 @@ This section is updated **monthly**. When a major model, framework, or paper lan
 1. A row is added to `2025_2026_trends.md`
 2. A new digest is added to `paper_digests/` if it's a hackathon-relevant paper
 3. `stack_watch.md` is updated with version changes
+4. A dated row is added to `timeline_2026_h2.md`, and a guide to `migration_guides/` if a model ID is retired
 
 To contribute an update, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 

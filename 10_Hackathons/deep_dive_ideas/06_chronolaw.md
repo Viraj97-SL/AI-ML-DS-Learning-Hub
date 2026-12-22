@@ -173,8 +173,8 @@ def get_amendments_in_range(regulation: str, start: datetime, end: datetime) -> 
 
 | Service | Use |
 |---------|-----|
-| **Bedrock Claude Sonnet 4.6** | SagaLLM Answer Agent: legal explanation with citation |
-| **Bedrock Claude Haiku 4.5** | ParseAgent: article structure extraction at scale |
+| **Bedrock Claude Sonnet 5.6** | SagaLLM Answer Agent: legal explanation with citation |
+| **Bedrock Claude Haiku 5.5** | ParseAgent: article structure extraction at scale |
 | **Lambda + EventBridge** | Nightly IngestAgent trigger for EUR-Lex delta updates |
 | **Bedrock Guardrails** | Disclaimer enforcement: "not legal advice" on all outputs |
 | **S3** | Archive original legislative PDFs for ColPali visual search |

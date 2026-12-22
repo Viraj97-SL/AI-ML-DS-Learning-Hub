@@ -183,8 +183,8 @@ def find_corroborated_risk(location_id: str) -> dict:
 
 | Service | Use |
 |---------|-----|
-| **Bedrock Claude Sonnet 4.6** | SynthesisAgent: generate risk report narrative with source citations |
-| **Bedrock Claude Haiku 4.5** | BRIGHT decomposer: split query into sub-questions (high volume) |
+| **Bedrock Claude Sonnet 5.6** | SynthesisAgent: generate risk report narrative with source citations |
+| **Bedrock Claude Haiku 5.5** | BRIGHT decomposer: split query into sub-questions (high volume) |
 | **S3** | Satellite image archive (Copernicus SAFE format) |
 | **Lambda** | Satellite image pre-processing: band extraction before ColPali indexing |
 | **Bedrock Guardrails** | Sensitivity controls: displacement data involves vulnerable populations |

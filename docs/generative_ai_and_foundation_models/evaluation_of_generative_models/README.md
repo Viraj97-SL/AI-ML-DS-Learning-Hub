@@ -81,7 +81,7 @@ print(f"BERTScore F1: {np.mean(results['f1']):.3f}")
 
 ## LLM-as-Judge
 
-Use a powerful LLM (GPT-4, Claude Opus) to evaluate outputs from a less capable model. This scales evaluation without human annotators and can assess nuanced quality.
+Use a powerful LLM (a current frontier model such as Claude Opus or GPT-6.2 Sol) to evaluate outputs from a less capable model. This scales evaluation without human annotators and can assess nuanced quality.
 
 ```python
 from anthropic import Anthropic
@@ -140,7 +140,7 @@ print(scores)
 ### Pitfalls of LLM-as-Judge
 - **Position bias**: Judges prefer the first option when comparing two responses
 - **Verbosity bias**: Judges often prefer longer, more elaborate responses
-- **Self-enhancement bias**: GPT-4 may prefer GPT-4 outputs
+- **Self-enhancement bias**: a judge model may prefer outputs from its own model family
 - **Mitigation**: Use randomized ordering, calibrate with human labels, use multiple judges
 
 ---
@@ -311,10 +311,21 @@ class EvalPipeline:
 Build a RAG system over a 50-document corpus on a topic you know well. Create 20 test questions with reference answers. Run RAGAS (faithfulness, answer relevancy, context precision, context recall). Identify the weakest dimension and improve it (better chunking, different embedding model, reranker). Re-run and compare.
 
 **Project 2 — LLM-as-Judge vs Human Eval**
-Generate 50 responses with GPT-3.5 to creative writing prompts. Have an LLM judge score them 1-5 on quality. Have 3 humans score the same set. Calculate Spearman correlation between LLM scores and average human scores. Document where LLM-as-judge agrees and disagrees with humans.
+Generate 50 responses with a small, cheap model to creative writing prompts. Have an LLM judge score them 1-5 on quality. Have 3 humans score the same set. Calculate Spearman correlation between LLM scores and average human scores. Document where LLM-as-judge agrees and disagrees with humans.
 
 **Project 3 — Regression Testing Pipeline**
 Build a CI evaluation pipeline using GitHub Actions: when a prompt template changes, automatically run 30 test cases, compute LLM-as-judge scores, and fail the PR if average score drops more than 5% vs. baseline. Use promptfoo or a custom script.
+
+---
+
+## 2026 Update
+
+- **Public benchmarks are saturating or contaminated.** Treat leaderboard numbers as a first filter and build a private test set from your own traffic — see the [Benchmark Saturation digest](../../../11_Recent_Topics/paper_digests/benchmark_saturation_2026.md).
+- **Time horizon is now a headline metric:** [Measuring AI Ability to Complete Long Software Tasks](https://arxiv.org/abs/2503.14499) measures how long a task (in human time) a model can finish at 50% reliability.
+- **Homogeneous outputs:** [Artificial Hivemind](https://arxiv.org/abs/2510.22954) (NeurIPS 2025 Best Paper) finds different models converge on the same answers — which also means a judge model shares blind spots with the model it grades. Use a judge from a different vendor and calibrate it against human labels.
+- **Model migrations need regression evals.** When a model ID is retired, re-run your eval set before switching: [Lab 21](../../../05_Hands_On_Labs/notebooks/21_model_migration_regression_eval.ipynb).
+- **Tooling:** MLflow 3 adds `mlflow.genai.evaluate(data=..., predict_fn=..., scorers=[...])`.
+- **Learn more:** the free Google + Kaggle [5-Day AI Evaluation Intensive](https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/) runs 25–29 January 2027.
 
 ---
 

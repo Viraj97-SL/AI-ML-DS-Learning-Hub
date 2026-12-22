@@ -249,14 +249,13 @@ training_args = TrainingArguments(
     num_train_epochs=3,
     per_device_train_batch_size=32,
     per_device_eval_batch_size=64,
-    evaluation_strategy="epoch",
+    eval_strategy="epoch",
     save_strategy="epoch",
     load_best_model_at_end=True,
     metric_for_best_model="f1",
     learning_rate=2e-5,
-    warmup_ratio=0.1,
+    warmup_steps=0.1,      # float < 1 = ratio of total steps (replaces warmup_ratio)
     weight_decay=0.01,
-    logging_dir="./logs",
     report_to="none",  # Set to "wandb" for tracking
 )
 

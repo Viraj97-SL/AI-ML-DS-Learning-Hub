@@ -73,7 +73,7 @@ print(detect_drift(reference, current_with_drift, method="psi"))
 
 ```python
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 import pandas as pd
 import json
@@ -109,7 +109,7 @@ class SimpleFeatureStore:
         for name, value in features.items():
             self._online_store[entity_id][name] = Feature(
                 name=name, value=value,
-                timestamp=datetime.utcnow(), entity_id=entity_id
+                timestamp=datetime.now(timezone.utc), entity_id=entity_id
             )
 
     def get_online_features(self, entity_id: str, feature_names: List[str]) -> Dict[str, Any]:
@@ -124,7 +124,7 @@ class SimpleFeatureStore:
                 # Check TTL
                 view = self._find_view_for_feature(name)
                 if view and view.ttl_seconds:
-                    age = (datetime.utcnow() - feature.timestamp).total_seconds()
+                    age = (datetime.now(timezone.utc) - feature.timestamp).total_seconds()
                     if age > view.ttl_seconds:
                         result[name] = None  # Expired
                         continue

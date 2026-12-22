@@ -14,7 +14,7 @@ This guide gives you a clear, honest, and practical answer.
 | **Primary skill** | Statistics + ML | Software Engineering + MLOps | LLM/API integration + Product thinking |
 | **Output** | Insights, models, reports | Production ML pipelines | AI-powered features/apps |
 | **Typical background** | Math/Stats/Research | CS/Software Engineering | CS/Engineering/Product |
-| **2025 avg US salary** | $120K–$175K | $140K–$200K | $130K–$190K |
+| **US salary, low–high range** ([Robert Half 2027 guide](https://www.roberthalf.com/us/en/insights/salary-guide/technology); details in the [Salary Guide](salary_guide.md)) | $124K–$187K | $124K–$177K | $155K–$197K |
 
 ---
 

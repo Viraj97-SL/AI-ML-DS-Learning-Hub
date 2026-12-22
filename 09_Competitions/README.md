@@ -33,12 +33,14 @@ Competitive ML is the fastest way to go from "I know ML theory" to "I can solve 
 |----------|----------|------------|----------------|------------|--------------|
 | [Kaggle](https://kaggle.com) | Tabular, CV, NLP, all types | $0–$1M | 17M+ users | All levels | Yes (GPU/TPU) |
 | [DrivenData](https://drivendata.org) | Social good, health, climate | $5K–$50K | Smaller, focused | Intermediate+ | No |
-| [Zindi](https://zindi.africa) | Africa-focused problems | $500–$10K | 50K+ | Beginner-friendly | No |
+| [Zindi](https://zindi.world) | Africa-focused problems | $500–$10K | 50K+ | Beginner-friendly | No |
 | [AIcrowd](https://aicrowd.com) | Reinforcement Learning, Research | Varies | 30K+ | Advanced | Partial |
 | [HuggingFace Spaces](https://huggingface.co/spaces) | LLM, generative AI | Community | 1M+ | All levels | Yes (via ZeroGPU) |
 | [Analytics Vidhya](https://datahack.analyticsvidhya.com) | Indian market, hackathons | $1K–$20K | 500K+ | Beginner-intermediate | No |
 | [Numerai](https://numer.ai) | Quantitative finance | Weekly payouts (NMR) | 10K+ | Advanced | No |
-| [CodaLab](https://codalab.org) | Academic, research | Varies | Research-focused | Advanced | No |
+| [Codabench](https://www.codabench.org) (successor to CodaLab) | Academic, research | Varies | Research-focused | Advanced | No |
+
+> **2026 update:** the landscape shifted this year — see [State of Competitive ML 2026](state_of_competitions_2026.md).
 
 **Recommendation for beginners:** Start on Kaggle. The free compute, community discussions, and shared notebooks (Kernels) make it uniquely beginner-friendly.
 
@@ -220,6 +222,7 @@ Phase 7: Final Submission (Last 2 days)
 | [kaggle_guide.md](kaggle_guide.md) | Deep-dive Kaggle guide: setup, strategy, tricks |
 | [winning_strategies.md](winning_strategies.md) | Meta-guide: ensembling, feature engineering, Optuna |
 | [past_competitions.md](past_competitions.md) | 15+ landmark competitions worth studying |
+| [state_of_competitions_2026.md](state_of_competitions_2026.md) | **New (Dec 2026):** what changed in 2026 — agents in winning solutions, ARC Prize and AIMO results, Kaggle platform changes, a 2027 playbook |
 
 ---
 

@@ -243,7 +243,7 @@ measurable business impact. Strong evaluator — I care about what works,
 not just what demos well.
 ──────────────────────────────────────────────────────────────
 SKILLS
-LLMs: OpenAI (GPT-4o/o1), Anthropic (Claude), Llama, Mistral, Gemini
+LLMs: OpenAI (GPT-6), Anthropic (Claude 5), Gemini 4, open-weight (Llama, Qwen, Mistral)
 Frameworks: LangChain, LlamaIndex, LangGraph, CrewAI, Guardrails AI
 RAG Stack: ChromaDB, Pinecone, Weaviate, pgvector, FAISS, BM25
 Fine-Tuning: QLoRA, PEFT, TRL, Unsloth, Axolotl

@@ -226,6 +226,16 @@ Build an OpenCV pipeline that: detects a document's corners in a photo, applies 
 
 ---
 
+## 2026 Update
+
+- **PyTorch 2.16 removed TorchScript.** Export vision models with `torch.export` (or ONNX) and speed them up with `torch.compile`; `torch.jit.script` / `torch.jit.trace` no longer work. `torch.load` also defaults to `weights_only=True`, so save and load `state_dict`s. Details: [Library Upgrade Guide](../../04_Foundations/programming/library_upgrade_guide_2026.md#pytorch-216).
+- **Mixed precision moved** from `torch.cuda.amp` to `torch.amp.autocast("cuda")` and `torch.amp.GradScaler("cuda")`.
+- **Video world models:** [V-JEPA 2](https://arxiv.org/abs/2506.09985) learns from video without labels and is used for zero-shot robot planning; [Dreamer 4](https://arxiv.org/abs/2509.24527) trains agents inside a learned world model.
+- **Open multimodal models:** [Gemma 3](https://arxiv.org/abs/2503.19786) takes images and text from 1B to 27B parameters — small enough to fine-tune on one GPU.
+- **Vision for document retrieval:** embedding page images directly often beats OCR pipelines — see the [ColPali digest](../../11_Recent_Topics/paper_digests/colpali.md).
+
+---
+
 ## Related Topics
 - [ML Engineer Track →](../../02_ML_Engineer/README.md) — Model serving and deployment pipelines
 - [Deep Learning Notebook →](../../01_Data_Scientist/advanced/01_deep_learning_intro.ipynb) — Neural network fundamentals

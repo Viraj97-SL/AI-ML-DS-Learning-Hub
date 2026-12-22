@@ -97,6 +97,7 @@ nav:
       - Mathematics: 04_Foundations/mathematics/README.md
       - Python for DS: 04_Foundations/programming/python_for_ds.md
       - SQL Basics: 04_Foundations/programming/sql_basics.md
+      - Library Upgrade Guide 2026: 04_Foundations/programming/library_upgrade_guide_2026.md
   - Hands-On Labs:
       - Overview: 05_Hands_On_Labs/README.md
       - Challenges: 05_Hands_On_Labs/challenges/README.md
@@ -119,6 +120,7 @@ nav:
       - Kaggle Guide: 09_Competitions/kaggle_guide.md
       - Winning Strategies: 09_Competitions/winning_strategies.md
       - Past Competitions: 09_Competitions/past_competitions.md
+      - State of Competitive ML 2026: 09_Competitions/state_of_competitions_2026.md
   - Advanced Topics:
       - Computer Vision: docs/computer_vision/README.md
       - Natural Language Processing: docs/natural_language_processing/README.md
@@ -127,6 +129,26 @@ nav:
       - SE Best Practices: docs/python_for_data_science/software_engineering_best_practices/README.md
       - Evaluating GenAI Models: docs/generative_ai_and_foundation_models/evaluation_of_generative_models/README.md
       - Time Series & Forecasting: docs/specialised_domains/time_series_analysis_&_forecasting/README.md
+  - Recent Topics:
+      - Overview: 11_Recent_Topics/README.md
+      - Trend Tracker: 11_Recent_Topics/2025_2026_trends.md
+      - Stack Watch: 11_Recent_Topics/stack_watch.md
+      - Timeline Aug-Dec 2026: 11_Recent_Topics/timeline_2026_h2.md
+      - Migration Guides:
+          - Playbook: 11_Recent_Topics/migration_guides/README.md
+          - OpenAI GPT-4o to GPT-6: 11_Recent_Topics/migration_guides/openai_gpt4o_to_gpt6.md
+          - Claude 4.x to Claude 5: 11_Recent_Topics/migration_guides/claude_4x_to_5x.md
+          - Gemini to Gemini 4: 11_Recent_Topics/migration_guides/gemini_to_gemini4.md
+      - Paper Digests:
+          - Index: 11_Recent_Topics/paper_digests/README.md
+          - Agent Memory 2026: 11_Recent_Topics/paper_digests/agent_memory_2026.md
+          - Benchmark Saturation: 11_Recent_Topics/paper_digests/benchmark_saturation_2026.md
+          - Nemotron-Cascade: 11_Recent_Topics/paper_digests/nemotron_cascade.md
+          - MCP: 11_Recent_Topics/paper_digests/mcp.md
+          - A2A Protocol: 11_Recent_Topics/paper_digests/a2a_protocol.md
+          - Claude Fable 5: 11_Recent_Topics/paper_digests/claude_fable_5.md
+  - Hackathons:
+      - Overview: 10_Hackathons/README.md
   - Changelog: CHANGELOG.md
   - Contributing: CONTRIBUTING.md
 

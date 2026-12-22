@@ -284,7 +284,9 @@ df["AgeGroup"] = pd.cut(df["Age"],
                          bins=[0, 12, 18, 35, 60, 200],
                          labels=["Child", "Teen", "YoungAdult", "Adult", "Elder"],
                          right=False)
-df["AgeGroup"].fillna("Unknown", inplace=True)
+# pd.cut returns a categorical: add the new category before filling.
+# (pandas 3: `df[col].fillna(..., inplace=True)` no longer changes df — assign the result.)
+df["AgeGroup"] = df["AgeGroup"].cat.add_categories("Unknown").fillna("Unknown")
 
 # Fare quartiles
 df["FareBand"] = pd.qcut(df["Fare"], q=4, labels=["Low", "Mid", "High", "VeryHigh"])
@@ -308,7 +310,7 @@ df = pd.get_dummies(df, columns=["Sex", "Embarked", "Title", "AgeGroup", "FareBa
                                    "Pclass_Sex", "Deck"], drop_first=True)
 
 # ── 6. HANDLE REMAINING MISSING VALUES ─────────────────────
-df["Age"].fillna(df["Age"].median(), inplace=True)
+df["Age"] = df["Age"].fillna(df["Age"].median())
 
 # ── 7. SELECT FEATURES ─────────────────────────────────────
 feature_cols = [col for col in df.columns

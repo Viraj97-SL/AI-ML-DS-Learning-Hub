@@ -16,56 +16,57 @@
 ## Foundations (Recommended for All Tracks)
 
 ### Mathematics
-- [ ] `linear_algebra.ipynb` — Vectors, matrices, eigenvalues
-- [ ] `calculus_for_ml.ipynb` — Derivatives, gradients, chain rule
-- [ ] `probability_theory.ipynb` — Bayes' theorem, distributions
-- [ ] `information_theory.ipynb` — Entropy, KL divergence
-- [ ] `optimization.ipynb` — Gradient descent variants
-- [ ] `dimensionality_reduction.ipynb` — PCA, SVD
-- [ ] `graph_theory.ipynb` — Graphs, shortest paths
+- [ ] [01 — Vectors & Matrices](04_Foundations/mathematics/01_vectors_matrices.ipynb)
+- [ ] [02 — Linear Algebra for ML: PCA, SVD & Eigendecomposition](04_Foundations/mathematics/02_linear_algebra_ml.ipynb)
+- [ ] [03 — Calculus & Gradient Descent](04_Foundations/mathematics/03_calculus_gradient_descent.ipynb)
+- [ ] [04 — Probability Fundamentals](04_Foundations/mathematics/04_probability_basics.ipynb)
+- [ ] [05 — Statistics & Hypothesis Testing](04_Foundations/mathematics/05_statistics_hypothesis.ipynb)
+- [ ] [06 — Bayesian Thinking](04_Foundations/mathematics/06_bayesian_thinking.ipynb)
+- [ ] [07 — Information Theory](04_Foundations/mathematics/07_information_theory.ipynb)
 
 ### Statistics
-- [ ] `descriptive_statistics.ipynb`
-- [ ] `probability_distributions.ipynb`
-- [ ] `hypothesis_testing.ipynb`
-- [ ] `regression_analysis.ipynb`
-- [ ] `experimental_design.ipynb`
+- [ ] [Descriptive Statistics](04_Foundations/statistics/01_descriptive_statistics.ipynb)
+- [ ] [Probability Distributions](04_Foundations/statistics/02_probability_distributions.ipynb)
+- [ ] [Hypothesis Testing](04_Foundations/statistics/03_hypothesis_testing.ipynb)
+- [ ] [Regression Statistics](04_Foundations/statistics/04_regression_statistics.ipynb)
+- [ ] [Experimental Design](04_Foundations/statistics/05_experimental_design.ipynb)
 
 ### Programming
 - [ ] Read [Python for DS guide](04_Foundations/programming/python_for_ds.md)
 - [ ] Read [SQL Basics guide](04_Foundations/programming/sql_basics.md)
+- [ ] Read the [Library Upgrade Guide 2026](04_Foundations/programming/library_upgrade_guide_2026.md) (pandas 3, scikit-learn 1.10, PyTorch 2.16 and more)
 
 ---
 
 ## Track 1: Data Scientist
 
 ### Beginner
-- [ ] `01_python_for_ds.ipynb`
-- [ ] `02_pandas_and_numpy.ipynb`
-- [ ] `03_data_cleaning.ipynb`
-- [ ] `04_exploratory_data_analysis.ipynb`
-- [ ] `05_data_visualization.ipynb`
-- [ ] `06_sql_for_data_science.ipynb`
+- [ ] [Python Exercises for Data Scientists](01_Data_Scientist/beginner/01_python_exercises.ipynb)
+- [ ] [Pandas & NumPy — The DS Power Duo](01_Data_Scientist/beginner/02_pandas_numpy.ipynb)
+- [ ] [Statistics Fundamentals for Data Scientists](01_Data_Scientist/beginner/03_statistics_fundamentals.ipynb)
+- [ ] [Data Visualization](01_Data_Scientist/beginner/04_data_visualization.ipynb)
+- [ ] [EDA Workflow — Systematic Exploratory Data Analysis](01_Data_Scientist/beginner/05_eda_workflow.ipynb)
+- [ ] [SQL in Python — SQLite & Pandas Integration](01_Data_Scientist/beginner/06_sql_exercises.ipynb)
 - [ ] Completed at least 1 beginner mini-project
 
 ### Intermediate
-- [ ] `07_statistics_for_ml.ipynb`
-- [ ] `08_feature_engineering.ipynb`
-- [ ] `09_supervised_learning.ipynb`
-- [ ] `10_model_evaluation.ipynb`
-- [ ] `11_unsupervised_learning.ipynb`
-- [ ] `12_advanced_visualization.ipynb`
+- [ ] [ML Fundamentals — Bias, Variance & Cross-Validation](01_Data_Scientist/intermediate/01_ml_fundamentals.ipynb)
+- [ ] [Supervised Learning Algorithms](01_Data_Scientist/intermediate/02_supervised_learning.ipynb)
+- [ ] [Feature Engineering](01_Data_Scientist/intermediate/03_feature_engineering.ipynb)
+- [ ] [Model Evaluation — Metrics Deep Dive](01_Data_Scientist/intermediate/04_model_evaluation.ipynb)
+- [ ] [Ensemble Methods](01_Data_Scientist/intermediate/05_ensemble_methods.ipynb)
+- [ ] [Unsupervised Learning — Clustering & Dimensionality Reduction](01_Data_Scientist/intermediate/06_unsupervised_learning.ipynb)
+- [ ] [ML Pipelines — Production-Ready Code](01_Data_Scientist/intermediate/07_ml_pipelines.ipynb)
 - [ ] Completed at least 1 intermediate mini-project
 
 ### Advanced
-- [ ] `13_deep_learning_intro.ipynb`
-- [ ] `14_natural_language_processing.ipynb`
-- [ ] `15_computer_vision.ipynb`
-- [ ] `16_time_series.ipynb`
-- [ ] `17_ab_testing.ipynb`
-- [ ] `18_bayesian_methods.ipynb`
-- [ ] `19_causal_inference.ipynb`
-- [ ] `20_ml_interpretability.ipynb`
+- [ ] [Deep Learning Introduction with PyTorch](01_Data_Scientist/advanced/01_deep_learning_intro.ipynb)
+- [ ] [NLP Fundamentals](01_Data_Scientist/advanced/02_nlp_fundamentals.ipynb)
+- [ ] [Time Series Analysis & Forecasting](01_Data_Scientist/advanced/03_time_series.ipynb)
+- [ ] [Advanced A/B Testing — Sequential Testing & Multi-Armed Bandits](01_Data_Scientist/advanced/04_ab_testing_advanced.ipynb)
+- [ ] [Bayesian Statistics with PyMC](01_Data_Scientist/advanced/05_bayesian_statistics.ipynb)
+- [ ] [Model Interpretability — LIME, SHAP & Partial Dependence](01_Data_Scientist/advanced/06_model_interpretability.ipynb)
+- [ ] [Causal Inference — Beyond Correlation](01_Data_Scientist/advanced/07_causal_inference.ipynb)
 - [ ] Built and published a capstone project
 
 ---
@@ -73,26 +74,31 @@
 ## Track 2: ML Engineer
 
 ### Beginner
-- [ ] `01_python_and_git_for_mle.ipynb`
-- [ ] `02_docker_fundamentals.ipynb`
-- [ ] `03_ml_pipelines_sklearn.ipynb`
-- [ ] `04_api_development_fastapi.ipynb`
-- [ ] `05_cloud_basics.ipynb`
-- [ ] `06_testing_ml_code.ipynb`
+- [ ] [Python Software Engineering for ML](02_ML_Engineer/beginner/01_python_swe.ipynb)
+- [ ] [Git Workflow for ML Teams](02_ML_Engineer/beginner/02_git_workflow.ipynb)
+- [ ] [Docker for ML Engineers](02_ML_Engineer/beginner/03_docker_intro.ipynb)
+- [ ] [FastAPI for ML Serving](02_ML_Engineer/beginner/04_fastapi_intro.ipynb)
+- [ ] [ML in Production Mindset — Sklearn Refresher](02_ML_Engineer/beginner/05_ml_refresher.ipynb)
+- [ ] [First End-to-End ML API — Train → Save → Serve](02_ML_Engineer/beginner/06_first_ml_api.ipynb)
 - [ ] Completed at least 1 beginner mini-project
 
 ### Intermediate
-- [ ] `01_mlflow_experiment_tracking.ipynb`
-- [ ] `02_feature_stores.ipynb`
-- [ ] `03_model_serving.ipynb`
-- [ ] `04_monitoring_and_drift.ipynb`
+- [ ] [MLflow — Experiment Tracking & Model Registry](02_ML_Engineer/intermediate/01_mlflow_tracking.ipynb)
+- [ ] [DVC — Data Version Control for ML](02_ML_Engineer/intermediate/02_dvc_pipelines.ipynb)
+- [ ] [Apache Airflow — ML Pipeline Orchestration](02_ML_Engineer/intermediate/03_airflow_orchestration.ipynb)
+- [ ] [Model Serving — BentoML & TorchServe](02_ML_Engineer/intermediate/04_model_serving.ipynb)
+- [ ] [Model Monitoring & Drift Detection](02_ML_Engineer/intermediate/05_model_monitoring.ipynb)
+- [ ] [Feature Stores with Feast](02_ML_Engineer/intermediate/06_feature_stores.ipynb)
+- [ ] [CI/CD for ML with GitHub Actions](02_ML_Engineer/intermediate/07_mlops_cicd.ipynb)
 - [ ] Completed at least 1 intermediate mini-project
 
 ### Advanced
-- [ ] `01_distributed_training.ipynb`
-- [ ] `02_kubernetes_for_ml.ipynb`
-- [ ] `03_llm_finetuning_pipeline.ipynb`
-- [ ] `04_ml_platform_design.ipynb`
+- [ ] [Distributed Training & Large-Scale ML](02_ML_Engineer/advanced/01_distributed_training.ipynb)
+- [ ] [Kubernetes for ML Workloads](02_ML_Engineer/advanced/02_kubernetes_ml.ipynb)
+- [ ] [LLM Fine-Tuning & PEFT for ML Engineers](02_ML_Engineer/advanced/03_llm_finetuning.ipynb)
+- [ ] [ML Platform Architecture](02_ML_Engineer/advanced/04_ml_platform_architecture.ipynb)
+- [ ] [Feature Store Architecture](02_ML_Engineer/advanced/05_feature_store_architecture.ipynb)
+- [ ] [Inference Optimization](02_ML_Engineer/advanced/06_inference_optimization.ipynb)
 - [ ] Built and published a production ML pipeline project
 
 ---
@@ -100,52 +106,78 @@
 ## Track 3: AI Engineer
 
 ### Beginner
-- [ ] `01_llm_apis.ipynb`
-- [ ] `02_prompt_engineering.ipynb`
-- [ ] `03_chatbot_development.ipynb`
-- [ ] `04_basic_rag.ipynb`
-- [ ] `05_ai_app_deployment.ipynb`
+- [ ] [Working with LLM APIs](03_AI_Engineer/beginner/01_llm_apis.ipynb)
+- [ ] [Prompt Engineering Fundamentals](03_AI_Engineer/beginner/02_prompt_engineering.ipynb)
+- [ ] [Building a Chatbot with Memory](03_AI_Engineer/beginner/03_chatbot_with_memory.ipynb)
+- [ ] [Basic RAG — Chat with Your Documents](03_AI_Engineer/beginner/04_basic_rag.ipynb)
+- [ ] [Deploying Your First AI App](03_AI_Engineer/beginner/05_deploy_ai_app.ipynb)
 - [ ] Completed at least 1 beginner mini-project
 
 ### Intermediate
-- [ ] `01_advanced_rag.ipynb`
-- [ ] `02_langchain_deep_dive.ipynb`
-- [ ] `03_vector_databases.ipynb`
-- [ ] `04_ai_agents.ipynb`
-- [ ] `05_llamaindex.ipynb`
-- [ ] `06_llm_evaluation.ipynb`
-- [ ] `07_production_ai_systems.ipynb`
+- [ ] [Advanced RAG Techniques](03_AI_Engineer/intermediate/01_advanced_rag.ipynb)
+- [ ] [LangChain — Chains, LCEL, and Retrievers](03_AI_Engineer/intermediate/02_langchain_deep_dive.ipynb)
+- [ ] [Vector Databases in Production](03_AI_Engineer/intermediate/03_vector_databases.ipynb)
+- [ ] [Building AI Agents](03_AI_Engineer/intermediate/04_ai_agents.ipynb)
+- [ ] [Function Calling & Tool Use with LLMs](03_AI_Engineer/intermediate/05_function_calling.ipynb)
+- [ ] [LlamaIndex for Complex Document QA](03_AI_Engineer/intermediate/05_llamaindex.ipynb)
+- [ ] [Evaluating AI Systems](03_AI_Engineer/intermediate/06_ai_evaluation.ipynb)
+- [ ] [Production AI Systems](03_AI_Engineer/intermediate/07_production_ai.ipynb)
 - [ ] Completed at least 1 intermediate mini-project
 
 ### Advanced
-- [ ] `01_finetuning_alignment.ipynb`
-- [ ] `02_multi_agent_systems.ipynb`
-- [ ] `03_safety_and_guardrails.ipynb`
-- [ ] `04_advanced_retrieval.ipynb`
+- [ ] [LLM Fine-Tuning & Alignment for AI Engineers](03_AI_Engineer/advanced/01_llm_finetuning_alignment.ipynb)
+- [ ] [Multi-Agent Orchestration](03_AI_Engineer/advanced/02_multi_agent_systems.ipynb)
+- [ ] [AI Safety, Guardrails & Production Trust](03_AI_Engineer/advanced/03_safety_guardrails.ipynb)
+- [ ] [Advanced Retrieval & GraphRAG](03_AI_Engineer/advanced/04_advanced_retrieval.ipynb)
+- [ ] [GraphRAG & Knowledge Graphs](03_AI_Engineer/advanced/05_graphrag.ipynb)
+- [ ] [Advanced LLM Evaluation Frameworks](03_AI_Engineer/advanced/06_advanced_evals.ipynb)
+- [ ] [Reasoning Models: o1, o3, DeepSeek-R1, and the Future of Test-Time Compute](03_AI_Engineer/advanced/07_reasoning_models.ipynb)
+- [ ] [Adaptive Thinking and Effort Control](03_AI_Engineer/advanced/08_adaptive_thinking_and_effort.ipynb)
 - [ ] Built and published an AI-powered application
 
 ---
 
 ## Hands-On Labs
 
-### Completed Notebooks
-- [ ] `01_pandas_fundamentals.ipynb`
-- [ ] `02_stats_intuition.ipynb`
-- [ ] `03_data_visualization.ipynb`
-- [ ] `04_sql_for_analysts.ipynb`
-- [ ] `05_llm_api_basics.ipynb`
-- [ ] `06_rag_from_scratch.ipynb`
-- [ ] `07_feature_engineering.ipynb`
-- [ ] `08_mlops_fastapi_deployment.ipynb`
-- [ ] `09_neural_network_scratch.ipynb`
-- [ ] `10_pytorch_intro.ipynb`
-- [ ] `13_prompt_engineering.ipynb`
-- [ ] `14_fine_tune_bert.ipynb`
-- [ ] `15_llm_fine_tuning_lora.ipynb`
-- [ ] `16_mlops_pipeline.ipynb`
-- [ ] `17_multi_agent_system.ipynb`
-- [ ] `19_transformer_from_scratch.ipynb`
-- [ ] `20_llm_eval_framework.ipynb`
+### Notebooks
+- [ ] [Notebook 01: pandas Fundamentals](05_Hands_On_Labs/notebooks/01_pandas_fundamentals.ipynb)
+- [ ] [Notebook 02: scikit-learn ML Pipeline](05_Hands_On_Labs/notebooks/02_sklearn_ml_pipeline.ipynb)
+- [ ] [Statistical Intuition: Distributions, CLT & Hypothesis Testing](05_Hands_On_Labs/notebooks/02_stats_intuition.ipynb)
+- [ ] [Notebook 03: Data Visualization Mastery](05_Hands_On_Labs/notebooks/03_data_visualization.ipynb)
+- [ ] [Notebook 04: Hypothesis Testing & A/B Testing](05_Hands_On_Labs/notebooks/04_hypothesis_testing_ab_testing.ipynb)
+- [ ] [SQL for Data Analysts](05_Hands_On_Labs/notebooks/04_sql_for_analysts.ipynb)
+- [ ] [Notebook 05: LLM API Basics](05_Hands_On_Labs/notebooks/05_llm_api_basics.ipynb)
+- [ ] [Notebook 06: Build a RAG Pipeline from Scratch](05_Hands_On_Labs/notebooks/06_rag_from_scratch.ipynb)
+- [ ] [Feature Engineering for Machine Learning](05_Hands_On_Labs/notebooks/07_feature_engineering.ipynb)
+- [ ] [Notebook 07: Model Evaluation & Explainability](05_Hands_On_Labs/notebooks/07_model_evaluation_and_explainability.ipynb)
+- [ ] [Notebook 08: MLOps — Deploy a Model with FastAPI](05_Hands_On_Labs/notebooks/08_mlops_fastapi_deployment.ipynb)
+- [ ] [Neural Networks from Scratch with NumPy](05_Hands_On_Labs/notebooks/09_neural_network_scratch.ipynb)
+- [ ] [PyTorch Fundamentals: Tensors, Autograd & Training](05_Hands_On_Labs/notebooks/10_pytorch_intro.ipynb)
+- [ ] [Prompt Engineering Techniques](05_Hands_On_Labs/notebooks/13_prompt_engineering.ipynb)
+- [ ] [Fine-tuning BERT for Text Classification](05_Hands_On_Labs/notebooks/14_fine_tune_bert.ipynb)
+- [ ] [LLM Fine-tuning with LoRA and QLoRA](05_Hands_On_Labs/notebooks/15_llm_fine_tuning_lora.ipynb)
+- [ ] [End-to-End MLOps Pipeline: MLflow + DVC + Retraining](05_Hands_On_Labs/notebooks/16_mlops_pipeline.ipynb)
+- [ ] [Multi-Agent Systems with LangGraph](05_Hands_On_Labs/notebooks/17_multi_agent_system.ipynb)
+- [ ] [Build a Transformer from Scratch in PyTorch](05_Hands_On_Labs/notebooks/19_transformer_from_scratch.ipynb)
+- [ ] [Building a Custom LLM Evaluation Suite](05_Hands_On_Labs/notebooks/20_llm_eval_framework.ipynb)
+- [ ] [Model Migration Regression Testing](05_Hands_On_Labs/notebooks/21_model_migration_regression_eval.ipynb)
+
+### Mini-Projects
+- [ ] [Build a Q&A Bot with Document Upload](05_Hands_On_Labs/mini_projects/aie_01_qa_bot.md)
+- [ ] [Automated Code Review Agent](05_Hands_On_Labs/mini_projects/aie_02_code_review.md)
+- [ ] [Autonomous Research Agent](05_Hands_On_Labs/mini_projects/aie_03_research_agent.md)
+- [ ] [AI-Powered CLI Assistant](05_Hands_On_Labs/mini_projects/aie_04_cli.md)
+- [ ] [LLM Benchmark & Comparison Tool](05_Hands_On_Labs/mini_projects/aie_05_comparison.md)
+- [ ] [Titanic Survival Analysis](05_Hands_On_Labs/mini_projects/ds_01_titanic.md)
+- [ ] [COVID-19 Interactive Dashboard](05_Hands_On_Labs/mini_projects/ds_02_covid_dashboard.md)
+- [ ] [Text Sentiment Analyzer](05_Hands_On_Labs/mini_projects/ds_03_sentiment.md)
+- [ ] [Sales Forecaster with Prophet](05_Hands_On_Labs/mini_projects/ds_04_forecasting.md)
+- [ ] [Customer Segmentation with K-Means](05_Hands_On_Labs/mini_projects/ds_05_clustering.md)
+- [ ] [Model API with FastAPI + Docker](05_Hands_On_Labs/mini_projects/mle_01_model_api.md)
+- [ ] [Experiment Tracker with MLflow](05_Hands_On_Labs/mini_projects/mle_02_experiment_tracker.md)
+- [ ] [Data Drift Detector with Evidently](05_Hands_On_Labs/mini_projects/mle_03_drift_detection.md)
+- [ ] [Automated Model Retraining Pipeline](05_Hands_On_Labs/mini_projects/mle_04_retraining.md)
+- [ ] [ML Model Benchmarking Suite](05_Hands_On_Labs/mini_projects/mle_05_benchmark.md)
 
 ### Community Challenges
 - [ ] Challenge 01: Titanic Survival Prediction
@@ -157,18 +189,20 @@
 ## Interview Prep
 
 ### Data Scientist
-- [ ] Completed all 20+ Q&A in `06_Interview_Prep/data_scientist/`
+- [ ] Completed all Q&A in [06_Interview_Prep/data_scientist/](06_Interview_Prep/data_scientist/README.md)
 - [ ] Completed SQL challenges section
 - [ ] Completed coding challenges section
 - [ ] Done at least 1 mock interview
 
 ### ML Engineer
-- [ ] `coding_challenges.ipynb`
-- [ ] `ml_concepts_qa.ipynb`
+- [ ] Read the [ML Engineer Q&A](06_Interview_Prep/ml_engineer/README.md)
+- [ ] [MLE Coding Challenges — Interactive Practice](06_Interview_Prep/ml_engineer/01_coding_challenges.ipynb)
+- [ ] [ML Concepts Q&A — Interactive Deep Dives](06_Interview_Prep/ml_engineer/02_ml_concepts_qa.ipynb)
 
 ### AI Engineer
-- [ ] `llm_concepts.ipynb`
-- [ ] `rag_from_scratch.ipynb`
+- [ ] Read the [AI Engineer Q&A](06_Interview_Prep/ai_engineer/README.md), including the late-2026 questions
+- [ ] [AI Engineer Interview — LLM Concepts with Code](06_Interview_Prep/ai_engineer/01_llm_concepts.ipynb)
+- [ ] [RAG From Scratch — Live Interview Challenge](06_Interview_Prep/ai_engineer/02_rag_from_scratch.ipynb)
 
 ---
 
@@ -207,23 +241,34 @@
 
 ## Recent Topics (11_Recent_Topics)
 
-### Trend Tracker & Stack Watch
+### Staying Current
 - [ ] Read [2025–2026 Trends](11_Recent_Topics/2025_2026_trends.md)
 - [ ] Read [Stack Watch](11_Recent_Topics/stack_watch.md)
+- [ ] Read [Timeline: August – December 2026](11_Recent_Topics/timeline_2026_h2.md)
+- [ ] Read [Migration Guides playbook](11_Recent_Topics/migration_guides/README.md)
+- [ ] Migrated one of my own projects off a retired model ID and ran a regression check ([lab 21](05_Hands_On_Labs/notebooks/21_model_migration_regression_eval.ipynb))
 
-### Paper Digests (12 papers)
-- [ ] [ReasoningBank](11_Recent_Topics/paper_digests/reasoningbank.md)
-- [ ] [MIRIX](11_Recent_Topics/paper_digests/mirix.md)
-- [ ] [Zep Temporal KG](11_Recent_Topics/paper_digests/zep.md)
-- [ ] [SagaLLM](11_Recent_Topics/paper_digests/sagallm.md)
-- [ ] [VIGIL](11_Recent_Topics/paper_digests/vigil.md)
-- [ ] [Magentic-One](11_Recent_Topics/paper_digests/magentic_one.md)
+### Paper Digests (16)
 - [ ] [A2A Protocol](11_Recent_Topics/paper_digests/a2a_protocol.md)
-- [ ] [MCP](11_Recent_Topics/paper_digests/mcp.md)
+- [ ] [Agent Memory in Late 2026](11_Recent_Topics/paper_digests/agent_memory_2026.md)
+- [ ] [Benchmark Saturation](11_Recent_Topics/paper_digests/benchmark_saturation_2026.md)
+- [ ] [Claude Fable 5](11_Recent_Topics/paper_digests/claude_fable_5.md)
 - [ ] [ColPali](11_Recent_Topics/paper_digests/colpali.md)
-- [ ] [Search-R1](11_Recent_Topics/paper_digests/search_r1.md)
 - [ ] [GraphRAG](11_Recent_Topics/paper_digests/graphrag.md)
 - [ ] [HippoRAG 2](11_Recent_Topics/paper_digests/hipporag.md)
+- [ ] [Magentic-One](11_Recent_Topics/paper_digests/magentic_one.md)
+- [ ] [MCP](11_Recent_Topics/paper_digests/mcp.md)
+- [ ] [MIRIX](11_Recent_Topics/paper_digests/mirix.md)
+- [ ] [Nemotron-Cascade](11_Recent_Topics/paper_digests/nemotron_cascade.md)
+- [ ] [ReasoningBank](11_Recent_Topics/paper_digests/reasoningbank.md)
+- [ ] [SagaLLM](11_Recent_Topics/paper_digests/sagallm.md)
+- [ ] [Search-R1](11_Recent_Topics/paper_digests/search_r1.md)
+- [ ] [VIGIL](11_Recent_Topics/paper_digests/vigil.md)
+- [ ] [Zep Temporal KG](11_Recent_Topics/paper_digests/zep.md)
+
+### Competitions
+- [ ] Read [State of Competitive ML 2026](09_Competitions/state_of_competitions_2026.md)
+- [ ] Entered at least one competition
 
 ---
 

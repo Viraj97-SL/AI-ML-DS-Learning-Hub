@@ -41,6 +41,12 @@
 | **Trend Tracker: 31 → 39 topics** | Adaptive thinking and effort, stateless MCP, benchmark saturation, model deprecation as an engineering concern, and an **EU AI Act timeline** reflecting the 2026 deadline changes. |
 | **Framework and library versions** | Agent frameworks (LangGraph/LangChain 1.x, vendor agent SDKs, Microsoft Agent Framework), retrieval, LLMOps and the core data stack (pandas 3, Polars 2, Transformers 5) pinned to December 2026 releases. |
 | **Certifications corrected** | Retired exams flagged across all tracks (AWS ML Specialty, Azure AI-102 and DP-100) with current alternatives. |
+| **🆕 Library Upgrade Guide** | [Before-and-after fixes](04_Foundations/programming/library_upgrade_guide_2026.md) for pandas 3, NumPy 2, scikit-learn 1.10, PyTorch 2.16, Transformers 5, MLflow 3, Airflow 3, Pydantic v2 and more — for running any 2023–2025 tutorial on today's releases. |
+| **Data Scientist and ML Engineer tracks re-run** | The notebooks in both tracks were executed against pandas 3.1, NumPy 2.5 and scikit-learn 1.10, and everything that broke was fixed — including pandas 3 changes that fail *silently* (`df[col].fillna(..., inplace=True)` no longer updates the DataFrame). MLflow, FastAPI, Airflow and fine-tuning examples moved to current APIs. |
+| **🆕 State of Competitive ML 2026** | [What changed this year](09_Competitions/state_of_competitions_2026.md): coding agents in winning solutions, the first ARC Prize Grand Prize, AIMO's closure, Kaggle platform changes, what winners actually use, and a 2027 playbook. |
+| **Salary guide with sourced 2026 data** | [Salary Guide](00_Overview/salary_guide.md) now leads with figures from Levels.fyi, Robert Half, BLS and Stack Overflow, each linked, and separates them from indicative ranges. |
+| **Books, courses, papers** | [Books](07_Resources/books.md) (2025–2026 editions), [Courses](07_Resources/courses.md) (13 new or updated in 2026) and [Papers](07_Resources/papers.md) (a 2025–2026 reading list with award winners). |
+| **Progress tracker rebuilt** | [PROGRESS.md](PROGRESS.md) now links to every notebook that actually exists — the old checklist listed file names that had drifted from the repo. |
 | **AI Engineer interview prep** | Six new [late-2026 questions](06_Interview_Prep/ai_engineer/): model migration, stateless MCP, "is RAG dead with 1M context?", benchmark validity, effort vs. model tier. |
 
 ## What's New (August 2026)
@@ -169,7 +175,7 @@ The internet is full of scattered tutorials. This repo is different:
 Before diving into any track, build these foundations:
 
 - **[Mathematics & Statistics](04_Foundations/mathematics/)** - Linear algebra, calculus, probability
-- **[Python Programming](04_Foundations/programming/)** - From syntax to software engineering
+- **[Python Programming](04_Foundations/programming/)** - From syntax to software engineering, plus the [2026 Library Upgrade Guide](04_Foundations/programming/library_upgrade_guide_2026.md)
 - **[Statistics for DS/ML](04_Foundations/statistics/)** - Hypothesis testing, distributions, Bayesian thinking
 
 > Not sure where you fit? Check the [Learning Roadmaps →](00_Overview/learning_roadmaps.md) for Mermaid flowcharts with time estimates for each track.
@@ -190,7 +196,7 @@ Theory needs practice. We provide comprehensive guides for both competitive ML a
 
 - **[10 Deep Dive Blueprints](10_Hackathons/deep_dive_ideas/)** — Full architecture, MongoDB schemas, 90-second demo scripts, build order, judging rubric alignment
 - **[Starter Code](10_Hackathons/deep_dive_ideas/starter_code/)** — 4 runnable Python skeletons to get to a working demo in < 2 hours
-- **[Competitions Overview](09_Competitions/)** — Kaggle deep-dive, platform comparison, winning strategies with code
+- **[Competitions Overview](09_Competitions/)** — Kaggle deep-dive, platform comparison, winning strategies with code, and the [State of Competitive ML 2026](09_Competitions/state_of_competitions_2026.md)
 
 ---
 

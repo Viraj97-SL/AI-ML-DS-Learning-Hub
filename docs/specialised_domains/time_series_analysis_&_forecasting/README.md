@@ -314,6 +314,14 @@ Detect anomalies in a server metrics dataset (CPU usage, request latency). Imple
 
 ---
 
+## 2026 Update
+
+- **Foundation models are a serious baseline.** [Chronos-2](https://arxiv.org/abs/2510.15821) forecasts zero-shot with multivariate inputs and covariates. Try it before building a custom model, and compare it against a seasonal-naive baseline.
+- **Tabular foundation models for small data:** [TabPFN-2.5](https://arxiv.org/abs/2511.08667) handles up to 50,000 rows without training, and appeared in winning competition solutions for the first time in 2025 ([State of Competitive ML 2026](../../../09_Competitions/state_of_competitions_2026.md)).
+- **pandas 3 breaks old time series code.** Frequency aliases changed (`"M"`→`"ME"`, `"Q"`→`"QE"`, `"Y"`→`"YE"`, `"H"`→`"h"`, `"T"`→`"min"`), `fillna(method="ffill")` became `.ffill()`, and datetimes default to microsecond rather than nanosecond resolution. Details: [Library Upgrade Guide](../../../04_Foundations/programming/library_upgrade_guide_2026.md#pandas-3).
+
+---
+
 ## Related Topics
 - [Time Series Notebook →](../../../01_Data_Scientist/advanced/03_time_series.ipynb) — Hands-on time series with code
 - [Statistics Foundations →](../../../04_Foundations/statistics/05_experimental_design.ipynb)

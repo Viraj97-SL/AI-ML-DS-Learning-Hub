@@ -109,7 +109,7 @@ training_args = TrainingArguments(
     per_device_eval_batch_size=32,
     warmup_steps=500,
     weight_decay=0.01,
-    evaluation_strategy="epoch",
+    eval_strategy="epoch",
     save_strategy="epoch",
     load_best_model_at_end=True,
     fp16=torch.cuda.is_available(),
@@ -142,7 +142,7 @@ nlp_pipeline = Pipeline([
         min_df=2,                # ignore rare terms
         strip_accents="unicode",
     )),
-    ("clf", LogisticRegression(C=1.0, max_iter=1000, n_jobs=-1)),
+    ("clf", LogisticRegression(C=1.0, max_iter=1000)),
 ])
 
 # Fit and evaluate
@@ -244,6 +244,16 @@ Use T5 or BART for abstractive summarization of long articles. Then implement ex
 
 **Project 4 — Movie Recommendation System**
 Build a content-based movie recommender using TF-IDF on movie plot summaries. Create a FastAPI endpoint that takes a movie title and returns the top 5 most similar movies. See this [end-to-end tutorial](https://www.youtube.com/watch?v=IoL9FzHvL3I) for an example.
+
+---
+
+## 2026 Update
+
+- **Transformers 5 is PyTorch-only**, and several task pipelines were removed (`summarization`, `translation`, `question-answering`, `text2text-generation`) — use `pipeline("text-generation")` with a chat model instead. `Trainer` now takes `eval_strategy` and `processing_class`. Details: [Library Upgrade Guide](../../04_Foundations/programming/library_upgrade_guide_2026.md#hugging-face-transformers-5-datasets-4-trl).
+- **Multi-turn reliability:** [LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120) (ICLR 2026 Outstanding Paper) shows models degrade sharply when a task is spread over several turns. Evaluate conversations, not just single prompts.
+- **Limits of dense retrieval:** [On the Theoretical Limitations of Embedding-Based Retrieval](https://arxiv.org/abs/2508.21038) proves embedding size caps what a single-vector retriever can return — the case for hybrid (BM25 + dense) search.
+- **Courses:** Stanford's [CS224N](https://web.stanford.edu/class/cs224n/) 2026 syllabus adds agents, tool use and RAG; [CS336](https://cs336.stanford.edu/) builds a language model from scratch.
+- **More:** the 2025–2026 section of the [Papers list](../../07_Resources/papers.md#20252026-what-to-add-to-your-reading-list).
 
 ---
 

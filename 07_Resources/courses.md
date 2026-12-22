@@ -213,6 +213,30 @@
 
 ---
 
+### 🆕 New and Updated in 2026
+
+Checked on each provider's page in December 2026.
+
+| Course | Provider | Cost | Why take it |
+|--------|----------|------|-------------|
+| [Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/) | DeepLearning.AI (Andrew Ng) | Free to audit | About 10 hours on agent design patterns; page updated Dec 2026 |
+| [MCP: Build Rich-Context AI Apps with Anthropic](https://www.deeplearning.ai/short-courses/mcp-build-rich-context-ai-apps-with-anthropic/) | DeepLearning.AI + Anthropic | Free | Two-hour practical introduction to the Model Context Protocol |
+| [AI Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction) | Hugging Face | Free, with certificate | smolagents, LlamaIndex and LangGraph, hands-on |
+| [MCP Course](https://huggingface.co/learn/mcp-course/unit0/introduction) | Hugging Face + Anthropic | Free, with certificate | Build and deploy MCP servers and clients |
+| [5-Day AI Agents Intensive](https://www.kaggle.com/learn-guide/5-day-agents-vibecoding) | Google + Kaggle | Free | Ran live in June 2026 with 353,000+ registrations; now self-paced |
+| [5-Day AI Evaluation Intensive](https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/) | Google + Kaggle | Free | **Upcoming: 25–29 January 2027** |
+| [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | Microsoft | Free (MIT licence) | 18 lessons including MCP/A2A, context engineering, memory and agent security |
+| [CS336: Language Modeling from Scratch](https://cs336.stanford.edu/) | Stanford | Free lectures | Spring 2026 edition adds RL post-training; build an LLM stack end to end |
+| [CS224N: NLP with Deep Learning](https://web.stanford.edu/class/cs224n/) | Stanford | Free (public videos are from 2024) | 2026 syllabus adds agents, tool use, RAG and reasoning |
+| [CS25: Transformers United](https://web.stanford.edu/class/cs25/) | Stanford | Free to audit | Seminar series, sixth run in spring 2026 |
+| [MIT 6.S191: Introduction to Deep Learning](https://introtodeeplearning.com/) | MIT | Free | Next run 4–8 January 2027 |
+| [Anthropic Academy](https://academy.claude.com/) | Anthropic | Free | AI fluency and human–agent teamwork courses |
+| [OpenAI Academy](https://academy.openai.com/) | OpenAI | — | Tracks for work, building with the API, and teaching |
+
+**Unchanged in 2026:** fast.ai's *Practical Deep Learning for Coders* is still the 2022 edition (still worth taking), and Eureka Labs' LLM101n remains in development.
+
+---
+
 ## 4. Cloud Provider Certifications
 
 ### 🏅 AWS (Amazon Web Services)

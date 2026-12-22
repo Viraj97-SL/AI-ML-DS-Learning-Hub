@@ -6,6 +6,38 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 
 ---
 
+## [3.3.0] - 2026-12
+
+### Added
+- `04_Foundations/programming/library_upgrade_guide_2026.md` — before-and-after tables for pandas 3, NumPy 2, scikit-learn 1.10, Matplotlib/seaborn, XGBoost/LightGBM, PyTorch 2.16, Transformers 5 / Datasets 4 / TRL, MLflow 3, FastAPI + Pydantic v2, Airflow 3, Evidently 0.7 and Polars
+- `09_Competitions/state_of_competitions_2026.md` — 2026 in competitive ML, with a 2027 playbook
+- `07_Resources/papers.md` — "2025–2026" reading list (21 papers, arXiv IDs checked) and conference award links
+- `07_Resources/courses.md` — "New and Updated in 2026" table (13 courses)
+- `07_Resources/books.md` — 2025–2026 titles and editions
+- `00_Overview/salary_guide.md` — "2026 Market Data (Sourced)" section
+- "2026 Update" sections on the seven curated `docs/` topic pages
+- MkDocs navigation: Recent Topics, Hackathons, Library Upgrade Guide, State of Competitive ML
+
+### Changed
+- Data Scientist and ML Engineer notebooks executed against pandas 3.1, NumPy 2.5, scikit-learn 1.10, Matplotlib 3.11, XGBoost 3.5 and LightGBM 4.7; failures fixed (see below)
+- MLflow examples: registry stages → aliases (`models:/name@champion`), `artifact_path=` → `name=`
+- FastAPI examples: `@app.on_event` → `lifespan`; Pydantic `@validator` → `@field_validator`, `.dict()` → `.model_dump()`
+- Airflow examples: Airflow 3 imports (`airflow.sdk`, standard provider), `schedule`, `logical_date`
+- Fine-tuning examples: `eval_strategy`, `warmup_steps`, `SFTConfig`, `processing_class`, `dtype`
+- PyTorch examples: `torch.amp` in place of `torch.cuda.amp`; TorchScript exercise replaced with `torch.compile` / `torch.export`
+- `requirements.txt` — floors raised (`numpy>=2.0`, `pandas>=2.2`, `matplotlib>=3.9`, `seaborn>=0.13`, `scikit-learn>=1.5`, `xgboost>=2.1`, `torch>=2.6`, `transformers>=5.0`, `mlflow>=3.0`)
+- `PROGRESS.md` — regenerated from the files that exist, with links
+- `09_Competitions/` — platform table corrected (Codabench, Zindi), 2025–2026 landmark competitions added, Kaggle guide notes for 2026
+
+### Fixed
+- pandas 3: `freq='H'` → `'h'`; `df[col].fillna(..., inplace=True)` (silently a no-op under Copy-on-Write) → assignment; string-column `.values.reshape` → `.to_frame()`
+- Matplotlib 3.11: `boxplot(labels=)` → `tick_labels=`; seaborn palette keyed by the wrong type
+- scikit-learn: `TSNE(n_iter=)` → `max_iter=`; XGBoost `early_stopping_rounds` moved from `fit()` to the constructor
+- NumPy 2: `np.trapz` → `np.trapezoid`; `timedelta` given a NumPy integer
+- `datetime.utcnow()` → `datetime.now(timezone.utc)`
+
+---
+
 ## [3.2.0] - 2026-12
 
 ### Added

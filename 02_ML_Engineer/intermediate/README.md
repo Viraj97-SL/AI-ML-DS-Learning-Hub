@@ -121,10 +121,10 @@ with mlflow.start_run(run_name="XGBoost_tuned"):
 
     model_xgb = xgb.XGBClassifier(
         **{k: v for k, v in params_xgb.items() if k != "model_type"},
-        random_state=42, n_jobs=-1, eval_metric="auc"
+        random_state=42, n_jobs=-1, eval_metric="auc",
+        early_stopping_rounds=20,   # XGBoost 2.1+: set on the estimator, not in fit()
     )
-    model_xgb.fit(X_train, y_train, eval_set=[(X_test, y_test)],
-                   early_stopping_rounds=20, verbose=False)
+    model_xgb.fit(X_train, y_train, eval_set=[(X_test, y_test)], verbose=False)
 
     y_proba_xgb = model_xgb.predict_proba(X_test)[:, 1]
     y_pred_xgb = model_xgb.predict(X_test)
@@ -527,16 +527,14 @@ async def predict(body: PredictionInput, request: Request):
 ## Week 9–10: Model Monitoring & Drift Detection
 
 ```python
-# pip install evidently
+# pip install "evidently>=0.7"
+# Evidently 0.7 redesigned the API (this is the new one). As of Dec 2026 it does not
+# import alongside pandas 3 — run monitoring code in an environment with pandas<3.
 import pandas as pd
 import numpy as np
-from evidently import ColumnMapping
-from evidently.report import Report
-from evidently.metric_preset import DataDriftPreset, TargetDriftPreset, DataQualityPreset
-from evidently.metrics import (
-    DatasetDriftMetric, DatasetMissingValuesMetric,
-    ColumnDriftMetric, ClassificationQualityMetric
-)
+from evidently import Report, Dataset, DataDefinition
+from evidently.presets import DataDriftPreset, DataSummaryPreset
+from evidently.metrics import DatasetMissingValueCount, ValueDrift
 
 # Simulate reference (training) data and production data
 np.random.seed(42)
@@ -561,31 +559,34 @@ current_data = pd.DataFrame({
     "target": np.random.randint(0, 2, n),
 })
 
-column_mapping = ColumnMapping(
-    target="target",
-    prediction="prediction",
-    numerical_features=["feature_1", "feature_2", "feature_3"],
-    categorical_features=["feature_4"]
+# DataDefinition replaces the old ColumnMapping
+definition = DataDefinition(
+    numerical_columns=["feature_1", "feature_2", "feature_3"],
+    categorical_columns=["feature_4", "prediction", "target"],
 )
+reference = Dataset.from_pandas(reference_data, data_definition=definition)
+current = Dataset.from_pandas(current_data, data_definition=definition)
 
 # ── Data Drift Report ────────────────────────────────────────
-report = Report(metrics=[
-    DataDriftPreset(),
-    DataQualityPreset(),
-    DatasetMissingValuesMetric(),
-    ColumnDriftMetric(column_name="feature_1"),  # Monitor specific column
+report = Report([
+    DataDriftPreset(),                 # drift test per column + drifted-column count
+    DataSummaryPreset(),               # replaces DataQualityPreset
+    DatasetMissingValueCount(),
+    ValueDrift(column="feature_1"),    # Monitor a specific column
 ])
 
-report.run(reference_data=reference_data, current_data=current_data,
-           column_mapping=column_mapping)
+# Note the order (current first, then reference); run() returns the result
+snapshot = report.run(current, reference)
 
-report.save_html("monitoring/data_drift_report.html")
+snapshot.save_html("monitoring/data_drift_report.html")
 print("Drift report saved!")
 
 # Extract metrics programmatically
-result = report.as_dict()
-drift_detected = result["metrics"][0]["result"]["dataset_drift"]
-print(f"Dataset drift detected: {drift_detected}")
+metrics = snapshot.dict()["metrics"]
+drifted = next(m for m in metrics if m["metric_name"].startswith("DriftedColumnsCount"))
+share = drifted["value"]["share"]           # fraction of columns that drifted
+drift_detected = share >= 0.5               # the preset's default dataset-drift threshold
+print(f"Drifted columns: {drifted['value']['count']:.0f} ({share:.0%}) | dataset drift: {drift_detected}")
 
 # ── Programmatic alerts ──────────────────────────────────────
 def check_drift_and_alert(reference, current, threshold=0.05):

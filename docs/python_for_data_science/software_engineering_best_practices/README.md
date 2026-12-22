@@ -402,6 +402,17 @@ Write a suite of 20+ pytest tests for a data preprocessing pipeline: test happy 
 
 ---
 
+## 2026 Update
+
+- **Target Python 3.12 or newer.** It is the oldest version supported by all of pandas 3.1, NumPy 2.5, scikit-learn 1.10 and PyTorch 2.16.
+- **Let the linter do migrations.** `ruff check --select NPY201 --fix` rewrites NumPy 2 removals; `AIR301`/`AIR302` do the same for Airflow 3.
+- **Pydantic v2 and FastAPI:** `@field_validator` replaces `@validator`, `model_dump()` replaces `.dict()`, and a `lifespan` context manager replaces `@app.on_event`.
+- **Upgrade in a fresh environment and compare outputs,** not just exit codes — pandas 3's string and datetime changes can alter results without raising.
+
+Full before-and-after tables: [Library Upgrade Guide](../../../04_Foundations/programming/library_upgrade_guide_2026.md).
+
+---
+
 ## Related Topics
 - [Python for DS Guide →](../../../04_Foundations/programming/python_for_ds.md)
 - [MLOps & CI/CD Notebook →](../../../02_ML_Engineer/intermediate/07_mlops_cicd.ipynb)

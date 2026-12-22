@@ -112,15 +112,20 @@ def evaluate_and_promote(
 
     if delta >= min_improvement:
         client = mlflow.tracking.MlflowClient()
-        # Transition current production to archived
-        current_versions = client.get_latest_versions('production_model', stages=['Production'])
-        for v in current_versions:
-            client.transition_model_version_stage('production_model', v.version, 'Archived')
+        # MLflow aliases replace the deprecated registry stages.
+        # Keep a pointer to the outgoing champion so rollback is one call.
+        try:
+            current = client.get_model_version_by_alias('production_model', 'champion')
+        except mlflow.exceptions.MlflowException:
+            current = None  # first promotion: no champion yet
 
-        # Promote new model
-        new_versions = client.get_latest_versions('production_model', stages=['None'])
-        if new_versions:
-            client.transition_model_version_stage('production_model', new_versions[-1].version, 'Production')
+        # Promote the newest registered version
+        versions = client.search_model_versions("name='production_model'")
+        if versions:
+            newest = max(versions, key=lambda v: int(v.version))
+            if current is not None and current.version != newest.version:
+                client.set_registered_model_alias('production_model', 'previous', current.version)
+            client.set_registered_model_alias('production_model', 'champion', newest.version)
             print(f"✅ New model promoted! Delta: +{delta:.4f}")
             return 'promoted'
 

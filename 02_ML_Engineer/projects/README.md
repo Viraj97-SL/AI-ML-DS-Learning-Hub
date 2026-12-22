@@ -102,7 +102,7 @@ def health():
 def predict(request: PredictionRequest):
     with REQUEST_LATENCY.time():
         try:
-            result = predictor.predict(request.dict())
+            result = predictor.predict(request.model_dump())
             REQUEST_COUNT.labels(result=str(result.prediction)).inc()
             return result
         except Exception as e:

@@ -4,6 +4,8 @@
 
 **Difficulty:** Beginner | Intermediate | Advanced | Expert
 
+> **Updated December 2026.** New and revised titles from 2025–2026 are marked 🆕. Publication details were checked on the publisher's or author's page.
+
 ---
 
 ## Data Science Books
@@ -26,7 +28,8 @@
 
 | # | Title | Author | Level | Free? | Notes |
 |---|-------|--------|-------|-------|-------|
-| 1 | Hands-On ML with Scikit-Learn, Keras & TF | Aurélien Géron | Intermediate | Notebooks free on [GitHub](https://github.com/ageron/handson-ml3) | The most practical ML book. Read this first. |
+| 1 | 🆕 Hands-On Machine Learning with Scikit-Learn and PyTorch | Aurélien Géron | Intermediate | No — see the [author's page](https://ageron.github.io) | O'Reilly, Oct 2025. The PyTorch successor to the classic: classical ML through transformers, diffusion and RL. **Read this first.** |
+| 1b | Hands-On ML with Scikit-Learn, Keras & TF (3rd ed.) | Aurélien Géron | Intermediate | Notebooks free on [GitHub](https://github.com/ageron/handson-ml3) | The earlier Keras/TensorFlow edition — still good if your team uses Keras |
 | 2 | The Hundred-Page Machine Learning Book | Andriy Burkov | Intermediate | [Free draft](http://themlbook.com/) | Dense, concise, excellent overview |
 | 3 | Introduction to Statistical Learning (ISLR) | James, Witten, Hastie, Tibshirani | Int-Advanced | [Free PDF (official)](https://www.statlearning.com/) | The ML theory bible for practitioners |
 | 4 | The Elements of Statistical Learning | Hastie, Tibshirani, Friedman | Advanced-Expert | [Free PDF (official)](https://hastie.su.domains/ElemStatLearn/) | Graduate-level. Read ISLR first. |
@@ -44,7 +47,7 @@
 | 2 | Dive into Deep Learning (D2L) | Zhang et al. | Intermediate | [Free (d2l.ai)](https://d2l.ai/) | Interactive, multi-framework, best online DL book |
 | 3 | Neural Networks and Deep Learning | Michael Nielsen | Intermediate | [Free online](http://neuralnetworksanddeeplearning.com/) | Intuitive, beautifully written intro |
 | 4 | Practical Deep Learning for Coders | Jeremy Howard, Sylvain Gugger | Intermediate | [fastbook GitHub](https://github.com/fastai/fastbook) | Top-down approach, extremely practical |
-| 5 | Deep Learning with Python | François Chollet | Intermediate | No | Keras creator. Great practical intro. |
+| 5 | 🆕 Deep Learning with Python (3rd ed.) | François Chollet, Matthew Watson | Intermediate | No — [Manning](https://www.manning.com/books/deep-learning-with-python-third-edition) | Sept 2025. Keras 3 on JAX/PyTorch/TensorFlow; adds transformers, a GPT-style LLM and diffusion |
 | 6 | Understanding Deep Learning | Simon Prince | Int-Advanced | [Free (udlbook.github.io)](https://udlbook.github.io/udlbook/) | The newest and arguably best |
 
 ---
@@ -71,6 +74,10 @@
 | 3 | AI Engineering | Chip Huyen | Intermediate | No | 2025 release — modern AI systems design |
 | 4 | Build a Large Language Model from Scratch | Sebastian Raschka | Int-Advanced | [GitHub code (free)](https://github.com/rasbt/LLMs-from-scratch) | Build GPT from scratch — fantastic |
 | 5 | Natural Language Processing with Transformers | Lewis Tunstall et al. | Intermediate | [Hugging Face (free)](https://huggingface.co/learn/nlp-course/) | The Hugging Face guide |
+| 6 | 🆕 Build a Reasoning Model (From Scratch) | Sebastian Raschka | Int-Advanced | No — [Manning](https://www.manning.com/books/build-a-reasoning-model-from-scratch) | June 2026. Inference-time reasoning, RL with verifiable rewards (GRPO), distillation — the natural sequel to #4 |
+| 7 | 🆕 AI Agents in Action (2nd ed.) | Micheal Lanham | Intermediate | No — [Manning](https://www.manning.com/books/ai-agents-in-action-second-edition) | June 2026, largely rewritten: agent design, MCP, multi-agent systems, memory, evaluation |
+| 8 | 🆕 AI Agents and Applications: With LangChain, LangGraph, and MCP | Roberto Infante | Intermediate | No — [Manning](https://www.manning.com/books/ai-agents-and-applications) | Feb 2026. Context engineering, advanced RAG, LangGraph workflows |
+| 9 | 🆕 Evals for AI Engineers | Shreya Shankar, Hamel Husain | Intermediate | No | O'Reilly, Oct 2026 *(publication details reported, not checked on the publisher page)*. Systematic testing of LLM applications |
 
 ---
 
@@ -123,7 +130,7 @@
 ## Reading Order Recommendations
 
 ### For Complete Beginners (Start Here)
-1. Think Stats (free) → Python Data Science Handbook (free) → Hands-On ML (3rd ed.)
+1. Think Stats (free) → Python Data Science Handbook (free) → Hands-On ML (PyTorch edition, 2025)
 
 ### For DS Career Track
 1. Python Data Science Handbook → Hands-On ML → ISLR → Statistical Rethinking
@@ -132,7 +139,9 @@
 1. Hands-On ML → Designing ML Systems → Designing Data-Intensive Applications → D2L
 
 ### For AI Engineer Career Track
-1. Build an LLM from Scratch → NLP with Transformers → AI Engineering (Chip Huyen) → Prompt Engineering for LLMs
+1. Build an LLM from Scratch → AI Engineering (Chip Huyen) → AI Agents in Action (2nd ed.) → Evals for AI Engineers → Build a Reasoning Model (From Scratch)
+
+> **Still current without a new edition (checked Dec 2026):** *Build a Large Language Model (From Scratch)* (2024), *Python for Data Analysis* (3rd ed. — predates pandas 3; pair it with the [pandas 3 migration notes](../04_Foundations/programming/library_upgrade_guide_2026.md)), *Designing Machine Learning Systems* (2022), *Hands-On Large Language Models* (2024), and Bishop's *Deep Learning: Foundations and Concepts*.
 
 ---
 

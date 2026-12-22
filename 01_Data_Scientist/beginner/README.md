@@ -276,7 +276,7 @@ for bar, val in zip(bars, values):
 
 # 5. Box plot
 data_groups = [np.random.normal(0, std, 100) for std in [0.5, 1, 1.5, 2, 2.5]]
-axes[1, 1].boxplot(data_groups, labels=["A", "B", "C", "D", "E"],
+axes[1, 1].boxplot(data_groups, tick_labels=["A", "B", "C", "D", "E"],
                    patch_artist=True,
                    boxprops=dict(facecolor="steelblue", alpha=0.7))
 axes[1, 1].set_title("Box Plot (Distribution Comparison)")

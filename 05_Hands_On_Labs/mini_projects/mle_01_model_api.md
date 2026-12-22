@@ -58,7 +58,7 @@ from pathlib import Path
 from typing import Any
 import numpy as np
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 
 app = FastAPI(title='ML Prediction API', version='1.0.0')
 
@@ -68,14 +68,16 @@ with open('model_meta.json') as f:
     META = json.load(f)
 
 class PredictionRequest(BaseModel):
-    features: list[float] = Field(..., min_items=10, max_items=10,
+    features: list[float] = Field(..., min_length=10, max_length=10,
                                    description='10 numerical features for prediction')
 
-    @validator('features', each_item=True)
-    def check_finite(cls, v):
-        if not (v == v) or abs(v) > 1e9:  # NaN check and range check
-            raise ValueError('Feature values must be finite numbers')
-        return v
+    @field_validator('features')
+    @classmethod
+    def check_finite(cls, values: list[float]) -> list[float]:
+        for v in values:
+            if not (v == v) or abs(v) > 1e9:  # NaN check and range check
+                raise ValueError('Feature values must be finite numbers')
+        return values
 
 class PredictionResponse(BaseModel):
     prediction: int

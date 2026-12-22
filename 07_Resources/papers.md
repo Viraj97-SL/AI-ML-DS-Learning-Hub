@@ -180,6 +180,78 @@
 
 ---
 
+## 2025–2026: What to Add to Your Reading List
+
+Each entry was checked on its arXiv (or journal) page in December 2026.
+
+### Reasoning and RL Post-Training
+
+| Paper | Date | Why read it |
+|-------|------|-------------|
+| [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948) | Jan 2025 | RL alone elicits reasoning without human-written traces — the paper that opened up open-weight reasoning models |
+| [Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?](https://arxiv.org/abs/2504.13837) | Apr 2025 | The sceptical counterpoint: RL improves hit rate but may not extend what the base model can solve. NeurIPS 2025 runner-up |
+| [Nemotron-Cascade](https://arxiv.org/abs/2512.13607) | Dec 2025 | Domain-by-domain cascaded RL. NeurIPS 2026 Best Paper — [digest](../11_Recent_Topics/paper_digests/nemotron_cascade.md) |
+| [Less is More: Recursive Reasoning with Tiny Networks](https://arxiv.org/abs/2510.04871) | Oct 2025 | A two-layer recursive model that beats far larger ones on puzzle reasoning |
+
+### Agents
+
+| Paper | Date | Why read it |
+|-------|------|-------------|
+| [AlphaEvolve: A coding agent for scientific and algorithmic discovery](https://arxiv.org/abs/2506.13131) | Jun 2025 | Evolutionary search with an LLM coding agent and automatic evaluators |
+| [LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120) | May 2025 | Reliability drops sharply from single-turn to multi-turn use. ICLR 2026 Outstanding Paper |
+
+### Retrieval and Memory
+
+| Paper | Date | Why read it |
+|-------|------|-------------|
+| [On the Theoretical Limitations of Embedding-Based Retrieval](https://arxiv.org/abs/2508.21038) | Aug 2025 | Embedding dimension caps which top-k sets are retrievable at all — the theory behind hybrid search |
+| [Memory in the Age of AI Agents](https://arxiv.org/abs/2512.13564) | Dec 2025 | Survey organising agent memory by forms, functions and dynamics. Then read the [2026 memory digest](../11_Recent_Topics/paper_digests/agent_memory_2026.md) |
+
+### Evaluation
+
+| Paper | Date | Why read it |
+|-------|------|-------------|
+| [Measuring AI Ability to Complete Long Software Tasks](https://arxiv.org/abs/2503.14499) | Mar 2025 | Introduces the task "time horizon" metric now quoted for every frontier model |
+| [Artificial Hivemind: The Open-Ended Homogeneity of Language Models](https://arxiv.org/abs/2510.22954) | Oct 2025 | Models converge on the same answers, within and across vendors. NeurIPS 2025 Best Paper |
+| Benchmark validity (four 2026 sources) | 2026 | See the [Benchmark Saturation digest](../11_Recent_Topics/paper_digests/benchmark_saturation_2026.md) |
+
+### Architecture and Small Models
+
+| Paper | Date | Why read it |
+|-------|------|-------------|
+| [Gated Attention for Large Language Models](https://arxiv.org/abs/2505.06708) | May 2025 | A sigmoid gate after attention improves training stability. NeurIPS 2025 Best Paper |
+| [Gemma 3 Technical Report](https://arxiv.org/abs/2503.19786) | Mar 2025 | Open multimodal models from 1B to 27B parameters with 128K context |
+
+### Tabular and Time Series Foundation Models
+
+| Paper | Date | Why read it |
+|-------|------|-------------|
+| [Accurate predictions on small data with a tabular foundation model](https://doi.org/10.1038/s41586-024-08328-6) (TabPFN v2) | Jan 2025, *Nature* | A pretrained transformer that rivals tuned gradient boosting on small tables — with no training |
+| [TabPFN-2.5](https://arxiv.org/abs/2511.08667) | Nov 2025 | Scales the approach to 50,000 rows and 2,000 features |
+| [Chronos-2: From Univariate to Universal Forecasting](https://arxiv.org/abs/2510.15821) | Oct 2025 | Zero-shot forecasting with multivariate inputs and covariates |
+
+### Interpretability and Memorisation
+
+| Paper | Date | Why read it |
+|-------|------|-------------|
+| [Open Problems in Mechanistic Interpretability](https://arxiv.org/abs/2501.16496) | Jan 2025 | The field's roadmap, by many of its leading groups |
+| [How much do language models memorize?](https://arxiv.org/abs/2505.24832) | May 2025 | Estimates model capacity at about 3.6 bits per parameter. ICML 2026 honourable mention |
+
+### World Models
+
+| Paper | Date | Why read it |
+|-------|------|-------------|
+| [V-JEPA 2](https://arxiv.org/abs/2506.09985) | Jun 2025 | Self-supervised video world model used for zero-shot robot planning |
+| [Training Agents Inside of Scalable World Models](https://arxiv.org/abs/2509.24527) (Dreamer 4) | Sep 2025 | Agents trained inside a learned world model |
+
+### Award Lists
+
+- [NeurIPS 2025 best papers](https://blog.neurips.cc/2025/11/26/announcing-the-neurips-2025-best-paper-awards/)
+- [ICLR 2026 outstanding papers](https://blog.iclr.cc/2026/04/23/announcing-the-iclr-2026-outstanding-papers/)
+- [NeurIPS 2026 best papers](https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/)
+
+---
+
 ## How to Read Papers Effectively
 
 ### The 3-Pass Method
@@ -192,7 +264,6 @@
 
 ### Tools for Paper Discovery
 - [arXiv.org](https://arxiv.org) — Preprint server for all ML papers
-- [Papers With Code](https://paperswithcode.com) — Papers + code + benchmarks
 - [Semantic Scholar](https://semanticscholar.org) — AI-powered paper search
 - [Connected Papers](https://connectedpapers.com) — Visualize related paper graph
 - [Alpha Signal](https://alphasignal.ai) — Curated top papers weekly

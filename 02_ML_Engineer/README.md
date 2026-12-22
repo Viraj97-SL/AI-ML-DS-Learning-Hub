@@ -4,6 +4,8 @@
 
 ML Engineers build, deploy, and maintain production-grade ML systems at scale. They bridge the gap between data science research and real-world software products. This is one of the highest-paying engineering roles in tech.
 
+> **Library versions (updated 22 December 2026):** Examples in this track use current APIs — MLflow 3 registry aliases, FastAPI `lifespan`, Pydantic v2, Airflow 3 imports, `torch.amp`, and the Transformers 5 / TRL trainer arguments. Notebooks that need only the core stack were re-run against pandas 3.1, NumPy 2.5 and scikit-learn 1.10; the Airflow, Kubernetes and GPU fine-tuning examples are reference code and were not executed. Before-and-after tables for every change: [Library Upgrade Guide](../04_Foundations/programming/library_upgrade_guide_2026.md).
+
 ---
 
 ## Track Overview

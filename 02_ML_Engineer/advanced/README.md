@@ -597,7 +597,7 @@ from transformers import (
     TrainingArguments,
 )
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training, TaskType
-from trl import SFTTrainer
+from trl import SFTTrainer, SFTConfig
 from datasets import load_dataset
 
 # ── 1. Configure 4-bit Quantization ──────────────────────────
@@ -618,7 +618,6 @@ model = AutoModelForCausalLM.from_pretrained(
     model_name,
     quantization_config=bnb_config,
     device_map="auto",       # Automatically distributes layers across GPUs
-    trust_remote_code=True,
 )
 model = prepare_model_for_kbit_training(model)  # Enable gradient checkpointing
 
@@ -648,13 +647,16 @@ You are a helpful assistant that answers questions accurately.<|eot_id|>
 <|start_header_id|>user<|end_header_id|>
 {example['instruction']}<|eot_id|>
 <|start_header_id|>assistant<|end_header_id|>
-{example['output']}<|eot_id|>"""
+{example['response']}<|eot_id|>"""
 
 dataset = load_dataset("databricks/databricks-dolly-15k", split="train")
 
 # ── 5. Training configuration ─────────────────────────────────
-training_args = TrainingArguments(
+# SFTConfig extends TrainingArguments with the SFT-specific options
+training_args = SFTConfig(
     output_dir="./llama3-finetuned",
+    max_length=2048,                 # was SFTTrainer(max_seq_length=...)
+    packing=True,                    # Pack multiple short sequences into one → faster training
     num_train_epochs=3,
     per_device_train_batch_size=4,
     gradient_accumulation_steps=4,   # Effective batch size = 4 * 4 = 16
@@ -668,8 +670,7 @@ training_args = TrainingArguments(
     bf16=True,                       # bfloat16 (better for modern GPUs)
     max_grad_norm=0.3,
     max_steps=-1,
-    warmup_ratio=0.03,
-    group_by_length=True,            # Group similar-length sequences → fewer pads
+    warmup_steps=0.03,               # float < 1 = ratio of total steps (replaces warmup_ratio)
     lr_scheduler_type="cosine",
     report_to="wandb",
     run_name="llama3-dolly-finetune",
@@ -678,13 +679,10 @@ training_args = TrainingArguments(
 # ── 6. SFT Trainer ────────────────────────────────────────────
 trainer = SFTTrainer(
     model=model,
-    train_dataset=dataset,
-    peft_config=lora_config,
-    max_seq_length=2048,
-    tokenizer=tokenizer,
+    train_dataset=dataset,           # model already wrapped by get_peft_model above, so no peft_config here
+    processing_class=tokenizer,      # was tokenizer=
     args=training_args,
     formatting_func=format_instruction,
-    packing=True,   # Pack multiple short sequences into one → faster training
 )
 
 print("Starting QLoRA fine-tuning...")
@@ -697,7 +695,7 @@ tokenizer.save_pretrained("./llama3-lora-adapter")
 
 # Optionally merge adapter into base model for faster inference
 from peft import PeftModel
-base_model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.bfloat16)
+base_model = AutoModelForCausalLM.from_pretrained(model_name, dtype=torch.bfloat16)
 merged_model = PeftModel.from_pretrained(base_model, "./llama3-lora-adapter")
 merged_model = merged_model.merge_and_unload()
 merged_model.save_pretrained("./llama3-finetuned-merged")
@@ -716,7 +714,7 @@ generator = pipeline(
     "text-generation",
     model="./llama3-finetuned-merged",
     device_map="auto",
-    torch_dtype=torch.bfloat16,
+    dtype=torch.bfloat16,
 )
 
 def evaluate_model(test_examples: list[dict], max_new_tokens: int = 256) -> dict:

@@ -274,6 +274,14 @@ Build a simple data observability system in Python: for each table in a SQLite/D
 
 ---
 
+## 2026 Update
+
+- **pandas 3 changes what "valid data" looks like.** Text columns are now dtype `str` rather than `object`, and datetimes default to microsecond resolution. Schema checks that compare against `object` or assume nanosecond timestamps need updating. Details: [Library Upgrade Guide](../../../04_Foundations/programming/library_upgrade_guide_2026.md#pandas-3).
+- **Copy-on-Write is always on**, so cleaning steps written as chained assignment (`df[mask]["col"] = ...`) silently do nothing — use `df.loc[mask, "col"] = ...`.
+- **Evidently's API was redesigned** (0.7+): `Report([...]).run(current, reference)` returns a result object, and `ColumnMapping` became `DataDefinition`. As of 22 December 2026 the latest Evidently release does not import alongside pandas 3.1, so keep monitoring jobs in their own environment with `pandas<3`. See the [guide](../../../04_Foundations/programming/library_upgrade_guide_2026.md#evidently-07).
+
+---
+
 ## Related Topics
 - [Data Engineer Track Overview →](../../../02_ML_Engineer/README.md)
 - [Feature Stores →](../../../02_ML_Engineer/intermediate/06_feature_stores.ipynb)

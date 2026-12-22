@@ -4,6 +4,8 @@
 
 Data Scientists extract insights from data, build predictive models, and communicate findings to drive business decisions. This track takes you from complete beginner to job-ready Data Scientist.
 
+> **Library versions (updated 22 December 2026):** The notebooks in this track were re-run against pandas 3.1, NumPy 2.5, scikit-learn 1.10 and Matplotlib 3.11, and fixed where those releases broke older code. If you follow an outside tutorial or book written before 2026 and hit errors, the [Library Upgrade Guide](../04_Foundations/programming/library_upgrade_guide_2026.md) lists the fix for each one. Use Python 3.12 or newer.
+
 ---
 
 ## Track Overview

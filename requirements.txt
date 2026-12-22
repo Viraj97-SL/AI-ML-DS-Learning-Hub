@@ -1,24 +1,27 @@
 # Core Data Science
-numpy>=1.24.0
-pandas>=2.0.0
-matplotlib>=3.7.0
-seaborn>=0.12.0
+# Floors raised Dec 2026: the notebooks use current APIs (freq='h', tick_labels=,
+# np.trapezoid, TSNE(max_iter=)). Tested with pandas 3.1, NumPy 2.5, scikit-learn 1.10.
+# See 04_Foundations/programming/library_upgrade_guide_2026.md
+numpy>=2.0.0
+pandas>=2.2.0
+matplotlib>=3.9.0
+seaborn>=0.13.0
 plotly>=5.14.0
 scipy>=1.10.0
 statsmodels>=0.14.0
 
 # Machine Learning
-scikit-learn>=1.3.0
-xgboost>=1.7.0
+scikit-learn>=1.5.0
+xgboost>=2.1.0
 lightgbm>=4.0.0
 catboost>=1.2.0
 
 # Deep Learning (choose one or both)
-torch>=2.0.0
+torch>=2.6.0
 # tensorflow>=2.13.0
 
 # NLP & Transformers
-transformers>=4.30.0
+transformers>=5.0.0  # fine-tuning examples use warmup_steps=<ratio>, which 4.x reads as a step count
 datasets>=2.13.0
 sentence-transformers>=2.2.0
 tokenizers>=0.13.0
@@ -37,7 +40,7 @@ chromadb>=0.4.0
 # pinecone-client>=2.2.0  # requires API key
 
 # MLOps
-mlflow>=2.7.0
+mlflow>=3.0.0
 # wandb>=0.15.0  # requires account
 
 # APIs & Serving

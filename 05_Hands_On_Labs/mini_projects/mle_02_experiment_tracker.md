@@ -87,20 +87,22 @@ print(f'Best run: {best_run.info.run_name}')
 print(f'Best AUC: {best_run.data.metrics["test_auc"]:.4f}')
 print(f'Best params: {best_run.data.params}')
 
-# Promote to production
-model_version = client.get_latest_versions('cancer_classifier', stages=['None'])[0]
-client.transition_model_version_stage(
+# Promote to production with an alias
+# (registry stages such as "Production" are deprecated in MLflow; aliases replace them)
+versions = client.search_model_versions("name='cancer_classifier'")
+model_version = max(versions, key=lambda v: int(v.version))   # newest registered version
+client.set_registered_model_alias(
     name='cancer_classifier',
+    alias='champion',
     version=model_version.version,
-    stage='Production'
 )
-print(f'Model v{model_version.version} promoted to Production!')
+print(f'Model v{model_version.version} is now the champion!')
 ```
 
 ### Step 4: Load and Use Production Model
 ```python
 # Load directly from registry (no hardcoded paths)
-production_model = mlflow.sklearn.load_model('models:/cancer_classifier/Production')
+production_model = mlflow.sklearn.load_model('models:/cancer_classifier@champion')
 
 import numpy as np
 sample = X_test[:5]

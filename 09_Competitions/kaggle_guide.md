@@ -68,6 +68,13 @@ kaggle kernels pull username/notebook-name -p ./notebooks/ --wp
 
 ---
 
+> **What changed in 2026** — read [State of Competitive ML 2026](state_of_competitions_2026.md) alongside this guide. In short:
+>
+> - **Coding agents are now part of winning workflows.** A 2026 Playground competition was won by a team that used LLM agents to run 850 experiments. The human still designs the validation scheme and decides what to trust.
+> - **Try a tabular foundation model as a baseline.** TabPFN appeared in winning solutions for the first time in 2025; gradient boosting (XGBoost, LightGBM, CatBoost) still dominates.
+> - **Open-weight LLMs win text competitions**, usually Qwen-family models served with vLLM and fine-tuned with Unsloth.
+> - **Old public notebooks break on new library versions.** pandas 3 and recent scikit-learn releases removed APIs that many 2022–2024 notebooks use; the fixes are in the [Library Upgrade Guide](../04_Foundations/programming/library_upgrade_guide_2026.md).
+
 ## 3. Notebook Environment Tips
 
 ### Kaggle Notebooks (free, browser-based)
@@ -236,11 +243,11 @@ training_args = TrainingArguments(
     num_train_epochs=3,
     per_device_train_batch_size=16,
     per_device_eval_batch_size=32,
-    warmup_ratio=0.1,
+    warmup_steps=0.1,  # float < 1 = ratio of total steps (replaces warmup_ratio)
     weight_decay=0.01,
     learning_rate=2e-5,
     lr_scheduler_type="cosine",
-    evaluation_strategy="epoch",
+    eval_strategy="epoch",
     save_strategy="epoch",
     load_best_model_at_end=True,
     fp16=True,
@@ -424,7 +431,7 @@ def target_encode(train: pd.DataFrame, test: pd.DataFrame,
 
     # Fill NaN with global mean
     global_mean = train[target].mean()
-    train_encoded.fillna(global_mean, inplace=True)
+    train_encoded = train_encoded.fillna(global_mean)
 
     # Test uses all training data
     test_encoded = test[col].map(train.groupby(col)[target].mean()).fillna(global_mean)

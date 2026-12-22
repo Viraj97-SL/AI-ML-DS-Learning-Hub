@@ -264,6 +264,18 @@ Deploy a scikit-learn model to SageMaker Serverless Inference or Vertex AI Serve
 
 ---
 
+## 2026 Update
+
+Whichever cloud you use, the open-source tools underneath changed this year:
+
+- **MLflow 3:** registry *stages* are deprecated in favour of *aliases* (`models:/name@champion`), and `log_model(..., name="model")` replaces `artifact_path`.
+- **Airflow 3:** DAG authoring imports moved to `airflow.sdk`, `schedule_interval` became `schedule`, and `execution_date` became `logical_date`.
+- **PyTorch 2.16:** TorchScript was removed — containers that serve `.pt` TorchScript archives need to move to `torch.export` or ONNX.
+
+Before-and-after code for each: [Library Upgrade Guide](../../../04_Foundations/programming/library_upgrade_guide_2026.md). For current model IDs and prices on the managed LLM services, see [Stack Watch](../../../11_Recent_Topics/stack_watch.md).
+
+---
+
 ## Related Topics
 - [MLOps & CI/CD Notebook →](../../../02_ML_Engineer/intermediate/07_mlops_cicd.ipynb)
 - [Distributed Training →](../../../02_ML_Engineer/advanced/01_distributed_training.ipynb)

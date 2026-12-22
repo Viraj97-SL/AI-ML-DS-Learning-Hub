@@ -56,27 +56,30 @@ print(f"  Production mean: {production['age'].mean():.1f}")
 ### Step 2: Generate Drift Report with Evidently
 ```python
 try:
-    from evidently.report import Report
-    from evidently.metric_preset import DataDriftPreset, DataQualityPreset
-    from evidently.metrics import DatasetDriftMetric, ColumnDriftMetric
+    # Evidently 0.7+ API. As of Dec 2026 Evidently does not import alongside pandas 3,
+    # so use an environment with pandas<3 (Step 3 below needs no Evidently at all).
+    from evidently import Report, Dataset
+    from evidently.presets import DataDriftPreset, DataSummaryPreset
 
-    report = Report(metrics=[
+    report = Report([
         DataDriftPreset(),
-        DataQualityPreset(),
+        DataSummaryPreset(),
     ])
 
-    report.run(reference_data=reference, current_data=production)
-    report.save_html('drift_report.html')
+    # Order is (current, reference); run() returns the result object
+    snapshot = report.run(Dataset.from_pandas(production), Dataset.from_pandas(reference))
+    snapshot.save_html('drift_report.html')
     print("Drift report saved to drift_report.html — open in browser!")
 
     # Get programmatic results
-    results = report.as_dict()
-    drift_detected = results['metrics'][0]['result']['dataset_drift']
-    drifted_columns = results['metrics'][0]['result']['number_of_drifted_columns']
+    metrics = snapshot.dict()['metrics']
+    drifted = next(m for m in metrics if m['metric_name'].startswith('DriftedColumnsCount'))
+    drifted_columns = int(drifted['value']['count'])
+    drift_detected = drifted['value']['share'] >= 0.5   # default dataset-drift threshold
     print(f"\nDataset drift detected: {drift_detected}")
     print(f"Drifted columns: {drifted_columns}")
 except ImportError:
-    print("pip install evidently")
+    print('pip install "evidently>=0.7"')
 ```
 
 ### Step 3: Manual Drift Tests (without Evidently)

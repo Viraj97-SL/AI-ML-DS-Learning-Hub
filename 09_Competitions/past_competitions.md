@@ -93,6 +93,24 @@ Each major Kaggle competition is a concentrated lesson in a specific ML challeng
 
 ---
 
+### Reasoning and Agents (2025–2026)
+
+| Competition | Platform | Year | Topic | Winner's Approach | Key Technique | Link |
+|-------------|----------|------|-------|-------------------|---------------|------|
+| **ARC Prize 2026 (ARC-AGI-2)** | Kaggle | 2026 | Abstract reasoning puzzles | Two agents solve independently, a third compares answers; 91.25% — first Grand Prize awarded | Independent solvers + verifier | [Results](https://arcprize.org/blog/arc-prize-2026-results-analysis) |
+| **ARC Prize 2026 (ARC-AGI-3)** | Kaggle | 2026 | Interactive reasoning games | LLM writes Python in a REPL and builds its own game emulator to test plans | Simulate before acting | [Results](https://arcprize.org/competitions/2026) |
+| **AIMO Progress Prize 3** | Kaggle | 2026 | Olympiad-level mathematics | Open-weight reasoning model in an agentic harness | Local open models, code execution | [Winners](https://aimoprize.com/updates/2026-06-24-aimo-3-winners-announced) |
+| **Playground Series S6E3** | Kaggle | 2026 | Tabular churn prediction | Human-directed LLM coding agents ran 850 experiments; 4-level stack of 150 models | Agent-assisted experimentation | [Write-up](https://developer.nvidia.com/blog/winning-a-kaggle-competition-with-generative-ai-assisted-coding/) |
+
+**What to learn from these competitions:**
+- Verification beats single-shot generation: generate several candidates, then check them
+- Give the model a sandbox to test ideas before it commits
+- Agents widen the search; validation design still decides who wins
+
+More context: [State of Competitive ML 2026](state_of_competitions_2026.md)
+
+---
+
 ## Summary: What to Learn Column
 
 | Technique | Best Taught By |
@@ -139,4 +157,4 @@ Each major Kaggle competition is a concentrated lesson in a specific ML challeng
 
 | Previous | Home | Next |
 |----------|------|------|
-| [Winning Strategies](winning_strategies.md) | [Main README](../README.md) | [Career Guide](../08_Career_Guide/) |
+| [Winning Strategies](winning_strategies.md) | [Main README](../README.md) | [State of Competitive ML 2026](state_of_competitions_2026.md) |

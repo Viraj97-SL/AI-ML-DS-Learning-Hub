@@ -82,7 +82,7 @@ graph TD
 
 | Service | Role |
 |---------|------|
-| Bedrock (Claude 3.5 Sonnet) | Core reasoning |
+| Bedrock (Claude Sonnet 5.6) | Core reasoning |
 | Lambda | Event-triggered agent steps |
 | EventBridge | Scheduled sleep-time consolidation |
 | S3 | Artifact storage |
@@ -137,7 +137,7 @@ graph TD
 ### Estimated Cost (48h hackathon)
 
 - MongoDB Atlas M10: ~$0.08/hr × 48h = **~$4**
-- AWS Bedrock (Claude 3.5 Sonnet): ~$0.003/1K output tokens × estimated usage = **~$5–15**
+- AWS Bedrock (Claude Sonnet 5.6): ~$0.01/1K output tokens × estimated usage = **~$5–15**
 - AWS Lambda + S3: **free tier sufficient**
 - **Total: ~$10–20 for a full hackathon**
 

@@ -54,8 +54,11 @@ The context window is how much text the model can "see" at once:
 ```
 GPT-3.5-turbo:  16K tokens  (~12,000 words)
 GPT-4o:         128K tokens (~96,000 words) — most books fit!
-Claude Sonnet:  200K tokens (~150,000 words)
-Gemini 1.5 Pro: 1M tokens   (~750,000 words)
+
+# Current generation (December 2026) — 1M tokens is now the standard tier:
+Claude 5 family (Fable/Opus/Sonnet/Haiku): 1M tokens
+GPT-6 family (Astra/Sol/Terra/Luna):       ~1.05M tokens
+Gemini 4 family (Carbon/Neon/Helium):      1M tokens
 ```
 
 **Implication:** For RAG systems, you need to fit retrieved documents + question + conversation history within this limit.
@@ -185,18 +188,18 @@ client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
 # Basic message
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     system="You are an expert Python programmer. Give concise, practical advice.",
     messages=[
         {"role": "user", "content": "What are the top 5 Python performance tips?"}
     ]
 )
-print(message.content[0].text)
+print(next(b.text for b in message.content if b.type == 'text'))
 
 # Streaming
 with client.messages.stream(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5-6",
     max_tokens=500,
     messages=[{"role": "user", "content": "Explain RAG in 5 sentences."}]
 ) as stream:
@@ -209,12 +212,12 @@ conversation = []
 def chat(user_message, system="You are a helpful assistant."):
     conversation.append({"role": "user", "content": user_message})
     response = client.messages.create(
-        model="claude-sonnet-4-6",
+        model="claude-sonnet-5-6",
         max_tokens=1024,
         system=system,
         messages=conversation
     )
-    assistant_message = response.content[0].text
+    assistant_message = next(b.text for b in response.content if b.type == 'text')
     conversation.append({"role": "assistant", "content": assistant_message})
     return assistant_message
 
@@ -237,8 +240,8 @@ def estimate_cost(input_text, output_tokens=500, model="gpt-4o"):
     costs = {
         "gpt-4o": {"input": 0.005, "output": 0.015},       # per 1K tokens
         "gpt-4o-mini": {"input": 0.00015, "output": 0.0006},
-        "claude-sonnet-4-6": {"input": 0.003, "output": 0.015},
-        "claude-haiku": {"input": 0.00025, "output": 0.00125},
+        "claude-sonnet-5-6": {"input": 0.002, "output": 0.010},
+        "claude-haiku-5-5": {"input": 0.0001, "output": 0.0005},
     }
     if model not in costs:
         return "Unknown model"

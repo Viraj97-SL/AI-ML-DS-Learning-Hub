@@ -176,8 +176,8 @@ stream_processor = {
 
 | Service | Use |
 |---------|-----|
-| **Bedrock Claude Sonnet 4.6** | VesselAgent reroute reasoning + CascadeAggregator narrative |
-| **Bedrock Claude Haiku 4.5** | ConsumerAgent price propagation (high volume, low complexity) |
+| **Bedrock Claude Sonnet 5.6** | VesselAgent reroute reasoning + CascadeAggregator narrative |
+| **Bedrock Claude Haiku 5.5** | ConsumerAgent price propagation (high volume, low complexity) |
 | **Atlas Stream Processing** | Real AIS vessel position ingestion |
 | **EventBridge** | Disruption event triggers all 5 agents simultaneously |
 | **Step Functions** | Orchestrate multi-round A2A negotiation with timeout |

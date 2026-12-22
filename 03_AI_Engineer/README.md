@@ -2,7 +2,11 @@
 
 > **"Build intelligent products that millions of people use every day."**
 
-AI Engineers build AI-powered applications and systems using Large Language Models (LLMs) and other foundation models. This is the fastest-growing engineering specialty in 2024-2025, and the barrier to entry is lower than you might think.
+AI Engineers build AI-powered applications and systems using Large Language Models (LLMs) and other foundation models. This is the fastest-growing engineering specialty of 2024–2026, and the barrier to entry is lower than you might think.
+
+---
+
+> **Model IDs — read before running (December 2026):** Claude examples in this track use the current Claude 5 model IDs. **OpenAI examples still use `gpt-4o` / `gpt-4o-mini`, which OpenAI shuts down on 14 January 2027** (vendor-named replacement: `gpt-6-luna`). The swap is not always a one-word change: GPT-6 models reason by default, so remove `temperature` / `top_p`, and move tool-calling code to the Responses API. See the [Model ID Migration Table](../11_Recent_Topics/stack_watch.md#model-id-migration-table-what-to-change-in-your-code) for exact steps.
 
 ---
 
@@ -52,7 +56,7 @@ PHASE 4: Expert (Ongoing)
 | Category | Skills |
 |----------|--------|
 | LLM APIs | OpenAI, Anthropic Claude, Google Gemini, Mistral, open-source |
-| Frameworks | LangChain, LlamaIndex, AutoGen, CrewAI |
+| Frameworks | LangChain / LangGraph 1.x, LlamaIndex, CrewAI, vendor agent SDKs (Claude Agent SDK, OpenAI Agents SDK, Google ADK) |
 | Vector Databases | Chroma, Pinecone, Weaviate, Qdrant, pgvector |
 | Embeddings | OpenAI Embeddings, SentenceTransformers |
 | Prompt Engineering | Zero-shot, few-shot, CoT, ReAct, meta-prompting |
@@ -141,7 +145,7 @@ PHASE 4: Expert (Ongoing)
 
 ### Advanced Projects
 - [ ] Fine-tuned LLM for a specific domain (legal, medical, etc.)
-- [ ] Multi-agent research system (AutoGen / CrewAI)
+- [ ] Multi-agent research system (LangGraph / CrewAI / a vendor agent SDK)
 - [ ] AI-powered SaaS product (idea → full product)
 - [ ] Custom Evaluation Framework for LLM outputs
 
@@ -240,7 +244,8 @@ Thought → Action → Observation → Thought → ... → Final Answer
 - IBM AI Engineering Professional Certificate (Coursera) — RAG, agents, LangChain end-to-end
 - IBM RAG and Agentic AI Professional Certificate (Coursera)
 - AWS Certified AI Practitioner
-- Microsoft Certified: Azure AI Engineer Associate
+- AWS Certified Machine Learning Engineer — Associate (if you deploy on AWS)
+- ~~Microsoft Certified: Azure AI Engineer Associate (AI-102)~~ — **retired**; check [Microsoft Learn credentials](https://learn.microsoft.com/en-us/credentials/) for the current AI engineering exam before you book anything
 
 ### Essential Reading (Free)
 | Resource | Link |

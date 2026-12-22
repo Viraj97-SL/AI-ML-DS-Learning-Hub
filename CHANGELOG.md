@@ -6,6 +6,45 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 
 ---
 
+## [3.2.0] - 2026-12
+
+### Added
+- `11_Recent_Topics/paper_digests/nemotron_cascade.md` — digest of the NeurIPS 2026 Best Paper (cascaded RL for reasoning models)
+- `11_Recent_Topics/stack_watch.md` — "What Changed Since June 2026", **Model ID Migration Table** (OpenAI, Anthropic, Google deprecations and API gotchas), Agent Protocols, and Core Python Data Stack sections
+- `11_Recent_Topics/2025_2026_trends.md` — trends #32–#39, NeurIPS 2026 award list, and an EU AI Act timeline reflecting the 2026 deadline changes
+- `06_Interview_Prep/ai_engineer/README.md` — six late-2026 interview questions (Q11–Q16)
+- Model-ID deprecation notices at the top of `03_AI_Engineer/README.md` and `05_Hands_On_Labs/README.md`
+
+### Changed
+- `11_Recent_Topics/stack_watch.md` — model landscape rewritten for December 2026 (Claude 5, GPT-6, Gemini 4 families) with API IDs and prices from vendor pages; agent framework, retrieval, LLMOps and fine-tuning tables updated to current releases
+- `11_Recent_Topics/paper_digests/mcp.md` — updated for the stateless `2026-07-28` specification
+- `11_Recent_Topics/paper_digests/a2a_protocol.md` — updated for v1.0.0 and Agentic AI Foundation governance
+- `11_Recent_Topics/paper_digests/claude_fable_5.md` — updated for Fable 5.2 and the current family; thinking section rewritten for adaptive thinking and effort
+- `03_AI_Engineer/advanced/07_reasoning_models.ipynb` — API functions updated (GPT-6 `reasoning_effort`, Claude adaptive thinking); December 2026 context added
+- All Claude code examples (notebooks, READMEs, mini-projects, hackathon starter code) moved to Claude 5 model IDs with current prices
+- Certification lists in `01_Data_Scientist/`, `02_ML_Engineer/`, `03_AI_Engineer/`, `07_Resources/courses.md` and `08_Career_Guide/resume_guide.md` — retired exams flagged, current alternatives named
+- `07_Resources/tools_and_stack.md`, `00_Overview/role_comparison.md` — LLM provider and agent framework tables refreshed
+
+### Fixed
+- Claude examples no longer read `response.content[0].text`, which breaks when a thinking block comes first on current models
+- Removed retired model IDs from runnable examples (`claude-3-5-sonnet-20241022`, `claude-3-7-sonnet-20250219`, `o3-mini`, `gemini-1.5-pro`)
+
+### Known follow-up
+- OpenAI examples still use `gpt-4o` / `gpt-4o-mini`, which shut down on 14 January 2027. Migration needs per-notebook testing (parameter and endpoint changes), so it is tracked separately rather than done as a blind find-and-replace.
+
+---
+
+## [3.1.0] - 2026-08
+
+### Added
+- "Certifications Worth Getting" for all three tracks; AI Engineer interview prep on agent guardrails, cost/latency trade-offs and context engineering
+- June 2026 model landscape, Claude Fable 5 digest, and new trend rows (#26–#31)
+
+### Fixed
+- 37 dead links and the `mkdocs build --strict` configuration error
+
+---
+
 ## [3.0.0] - 2026-05
 
 ### Added — Hackathons & Recent Topics (Major Expansion)

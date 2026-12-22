@@ -2,7 +2,7 @@
 
 # 📄 Paper Digest: A2A Protocol — Agent-to-Agent Communication
 
-**Google 2025 · Open standard for inter-agent communication**
+**Google 2025 · Open standard for inter-agent communication · Current spec: `1.0.0` · Agentic AI Foundation**
 
 </div>
 
@@ -10,6 +10,16 @@
 
 ## One-Line Summary
 An open protocol for agents to discover each other's capabilities, negotiate task assignments, and exchange results — analogous to HTTP for agents.
+
+## Status (December 2026)
+
+| Item | State |
+|------|-------|
+| **Latest released version** | `1.0.0` (earlier: `0.3.0`, `0.2.6`, `0.1.0`) |
+| **Governance** | Donated by Google to the Linux Foundation in 2025; accepted as a Growth Stage project of the Linux Foundation's **Agentic AI Foundation (AAIF)** on 27 Aug 2026 — the same foundation that hosts MCP |
+| **What 1.0 means for you** | The wire format is stable. Build against the published spec rather than the simplified schema below, which is kept for teaching |
+
+Source: [A2A specification](https://a2a-protocol.org/latest/specification/)
 
 ## Problem It Solves
 Multi-agent systems today are proprietary silos: a LangGraph agent cannot easily talk to an AutoGen agent, which cannot talk to a CrewAI agent. A2A provides a common language for agent capability advertisement and task delegation.
@@ -24,7 +34,7 @@ Multi-agent systems today are proprietary silos: a LangGraph agent cannot easily
 | **Message** | Synchronous or async communication between agents |
 | **Agent Registry** | Directory of available agents with their AgentCards |
 
-## AgentCard Schema (simplified)
+## AgentCard Schema (simplified — illustrative, not the 1.0 wire format)
 
 ```json
 {

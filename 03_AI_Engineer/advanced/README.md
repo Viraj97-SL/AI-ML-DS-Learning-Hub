@@ -858,7 +858,7 @@ client = AsyncAnthropic()
 async def stream_claude_response(messages: list[dict], system: str = ""):
     """Stream Claude's response token by token."""
     async with client.messages.stream(
-        model="claude-opus-4-6",
+        model="claude-opus-5-6",
         max_tokens=2048,
         system=system,
         messages=messages,

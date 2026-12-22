@@ -95,7 +95,7 @@ MongoDB Atlas
 └── Checkpointer      — LangGraph persistent agent state
 
 AWS
-├── Bedrock           — Claude 3.5/4.x, Nova, Titan Embeddings
+├── Bedrock           — Claude 5 family, Nova, Titan Embeddings
 ├── AgentCore         — managed agent execution
 ├── Strands           — tool-first agent framework (May 2025)
 ├── Lambda            — event-driven agent triggers

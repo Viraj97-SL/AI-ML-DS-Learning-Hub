@@ -115,7 +115,7 @@ AI Engineers build intelligent applications and products using pre-trained AI mo
 ```
 Languages:   Python, TypeScript/JavaScript
 LLM APIs:    OpenAI, Anthropic Claude, Google Gemini, Mistral, Llama
-Frameworks:  LangChain, LlamaIndex, AutoGen, CrewAI, Haystack
+Frameworks:  LangChain/LangGraph, LlamaIndex, CrewAI, vendor agent SDKs, MCP
 Vector DBs:  Pinecone, Weaviate, Chroma, Qdrant, pgvector
 Embeddings:  OpenAI Embeddings, sentence-transformers
 Fine-tuning: LoRA, QLoRA, Unsloth, Axolotl

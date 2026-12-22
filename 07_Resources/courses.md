@@ -48,10 +48,9 @@
 > **Best for:** Azure ecosystem, AI/ML fundamentals, official cert prep
 - **URL:** https://learn.microsoft.com/en-us/training/
 - **Key Learning Paths:**
-  - AI-900: Azure AI Fundamentals
+  - AI-901: Azure AI Fundamentals (replaced AI-900 in 2026)
   - DP-900: Azure Data Fundamentals
-  - AI-102: Azure AI Engineer (full prep, free)
-  - DP-100: Azure Data Scientist (full prep, free)
+  - AI-102 (Azure AI Engineer) and DP-100 (Azure Data Scientist) are **retired** — the learning content is still useful, but check the credentials page for current exams
 - **Strength:** Free sandbox environments, hands-on labs with no local install needed
 
 ### 🆓 IBM Skills Network / Cognitive Class
@@ -223,8 +222,9 @@
 | Certification | Level | Exam Cost | Best For |
 |--------------|-------|-----------|---------|
 | **AWS Certified AI Practitioner** | Foundational | $100 | Starting point for AI on AWS |
-| **AWS Certified Machine Learning — Specialty** | Specialty | $300 | ML engineers using SageMaker |
-| **AWS Certified Data Analytics — Specialty** | Specialty | $300 | Data engineers on AWS |
+| **AWS Certified Machine Learning Engineer — Associate** | Associate | $150 | ML engineers on SageMaker/MLOps — the current AWS ML credential (exam being refreshed; check the portal) |
+| ~~AWS Certified Machine Learning — Specialty~~ | Retired | — | **Retired — last exam date was 31 March 2026.** Existing holders stay certified for 3 years from the date earned |
+| ~~AWS Certified Data Analytics — Specialty~~ | Retired | — | Retired in 2024; replaced in practice by Data Engineer — Associate |
 | **AWS Certified Solutions Architect — Associate** | Associate | $150 | Cloud architecture foundation |
 | **AWS Certified Data Engineer — Associate** | Associate | $150 | New 2024 data engineering cert |
 
@@ -261,10 +261,10 @@
 | Certification | Exam Code | Cost | Best For |
 |--------------|-----------|------|---------|
 | **Azure Fundamentals** | AZ-900 | $165 | Cloud literacy foundation — start here |
-| **Azure AI Fundamentals** | AI-900 | $165 | AI concepts on Azure |
+| **Azure AI Fundamentals** | AI-901 | $165 | AI concepts on Azure (AI-901 replaced AI-900 in 2026) |
 | **Azure Data Fundamentals** | DP-900 | $165 | Data concepts on Azure |
-| **Azure AI Engineer Associate** | AI-102 | $165 | Building AI solutions with Azure Cognitive Services |
-| **Azure Data Scientist Associate** | DP-100 | $165 | ML with Azure Machine Learning |
+| ~~Azure AI Engineer Associate~~ | ~~AI-102~~ | — | **Retired.** Check the certification portal for the current AI engineering exam before booking |
+| ~~Azure Data Scientist Associate~~ | ~~DP-100~~ | — | **Retired.** Azure AI Foundry is now Microsoft Foundry; check the portal for the current data science credential |
 | **Azure Data Engineer Associate** | DP-203 | $165 | Data pipelines on Azure |
 
 **Study resources:**
@@ -380,7 +380,7 @@ Month 1–2:   Python SWE (CS50 Python + OOP, testing, packaging)
 Month 3–4:   Docker + FastAPI + SQL (Udemy Jose Portilla courses)
 Month 5–6:   ML fundamentals (Kaggle Learn full ML track)
 Month 7–8:   MLOps (Full Stack Deep Learning + MLOps Zoomcamp)
-Month 9–10:  Cloud cert (AWS ML Specialty or GCP Professional ML Engineer)
+Month 9–10:  Cloud cert (AWS ML Engineer Associate or GCP Professional ML Engineer)
 Month 11–12: Databricks Spark Associate cert + this repo's MLE notebooks
 Month 13+:   Kubernetes, distributed training, platform engineering
 ```
@@ -392,7 +392,7 @@ Month 3–4:   LLM fundamentals (fast.ai + Andrej Karpathy "Zero to Hero" YouTub
 Month 5–6:   API skills (DeepLearning.AI short courses — all free)
 Month 7–8:   LangChain + RAG systems (Hugging Face NLP Course + LangChain Academy)
 Month 9–10:  AI agents + evals + this repo's AIE notebooks
-Month 11–12: Cloud AI cert (Azure AI-102 or AWS ML Specialty)
+Month 11–12: Cloud AI cert (AWS AI Practitioner / ML Engineer Associate, or the current Microsoft AI exam)
 Month 13+:   Fine-tuning, multi-agent systems, production AI reliability
 ```
 

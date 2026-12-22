@@ -187,8 +187,8 @@ def score_evidence(docs: list) -> float:
 
 | Service | Use |
 |---------|-----|
-| **Bedrock Claude Sonnet 4.6** | CredibilityScorer: generate natural language explanation |
-| **Bedrock Claude Haiku 4.5** | Claim detection and MeSH term extraction (high volume) |
+| **Bedrock Claude Sonnet 5.6** | CredibilityScorer: generate natural language explanation |
+| **Bedrock Claude Haiku 5.5** | Claim detection and MeSH term extraction (high volume) |
 | **Bedrock Guardrails** | Never output medical advice; disclaimer enforcement |
 | **Lambda** | API backend for browser extension WebSocket connection |
 | **Bedrock Knowledge Bases** | WHO guidelines corpus with managed RAG |

@@ -9,7 +9,7 @@
 [![GitHub Actions](https://img.shields.io/github/actions/workflow/status/viraj97-sl/ai-ml-ds-learning-hub/check-links.yml?style=for-the-badge&label=Link+Check)](https://github.com/viraj97-sl/ai-ml-ds-learning-hub/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](CONTRIBUTING.md)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-August%202026-blue.svg?style=for-the-badge)](.)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-December%202026-blue.svg?style=for-the-badge)](.)
 [![Beginner Friendly](https://img.shields.io/badge/Beginner-Friendly-orange.svg?style=for-the-badge)](00_Overview/how_to_use.md)
 
 <br/>
@@ -18,11 +18,27 @@
 
 <br/>
 
-**3 Career Tracks** | **100+ Curated Resources** | **50+ Hands-On Projects** | **100 Hackathon Ideas** | **10 Deep Dive Blueprints** | **12 Paper Digests**
+**3 Career Tracks** | **100+ Curated Resources** | **50+ Hands-On Projects** | **100 Hackathon Ideas** | **10 Deep Dive Blueprints** | **14 Paper Digests**
 
 </div>
 
 ---
+
+## What's New (December 2026)
+
+> Every major lab shipped a new model generation in the second half of 2026, and several model IDs used in older tutorials have been shut down. This update brings the hub in line with that.
+
+| Addition | Description |
+|----------|-------------|
+| **December 2026 model landscape** | [Stack Watch](11_Recent_Topics/stack_watch.md) rewritten with the Claude 5, GPT-6 and Gemini 4 families — API IDs, prices and context windows taken from the vendors' own pages. |
+| **Model ID migration table** | [What to change in your code](11_Recent_Topics/stack_watch.md#model-id-migration-table-what-to-change-in-your-code): shutdown dates and replacements for `gpt-4o`, `o3`, Claude 3.x/4.x and Gemini 2.5, plus the API gotchas (adaptive thinking, effort levels, removed `temperature`). |
+| **Tutorial code brought forward** | All Claude examples now use current Claude 5 model IDs, safe response parsing, and current prices. The [Reasoning Models notebook](03_AI_Engineer/advanced/07_reasoning_models.ipynb) is updated for adaptive thinking and effort. |
+| **Agent protocols** | [MCP digest](11_Recent_Topics/paper_digests/mcp.md) updated for the stateless `2026-07-28` spec; [A2A digest](11_Recent_Topics/paper_digests/a2a_protocol.md) updated for v1.0 and the Agentic AI Foundation. |
+| **New paper digest** | [Nemotron-Cascade](11_Recent_Topics/paper_digests/nemotron_cascade.md) — the NeurIPS 2026 Best Paper on cascaded RL for reasoning models — plus the full [NeurIPS 2026 award list](11_Recent_Topics/2025_2026_trends.md). |
+| **Trend Tracker: 31 → 39 topics** | Adaptive thinking and effort, stateless MCP, benchmark saturation, model deprecation as an engineering concern, and an **EU AI Act timeline** reflecting the 2026 deadline changes. |
+| **Framework and library versions** | Agent frameworks (LangGraph/LangChain 1.x, vendor agent SDKs, Microsoft Agent Framework), retrieval, LLMOps and the core data stack (pandas 3, Polars 2, Transformers 5) pinned to December 2026 releases. |
+| **Certifications corrected** | Retired exams flagged across all tracks (AWS ML Specialty, Azure AI-102 and DP-100) with current alternatives. |
+| **AI Engineer interview prep** | Six new [late-2026 questions](06_Interview_Prep/ai_engineer/): model migration, stateless MCP, "is RAG dead with 1M context?", benchmark validity, effort vs. model tier. |
 
 ## What's New (August 2026)
 
@@ -286,7 +302,7 @@ A massive thank you to everyone who has contributed to this learning hub!
   <img src="https://contrib.rocks/image?repo=viraj97-sl/ai-ml-ds-learning-hub&v=1" alt="Contributors list"/>
 </a>
 
-Made with passion for the learning community | Updated August 2026
+Made with passion for the learning community | Updated December 2026
 
 ---
 

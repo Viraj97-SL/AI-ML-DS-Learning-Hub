@@ -170,10 +170,9 @@ PHASE 4: Advanced (3-5 months)
 | [Designing ML Systems](https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/) | Chip Huyen's seminal book |
 
 ### Certifications Worth Getting
-- AWS Certified Machine Learning Engineer — Associate (newer, hands-on SageMaker/MLOps focus)
-- AWS Certified Machine Learning — Specialty
+- AWS Certified Machine Learning Engineer — Associate (hands-on SageMaker/MLOps focus; now the main AWS ML credential — the ML Specialty exam was retired on 31 March 2026)
 - Google Professional Machine Learning Engineer
-- Microsoft Certified: Azure Data Scientist Associate
+- ~~Microsoft Certified: Azure Data Scientist Associate (DP-100)~~ — retired; check Microsoft Learn for its current replacement
 - Databricks Certified Machine Learning Associate / Professional
 - NVIDIA DLI certificates (deep learning, LLM inference, MLOps on GPU infra)
 

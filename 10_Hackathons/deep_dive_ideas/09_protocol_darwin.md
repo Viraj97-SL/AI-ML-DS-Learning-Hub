@@ -184,9 +184,9 @@ def get_evolution_lineage(rule_id: str) -> list:
 
 | Service | Use |
 |---------|-----|
-| **Bedrock Claude Opus 4.7** | ProposalAgent: draft complex protocol amendments requiring deep reasoning |
-| **Bedrock Claude Sonnet 4.6** | EVINCE debate agents: evaluate amendments from different perspectives |
-| **Bedrock Claude Haiku 4.5** | FailureAnalyzer: classify failure types at high volume |
+| **Bedrock Claude Opus 5.6** | ProposalAgent: draft complex protocol amendments requiring deep reasoning |
+| **Bedrock Claude Sonnet 5.6** | EVINCE debate agents: evaluate amendments from different perspectives |
+| **Bedrock Claude Haiku 5.5** | FailureAnalyzer: classify failure types at high volume |
 | **Lambda** | Change Stream consumer: trigger FailureAnalyzer on each failure event |
 | **Step Functions** | Orchestrate EVINCE debate with timeout and escalation path |
 | **EventBridge** | Broadcast protocol updates to all active agents |

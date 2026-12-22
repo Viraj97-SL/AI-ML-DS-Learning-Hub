@@ -19,7 +19,7 @@ An agentic system that integrates with the GitHub API to fetch open pull request
 
 ## Tech Stack
 - `langchain` / `langchain-community`: agent framework and LLM orchestration
-- `openai` or `anthropic`: LLM backend (GPT-4o or Claude 3.5 Sonnet)
+- `openai` or `anthropic`: LLM backend (GPT-4o or Claude Sonnet 5.6)
 - `PyGithub`: GitHub API client for PR data and comment posting
 - `pygments`: syntax highlighting for diff rendering in CLI output
 - `pydantic`: structured output validation for review comments

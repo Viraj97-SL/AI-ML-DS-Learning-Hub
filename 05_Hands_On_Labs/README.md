@@ -6,6 +6,10 @@ This section contains standalone notebooks and projects that you can use to prac
 
 ---
 
+> **Model IDs — read before running (December 2026):** Claude examples in these labs use the current Claude 5 model IDs. **OpenAI examples still use `gpt-4o` / `gpt-4o-mini`, which OpenAI shuts down on 14 January 2027** (vendor-named replacement: `gpt-6-luna`). The swap is not always a one-word change: GPT-6 models reason by default, so remove `temperature` / `top_p`, and move tool-calling code to the Responses API. See the [Model ID Migration Table](../11_Recent_Topics/stack_watch.md#model-id-migration-table-what-to-change-in-your-code) for exact steps.
+
+---
+
 ## How to Run These Labs
 
 ### Option 1: Google Colab (Zero Setup — Recommended)

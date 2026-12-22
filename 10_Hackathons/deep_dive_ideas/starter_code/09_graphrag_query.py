@@ -51,7 +51,7 @@ def extract_entities_and_relations(doc_id: str, text: str) -> tuple[list[dict], 
     Returns (entities, relations).
     """
     response = anthropic_client.messages.create(
-        model="claude-haiku-4-5-20251001",
+        model="claude-haiku-5-5",
         max_tokens=1024,
         messages=[{
             "role": "user",
@@ -66,7 +66,7 @@ Text: {text[:2000]}"""
 
     import json
     try:
-        data = json.loads(response.content[0].text)
+        data = json.loads(next(b.text for b in response.content if b.type == 'text'))
         entities = [{"doc_id": doc_id, **e} for e in data.get("entities", [])]
         relations = [{"doc_id": doc_id, **r} for r in data.get("relations", [])]
         return entities, relations
@@ -132,7 +132,7 @@ def summarize_community(entity_ids: list[str]) -> str:
     relation_text = "\n".join(f"- {r['from']} --[{r['type']}]--> {r['to']}" for r in relations)
 
     response = anthropic_client.messages.create(
-        model="claude-haiku-4-5-20251001",
+        model="claude-haiku-5-5",
         max_tokens=256,
         messages=[{
             "role": "user",
@@ -142,7 +142,7 @@ def summarize_community(entity_ids: list[str]) -> str:
             )
         }]
     )
-    return response.content[0].text
+    return next(b.text for b in response.content if b.type == 'text')
 
 
 def build_community_summaries() -> int:
@@ -268,7 +268,7 @@ def graphrag_query(query: str, top_k: int = 5) -> dict[str, Any]:
         return {"answer": "No relevant context found.", "communities_used": 0, "entities_traversed": 0}
 
     response = anthropic_client.messages.create(
-        model="claude-sonnet-4-6",
+        model="claude-sonnet-5-6",
         max_tokens=1024,
         messages=[{
             "role": "user",
@@ -281,7 +281,7 @@ def graphrag_query(query: str, top_k: int = 5) -> dict[str, Any]:
     )
 
     return {
-        "answer": response.content[0].text,
+        "answer": next(b.text for b in response.content if b.type == 'text'),
         "communities_used": len(relevant_communities),
         "entities_traversed": len(ppr_results),
         "seed_entities": [e["name"] for e in seed_results],

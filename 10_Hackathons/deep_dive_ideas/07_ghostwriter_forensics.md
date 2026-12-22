@@ -202,8 +202,8 @@ def compute_delta(input_features: dict, comparanda: list) -> dict:
 
 | Service | Use |
 |---------|-----|
-| **Bedrock Claude Sonnet 4.6** | ForensicNarrative: explain the delta in plain language |
-| **Bedrock Claude Haiku 4.5** | FeatureExtractor: process reference corpus at scale |
+| **Bedrock Claude Sonnet 5.6** | ForensicNarrative: explain the delta in plain language |
+| **Bedrock Claude Haiku 5.5** | FeatureExtractor: process reference corpus at scale |
 | **Lambda** | API endpoint for text submission + async result delivery |
 | **S3** | Reference corpus storage (human essay archive) |
 | **Bedrock Guardrails** | Never output "this was definitely AI-written" — always probabilistic |

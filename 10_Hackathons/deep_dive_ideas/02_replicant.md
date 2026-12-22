@@ -184,8 +184,8 @@ evidence_pipeline = [
 
 | Service | Use |
 |---------|-----|
-| **Bedrock Claude Sonnet 4.6** | ScorerAgent narrative explanation + author response parsing |
-| **Bedrock Claude Haiku 4.5** | CodeAuditAgent static analysis at scale |
+| **Bedrock Claude Sonnet 5.6** | ScorerAgent narrative explanation + author response parsing |
+| **Bedrock Claude Haiku 5.5** | CodeAuditAgent static analysis at scale |
 | **Lambda** | Daily IngestAgent trigger via EventBridge |
 | **Lambda** | CodeAuditAgent: clone repo, run tests, return JSON result |
 | **S3** | Cache cloned repos and test results for 30 days |

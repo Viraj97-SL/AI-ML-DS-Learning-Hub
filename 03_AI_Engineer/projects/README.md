@@ -226,7 +226,7 @@ def run_support_agent(customer_message: str, conversation_history: list) -> dict
     ]
 
     response = client.messages.create(
-        model="claude-opus-4-6",
+        model="claude-opus-5-6",
         max_tokens=1024,
         system="""You are a helpful customer service agent for TechShop.
 Be empathetic, professional, and solution-oriented.
@@ -253,7 +253,7 @@ If you cannot resolve an issue, escalate to a human agent.""",
         messages.append({"role": "user", "content": tool_results})
 
         final_response = client.messages.create(
-            model="claude-opus-4-6",
+            model="claude-opus-5-6",
             max_tokens=1024,
             system="""You are a helpful customer service agent for TechShop.""",
             tools=TOOLS,
@@ -261,11 +261,11 @@ If you cannot resolve an issue, escalate to a human agent.""",
         )
 
         return {
-            "response": final_response.content[0].text,
+            "response": next(b.text for b in final_response.content if b.type == 'text'),
             "tools_used": [c.name for c in response.content if c.type == "tool_use"],
         }
 
-    return {"response": response.content[0].text, "tools_used": []}
+    return {"response": next(b.text for b in response.content if b.type == 'text'), "tools_used": []}
 ```
 
 **Metrics to track and present:**
@@ -320,7 +320,7 @@ def extract_invoice_from_image(image_path: str) -> InvoiceData:
                   "png": "image/png", "pdf": "application/pdf"}.get(ext, "image/jpeg")
 
     response = client.messages.create(
-        model="claude-opus-4-6",
+        model="claude-opus-5-6",
         max_tokens=2048,
         messages=[{
             "role": "user",
@@ -356,7 +356,7 @@ Extract exact values from the invoice. Do not estimate or infer."""
         }]
     )
 
-    extracted = json.loads(response.content[0].text)
+    extracted = json.loads(next(b.text for b in response.content if b.type == 'text'))
     return InvoiceData(**extracted)
 
 

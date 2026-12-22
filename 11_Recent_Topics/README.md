@@ -4,9 +4,9 @@
 
 ### What's New Since 2024 — The Bleeding Edge Every Practitioner Needs
 
-[![Updated](https://img.shields.io/badge/Updated-May%202026-red?style=for-the-badge)](.)
-[![Papers](https://img.shields.io/badge/Paper%20Digests-12-purple?style=for-the-badge)](paper_digests/)
-[![Hot%20Topics](https://img.shields.io/badge/Hot%20Topics-20%2B-orange?style=for-the-badge)](2025_2026_trends.md)
+[![Updated](https://img.shields.io/badge/Updated-December%202026-red?style=for-the-badge)](.)
+[![Papers](https://img.shields.io/badge/Paper%20Digests-14-purple?style=for-the-badge)](paper_digests/)
+[![Hot%20Topics](https://img.shields.io/badge/Hot%20Topics-39-orange?style=for-the-badge)](2025_2026_trends.md)
 
 </div>
 
@@ -29,9 +29,9 @@
 
 | Section | What It Contains |
 |---------|----------------|
-| [📈 2025–2026 Trend Tracker](2025_2026_trends.md) | 20+ hot topics table with maturity ratings, hackathon-readiness, and cross-links |
-| [🛠️ Stack Watch](stack_watch.md) | Infrastructure movements: MongoDB, AWS Bedrock, model releases, frameworks |
-| [📄 Paper Digests](paper_digests/) | Deep dives on 12 anchor papers — each with a "Hackathon Angle" section |
+| [📈 2025–2026 Trend Tracker](2025_2026_trends.md) | 39 hot topics with maturity ratings, hackathon-readiness, NeurIPS 2026 awards, and an EU AI Act timeline |
+| [🛠️ Stack Watch](stack_watch.md) | December 2026 model landscape with prices, a **model ID migration table**, agent protocols, framework versions, retrieval and LLMOps tooling |
+| [📄 Paper Digests](paper_digests/) | Deep dives on 12 anchor papers plus model/training digests — each with a "Hackathon Angle" section |
 
 ---
 
@@ -53,6 +53,13 @@ These are the papers powering the `10_Hackathons/` ideas. Each has a full digest
 | [Search-R1](paper_digests/search_r1.md) | RL-trained retriever that learns when and how to search | Theme 3 |
 | [GraphRAG](paper_digests/graphrag.md) | Knowledge graph communities + LLM summarization for global reasoning | Theme 3 |
 | [HippoRAG 2](paper_digests/hipporag.md) | Hippocampus-inspired Personalized PageRank for multi-hop retrieval | Theme 3 |
+
+### Beyond the Anchor Papers
+
+| Digest | TL;DR |
+|--------|-------|
+| [Nemotron-Cascade](paper_digests/nemotron_cascade.md) | NeurIPS 2026 Best Paper: train a reasoning model with RL one domain at a time; the 14B student beats its teacher |
+| [Claude Fable 5](paper_digests/claude_fable_5.md) | Frontier reasoning model, updated for Fable 5.2, adaptive thinking and effort |
 
 ---
 

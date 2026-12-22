@@ -88,6 +88,8 @@
 
 ## Model ID Migration Table (What to Change in Your Code)
 
+> Step-by-step versions of this table, with before/after code, live in the [Migration Guides](migration_guides/README.md). For the dates behind each change see the [Aug – Dec 2026 timeline](timeline_2026_h2.md).
+
 > If a tutorial, notebook or hackathon starter in this repo (or anywhere else) uses an ID in the left column, this is what the vendor's own deprecation page says.
 
 ### OpenAI

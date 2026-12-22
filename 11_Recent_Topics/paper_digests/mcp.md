@@ -42,13 +42,17 @@ Every agent framework reimplements tool integration from scratch. Connecting an 
 }
 ```
 
-## MCP Server in Python (FastMCP)
+## MCP Server in Python (SDK v2: `MCPServer`)
+
+> **Changed in the v2 Python SDK:** the server class is now `MCPServer`, imported from `mcp.server`. Older tutorials use `from mcp.server.fastmcp import FastMCP` — that is the v1 spelling. Install with `pip install "mcp[cli]"` (Python 3.11+).
 
 ```python
-from mcp.server.fastmcp import FastMCP
+import os
+
+from mcp.server import MCPServer
 from pymongo import MongoClient
 
-mcp = FastMCP("MongoDB Atlas MCP Server")
+mcp = MCPServer("MongoDB Atlas MCP Server")
 db = MongoClient(os.environ["MONGODB_URI"])["my_database"]
 
 @mcp.tool()
@@ -61,6 +65,28 @@ def search_papers(query: str, max_results: int = 10) -> list[dict]:
 
 if __name__ == "__main__":
     mcp.run()
+```
+
+Run it with the SDK's CLI and call it from the v2 client:
+
+```bash
+uv run mcp dev server.py                               # MCP Inspector
+uv run mcp run server.py --transport streamable-http   # serve over HTTP
+```
+
+```python
+import asyncio
+
+from mcp import Client
+
+
+async def main() -> None:
+    async with Client("http://localhost:8000/mcp") as client:
+        result = await client.call_tool("search_papers", {"query": "agent memory"})
+        print(result.structured_content)
+
+
+asyncio.run(main())
 ```
 
 ## Claude Code + MCP

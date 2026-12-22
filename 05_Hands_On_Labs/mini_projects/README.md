@@ -450,8 +450,8 @@ def evaluate_prompt(system: str, user_template: str, reviews: list) -> dict:
     results = []
 
     for review_text, true_label in reviews:
-        response = client.chat.completions.create(
-            model="gpt-4o-mini",
+        response = client.chat.completions.create(reasoning_effort='none',
+            model="gpt-6-luna",
             messages=[
                 {"role": "system", "content": system},
                 {"role": "user", "content": user_template.format(review=review_text)}

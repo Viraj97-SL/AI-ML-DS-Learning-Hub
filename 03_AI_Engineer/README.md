@@ -6,7 +6,7 @@ AI Engineers build AI-powered applications and systems using Large Language Mode
 
 ---
 
-> **Model IDs — read before running (December 2026):** Claude examples in this track use the current Claude 5 model IDs. **OpenAI examples still use `gpt-4o` / `gpt-4o-mini`, which OpenAI shuts down on 14 January 2027** (vendor-named replacement: `gpt-6-luna`). The swap is not always a one-word change: GPT-6 models reason by default, so remove `temperature` / `top_p`, and move tool-calling code to the Responses API. See the [Model ID Migration Table](../11_Recent_Topics/stack_watch.md#model-id-migration-table-what-to-change-in-your-code) for exact steps.
+> **Model IDs (updated 22 December 2026):** Examples in this track use current model IDs — Claude 5 (`claude-sonnet-5-6`, `claude-haiku-5-5`, …) and GPT-6 (`gpt-6-luna`, `gpt-6.1-terra`). OpenAI Chat Completions calls pass `reasoning_effort='none'` so that `temperature` and tool calling keep behaving the way the lessons describe. The OpenAI changes follow OpenAI's published migration guidance but **were not executed against the live API** — if a cell fails, start with the [migration guides](../11_Recent_Topics/migration_guides/README.md) and please open an issue.
 
 ---
 
@@ -123,6 +123,7 @@ PHASE 4: Expert (Ongoing)
 | 10-12 | AI Ethics, Safety & Guardrails | [Ethics & Safety Guide](advanced/03_safety_guardrails.ipynb) | Implement a responsible AI toolkit (bias detection, guardrails) |
 | 13-15 | GraphRAG & Knowledge Graphs | [GraphRAG Guide](advanced/05_graphrag.ipynb) | Knowledge graph RAG |
 | 16-18 | Custom LLM Evaluation | [Advanced Evals](advanced/06_advanced_evals.ipynb) | Custom eval framework |
+| 18 | Reasoning Control and Model Migration | [Adaptive Thinking and Effort](advanced/08_adaptive_thinking_and_effort.ipynb) · [Migration Regression Lab](../05_Hands_On_Labs/notebooks/21_model_migration_regression_eval.ipynb) | Effort router + release gate |
 | 19-21 | AI Product Case Studies | Case Studies (find and analyze 3 public post-mortems) | Analyze + present |
 
 **[→ Start Advanced Phase](advanced/)**

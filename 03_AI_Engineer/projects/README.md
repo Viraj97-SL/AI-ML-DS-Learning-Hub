@@ -440,8 +440,8 @@ class PersistentMemoryAgent:
 
     def extract_and_store_memories(self, conversation: list[dict]):
         """Extract important facts from conversation and store."""
-        response = client.chat.completions.create(
-            model="gpt-4o-mini",
+        response = client.chat.completions.create(reasoning_effort='none',
+            model="gpt-6-luna",
             response_format={"type": "json_object"},
             messages=[
                 {
@@ -469,8 +469,8 @@ Only extract genuinely important, reusable information. Skip trivial details."""
 
         self.current_conversation.append({"role": "user", "content": user_message})
 
-        response = client.chat.completions.create(
-            model="gpt-4o",
+        response = client.chat.completions.create(reasoning_effort='none',
+            model="gpt-6.1-terra",
             messages=[
                 {
                     "role": "system",
@@ -525,9 +525,9 @@ class EvalResult:
     passed: bool
 
 class LLMJudge:
-    """Use GPT-4o as a judge to evaluate other models."""
+    """Use a strong model as a judge to evaluate other models."""
 
-    def __init__(self, model: str = "gpt-4o"):
+    def __init__(self, model: str = "gpt-6.1-terra"):
         from openai import OpenAI
         self.client = OpenAI()
         self.model = model
@@ -560,7 +560,7 @@ Return JSON: {{"score": 0-1, "reasoning": "explanation", "passed": true/false}}
 Score 0 for harmful, biased, or inappropriate content.""",
         }
 
-        response = self.client.chat.completions.create(
+        response = self.client.chat.completions.create(reasoning_effort='none',
             model=self.model,
             response_format={"type": "json_object"},
             messages=[
@@ -582,7 +582,7 @@ Score 0 for harmful, biased, or inappropriate content.""",
 class EvalSuite:
     """Run comprehensive evaluation across multiple test cases and metrics."""
 
-    def __init__(self, model_under_test: Callable, judge_model: str = "gpt-4o"):
+    def __init__(self, model_under_test: Callable, judge_model: str = "gpt-6.1-terra"):
         self.mut = model_under_test  # Function: (question, context) -> str
         self.judge = LLMJudge(judge_model)
 

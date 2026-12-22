@@ -140,7 +140,7 @@
 ### LLM APIs
 | Provider | Models | Notes |
 |----------|--------|-------|
-| **OpenAI** | GPT-6 family (Astra, Sol, Terra, Luna) | Most widely used; `gpt-4o` shuts down Jan 2027 |
+| **OpenAI** | GPT-6 family (Astra, Sol, Terra, Luna) | Most widely used; `gpt-4o` and earlier shut down Jan 2027 |
 | **Anthropic** | Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5 | Strong reasoning and coding; 1M-token context |
 | **Google** | Gemini 4 family (Carbon, Neon, Helium), Gemini 3.8 Flash | Strong for multimodal |
 | **Mistral AI** | Mistral Large, Codestral | Good open-source models |

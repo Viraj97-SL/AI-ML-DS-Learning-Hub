@@ -9,11 +9,17 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 ## [3.2.0] - 2026-12
 
 ### Added
+- **New folder** `11_Recent_Topics/migration_guides/` — provider-neutral playbook (`README.md`) and guides for OpenAI GPT-4o → GPT-6, Claude 3.x/4.x → Claude 5, and Gemini → Gemini 4
+- `11_Recent_Topics/timeline_2026_h2.md` — dated, sourced timeline of August – December 2026
+- `11_Recent_Topics/paper_digests/agent_memory_2026.md` — roundup of five 2026 agent-memory papers (Leto, WikiTrace, IMPRINT, Agentic Memory Management, Always-On Agents)
+- `11_Recent_Topics/paper_digests/benchmark_saturation_2026.md` — why SWE-bench Verified stopped ranking models and how to score agents instead
+- `05_Hands_On_Labs/notebooks/21_model_migration_regression_eval.ipynb` — regression-testing harness for model swaps; runs offline with stub models
+- `03_AI_Engineer/advanced/08_adaptive_thinking_and_effort.ipynb` — effort levels, block-safe parsing, truncation handling, cost of thinking, effort routing
 - `11_Recent_Topics/paper_digests/nemotron_cascade.md` — digest of the NeurIPS 2026 Best Paper (cascaded RL for reasoning models)
 - `11_Recent_Topics/stack_watch.md` — "What Changed Since June 2026", **Model ID Migration Table** (OpenAI, Anthropic, Google deprecations and API gotchas), Agent Protocols, and Core Python Data Stack sections
 - `11_Recent_Topics/2025_2026_trends.md` — trends #32–#39, NeurIPS 2026 award list, and an EU AI Act timeline reflecting the 2026 deadline changes
 - `06_Interview_Prep/ai_engineer/README.md` — six late-2026 interview questions (Q11–Q16)
-- Model-ID deprecation notices at the top of `03_AI_Engineer/README.md` and `05_Hands_On_Labs/README.md`
+- Model-ID notes at the top of `03_AI_Engineer/README.md` and `05_Hands_On_Labs/README.md`
 
 ### Changed
 - `11_Recent_Topics/stack_watch.md` — model landscape rewritten for December 2026 (Claude 5, GPT-6, Gemini 4 families) with API IDs and prices from vendor pages; agent framework, retrieval, LLMOps and fine-tuning tables updated to current releases
@@ -22,6 +28,9 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 - `11_Recent_Topics/paper_digests/claude_fable_5.md` — updated for Fable 5.2 and the current family; thinking section rewritten for adaptive thinking and effort
 - `03_AI_Engineer/advanced/07_reasoning_models.ipynb` — API functions updated (GPT-6 `reasoning_effort`, Claude adaptive thinking); December 2026 context added
 - All Claude code examples (notebooks, READMEs, mini-projects, hackathon starter code) moved to Claude 5 model IDs with current prices
+- All OpenAI examples moved off `gpt-4o` / `gpt-4o-mini` (shutdown 14 Jan 2027) to `gpt-6-luna` / `gpt-6.1-terra`: Chat Completions calls pass `reasoning_effort='none'` and use `max_completion_tokens`; LangChain examples pass `reasoning_effort="none"`; tool-calling examples use `gpt-6-luna`; price tables updated; `tiktoken` lookups use `o200k_base`
+- `11_Recent_Topics/paper_digests/mcp.md` — server example updated to the v2 Python SDK (`MCPServer`, `Client`)
+- `requirements.txt` — `openai>=1.60.0`, `langchain-openai>=1.6.3`, `llama-index>=0.14.0`
 - Certification lists in `01_Data_Scientist/`, `02_ML_Engineer/`, `03_AI_Engineer/`, `07_Resources/courses.md` and `08_Career_Guide/resume_guide.md` — retired exams flagged, current alternatives named
 - `07_Resources/tools_and_stack.md`, `00_Overview/role_comparison.md` — LLM provider and agent framework tables refreshed
 
@@ -29,8 +38,10 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 - Claude examples no longer read `response.content[0].text`, which breaks when a thinking block comes first on current models
 - Removed retired model IDs from runnable examples (`claude-3-5-sonnet-20241022`, `claude-3-7-sonnet-20250219`, `o3-mini`, `gemini-1.5-pro`)
 
-### Known follow-up
-- OpenAI examples still use `gpt-4o` / `gpt-4o-mini`, which shut down on 14 January 2027. Migration needs per-notebook testing (parameter and endpoint changes), so it is tracked separately rather than done as a blind find-and-replace.
+### Known limitations
+- The OpenAI and Claude example migrations follow each vendor's published guidance and pass syntax checks, but were **not executed against live APIs** (no keys in the authoring environment). The two new notebooks were executed offline.
+- The later, simulated sections of `03_AI_Engineer/advanced/07_reasoning_models.ipynb` keep their original model names as historical context.
+- Tool-calling examples still use Chat Completions; OpenAI's recommended path for GPT-6.2 and later is the Responses API (see the OpenAI migration guide).
 
 ---
 

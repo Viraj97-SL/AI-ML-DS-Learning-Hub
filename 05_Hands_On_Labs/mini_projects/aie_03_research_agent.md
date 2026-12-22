@@ -20,7 +20,7 @@ An autonomous multi-step research agent that accepts a research topic, queries t
 ## Tech Stack
 - `langchain` / `langchain-community`: agent orchestration
 - `tavily-python`: real-time web search API
-- `openai`: GPT-4o for reasoning and writing
+- `openai`: GPT-6 Luna for reasoning and writing
 - `streamlit`: interactive research dashboard with live status
 - `markdown2` / `pdfkit`: optional export to PDF or HTML
 
@@ -46,9 +46,9 @@ search_tool = TavilySearchResults(
     include_raw_content=False,
 )
 
-llm = ChatOpenAI(model="gpt-4o", temperature=0.2)
+llm = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none", temperature=0.2)
 
-print("Tools configured: Tavily search + GPT-4o")
+print("Tools configured: Tavily search + GPT-6 Luna")
 print(f"Tavily search depth: advanced | max results per query: 5")
 ```
 
@@ -221,7 +221,7 @@ import streamlit as st
 def run_streamlit_app():
     st.set_page_config(page_title="Research Agent", layout="wide")
     st.title("Autonomous Research Agent")
-    st.caption("Powered by GPT-4o + Tavily real-time search")
+    st.caption("Powered by GPT-6 Luna + Tavily real-time search")
 
     topic = st.text_input("Research topic", placeholder="e.g., 'State of RAG in 2025'")
     depth = st.selectbox("Report depth", ["Brief (3 sections)", "Standard (5 sections)", "Deep (7 sections)"])

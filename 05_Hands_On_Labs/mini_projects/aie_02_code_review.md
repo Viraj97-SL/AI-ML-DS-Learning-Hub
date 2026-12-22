@@ -19,7 +19,7 @@ An agentic system that integrates with the GitHub API to fetch open pull request
 
 ## Tech Stack
 - `langchain` / `langchain-community`: agent framework and LLM orchestration
-- `openai` or `anthropic`: LLM backend (GPT-4o or Claude Sonnet 5.6)
+- `openai` or `anthropic`: LLM backend (GPT-6.1 Terra or Claude Sonnet 5.6)
 - `PyGithub`: GitHub API client for PR data and comment posting
 - `pygments`: syntax highlighting for diff rendering in CLI output
 - `pydantic`: structured output validation for review comments
@@ -114,7 +114,7 @@ from langchain.output_parsers import PydanticOutputParser
 @tool
 def analyze_security(code_diff: str) -> str:
     """Scan a code diff for security vulnerabilities: injection, hardcoded secrets, insecure deserialization."""
-    llm = ChatOpenAI(model="gpt-4o", temperature=0)
+    llm = ChatOpenAI(model="gpt-6.1-terra", reasoning_effort="none", temperature=0)
     prompt = f"""You are a security engineer. Review this diff for OWASP Top 10 vulnerabilities,
 hardcoded credentials, SQL injection, XSS, and insecure configurations.
 List each issue as: [CRITICAL/WARNING] filename:line - description
@@ -127,7 +127,7 @@ Diff:
 @tool
 def analyze_code_quality(code_diff: str) -> str:
     """Review code for correctness, performance, and maintainability issues."""
-    llm = ChatOpenAI(model="gpt-4o", temperature=0)
+    llm = ChatOpenAI(model="gpt-6.1-terra", reasoning_effort="none", temperature=0)
     prompt = f"""You are a senior engineer reviewing a PR. Identify:
 - Logic bugs or off-by-one errors
 - Missing error handling
@@ -143,7 +143,7 @@ Diff:
 @tool
 def generate_review_summary(security_findings: str, quality_findings: str, pr_title: str) -> str:
     """Combine security and quality findings into a structured PR review summary."""
-    llm = ChatOpenAI(model="gpt-4o", temperature=0)
+    llm = ChatOpenAI(model="gpt-6.1-terra", reasoning_effort="none", temperature=0)
     prompt = f"""Combine these findings into a concise PR review for '{pr_title}'.
 Write a 2-3 sentence summary, then list action items by priority.
 
@@ -175,7 +175,7 @@ prompt = ChatPromptTemplate.from_messages([
     MessagesPlaceholder(variable_name="agent_scratchpad"),
 ])
 
-llm = ChatOpenAI(model="gpt-4o", temperature=0)
+llm = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none", temperature=0)
 agent = create_openai_tools_agent(llm, tools, prompt)
 agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True, max_iterations=6)
 

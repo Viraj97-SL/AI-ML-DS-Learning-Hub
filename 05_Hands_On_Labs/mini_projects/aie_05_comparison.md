@@ -3,7 +3,7 @@
 > **Difficulty:** Advanced | **Time:** 2-3 days | **Track:** AI Engineer
 
 ## What You'll Build
-A systematic benchmarking framework that evaluates and compares multiple LLMs (GPT-4o, Claude Sonnet 5.6, Gemini 3.8 Flash) across standardized tasks — including reasoning, coding, summarization, and factual recall — and visualizes the results in an interactive Plotly dashboard.
+A systematic benchmarking framework that evaluates and compares multiple LLMs (GPT-6.1 Terra, Claude Sonnet 5.6, Gemini 3.8 Flash) across standardized tasks — including reasoning, coding, summarization, and factual recall — and visualizes the results in an interactive Plotly dashboard.
 
 ## Learning Objectives
 - Design a provider-agnostic LLM evaluation harness
@@ -18,7 +18,7 @@ A systematic benchmarking framework that evaluates and compares multiple LLMs (G
 - Basic understanding of NLP evaluation metrics
 
 ## Tech Stack
-- `openai`: GPT-4o API client (`gpt-4o` shuts down 14 Jan 2027 — switch `call_openai` to `gpt-6-luna` after that; see [Stack Watch](../../11_Recent_Topics/stack_watch.md#model-id-migration-table-what-to-change-in-your-code))
+- `openai`: OpenAI API client (GPT-6.1 Terra)
 - `anthropic`: Claude Sonnet 5.6 API client
 - `google-generativeai`: Gemini API client (legacy SDK — Google's current SDK is `google-genai`; port `call_gemini` if the legacy package stops working for you)
 - `pandas`: results aggregation and analysis
@@ -53,7 +53,7 @@ class LLMResponse:
 
 # Cost per 1M tokens (input / output) — update as pricing changes
 PRICING = {
-    "gpt-4o":                     (5.00,  15.00),
+    "gpt-6.1-terra":     (1.00,   5.00),
     "claude-sonnet-5-6": (2.00,  10.00),
     "gemini-3.8-flash":  (1.50,   7.50),   # list price from 1 Jan 2027
 }
@@ -64,21 +64,21 @@ def compute_cost(model: str, input_tokens: int, output_tokens: int) -> float:
     in_price, out_price = PRICING[model]
     return (input_tokens * in_price + output_tokens * out_price) / 1_000_000
 
-print("Providers: OpenAI GPT-4o | Anthropic Claude Sonnet 5.6 | Google Gemini 3.8 Flash")
+print("Providers: OpenAI GPT-6.1 Terra | Anthropic Claude Sonnet 5.6 | Google Gemini 3.8 Flash")
 print("Metrics tracked: latency, input/output tokens, cost, response quality")
 ```
 
 ### Step 2: Provider Clients with Uniform Interface
 ```python
-def call_openai(prompt: str, model: str = "gpt-4o", max_tokens: int = 512) -> LLMResponse:
+def call_openai(prompt: str, model: str = "gpt-6.1-terra", max_tokens: int = 512) -> LLMResponse:
     """Call OpenAI and record timing and token usage."""
     client = openai.OpenAI(api_key=os.environ["OPENAI_API_KEY"])
     start = time.perf_counter()
     try:
-        resp = client.chat.completions.create(
+        resp = client.chat.completions.create(reasoning_effort='none',
             model=model,
             messages=[{"role": "user", "content": prompt}],
-            max_tokens=max_tokens,
+            max_completion_tokens=max_tokens,
         )
         latency = (time.perf_counter() - start) * 1000
         in_tok = resp.usage.prompt_tokens
@@ -186,7 +186,7 @@ import pandas as pd
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 PROVIDERS = [
-    ("gpt-4o",                     call_openai),
+    ("gpt-6.1-terra",                     call_openai),
     ("claude-sonnet-5-6", call_claude),
     ("gemini-3.8-flash",  call_gemini),
 ]
@@ -305,7 +305,7 @@ print("Plotly dashboard created. Open benchmark_report.html to explore.")
 - Summary table showing which model wins each category
 
 ## Stretch Goals
-- [ ] **LLM-as-judge scoring:** For tasks without a reference answer (creative writing, open-ended Q&A), use GPT-4o itself as a judge: send both responses and ask it to rate each 1-10 with justification, then aggregate scores across multiple judge calls to reduce variance
+- [ ] **LLM-as-judge scoring:** For tasks without a reference answer (creative writing, open-ended Q&A), use a stronger model (for example GPT-6.2 Sol or Claude Opus 5.6) as a judge: send both responses and ask it to rate each 1-10 with justification, then aggregate scores across multiple judge calls to reduce variance
 - [ ] **Streaming throughput test:** Measure tokens-per-second for streaming responses by timing the first token latency vs. full response time; create a dedicated streaming benchmark category and add it to the dashboard
 - [ ] **Regression tracking:** Save each benchmark run to a timestamped JSONL file, then add a fifth dashboard panel that plots quality and cost trends over time so you can detect when a provider silently degrades
 

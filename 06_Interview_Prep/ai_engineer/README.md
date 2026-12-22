@@ -154,8 +154,8 @@ client = OpenAI()
 
 complaint = "I ordered the blue shirt 3 weeks ago and it still hasn't arrived. The tracking says it's been in Memphis for 10 days. I'm very frustrated!"
 
-response = client.chat.completions.create(
-    model="gpt-4o",
+response = client.chat.completions.create(reasoning_effort='none',
+    model="gpt-6.1-terra",
     response_format={"type": "json_object"},
     messages=[
         {"role": "system", "content": "You are a customer service specialist. Return JSON only."},
@@ -214,15 +214,15 @@ def answer_question(question: str, vectorstore, k: int = 4) -> str:
 
     # Generate answer
     client = OpenAI()
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
+    response = client.chat.completions.create(reasoning_effort='none',
+        model="gpt-6-luna",
         messages=[
             {"role": "system", "content": "Answer based only on the provided context. "
              "If unsure, say 'I don't know based on the available documents.'"},
             {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"}
         ],
         temperature=0,
-        max_tokens=500,
+        max_completion_tokens=500,
     )
     return response.choices[0].message.content
 

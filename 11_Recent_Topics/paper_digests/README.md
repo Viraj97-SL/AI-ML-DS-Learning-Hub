@@ -2,7 +2,7 @@
 
 # 📚 Paper Digests
 
-### 14 Must-Know Papers and Specs for AI/ML Practitioners (2023–2026)
+### 16 Must-Know Papers, Specs and Roundups for AI/ML Practitioners (2023–2026)
 
 [![Updated](https://img.shields.io/badge/Updated-December%202026-red?style=for-the-badge)](.)
 
@@ -47,6 +47,15 @@
 |-------|--------|-------------|--------|
 | **Nemotron-Cascade** | 2512.13607 · NeurIPS 2026 Best Paper | Cascaded, domain-by-domain RL; a 14B reasoner that beats its teacher | [→ Read](nemotron_cascade.md) |
 | **Claude Fable 5** | Anthropic, Jun 2026 (updated for Fable 5.2) | Frontier reasoning model; adaptive thinking and effort | [→ Read](claude_fable_5.md) |
+
+## Late-2026 Roundups
+
+Multi-paper digests covering the conversations that defined August – December 2026.
+
+| Digest | Sources | Key Concept | Digest |
+|--------|---------|-------------|--------|
+| **Agent Memory in Late 2026** | Leto · WikiTrace · IMPRINT · AMM · Always-On Agents | Judge memory by utility, link lessons to evidence, govern durable state | [→ Read](agent_memory_2026.md) |
+| **Benchmark Saturation** | OpenAI SWE-bench post · SWE-Bench Pro Verified · two validity studies | Why pass/fail leaderboards stopped ranking coding agents | [→ Read](benchmark_saturation_2026.md) |
 
 ---
 

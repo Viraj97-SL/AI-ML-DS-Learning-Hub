@@ -6,7 +6,7 @@ This section contains standalone notebooks and projects that you can use to prac
 
 ---
 
-> **Model IDs — read before running (December 2026):** Claude examples in these labs use the current Claude 5 model IDs. **OpenAI examples still use `gpt-4o` / `gpt-4o-mini`, which OpenAI shuts down on 14 January 2027** (vendor-named replacement: `gpt-6-luna`). The swap is not always a one-word change: GPT-6 models reason by default, so remove `temperature` / `top_p`, and move tool-calling code to the Responses API. See the [Model ID Migration Table](../11_Recent_Topics/stack_watch.md#model-id-migration-table-what-to-change-in-your-code) for exact steps.
+> **Model IDs (updated 22 December 2026):** Examples in these labs use current model IDs — Claude 5 (`claude-sonnet-5-6`, `claude-haiku-5-5`, …) and GPT-6 (`gpt-6-luna`, `gpt-6.1-terra`). OpenAI Chat Completions calls pass `reasoning_effort='none'` so that `temperature` and tool calling keep behaving the way the lessons describe. The OpenAI changes follow OpenAI's published migration guidance but **were not executed against the live API** — if a cell fails, start with the [migration guides](../11_Recent_Topics/migration_guides/README.md) and please open an issue.
 
 ---
 
@@ -67,6 +67,7 @@ jupyter lab
 | [04_hypothesis_testing_ab_testing.ipynb](notebooks/04_hypothesis_testing_ab_testing.ipynb) | Full A/B test design + analysis | 3-4 hrs | DS |
 | [19_transformer_from_scratch.ipynb](notebooks/19_transformer_from_scratch.ipynb) | Build transformer in PyTorch | 4-6 hrs | MLE |
 | [20_llm_eval_framework.ipynb](notebooks/20_llm_eval_framework.ipynb) | Build custom LLM evaluation suite | 3-4 hrs | AIE |
+| [21_model_migration_regression_eval.ipynb](notebooks/21_model_migration_regression_eval.ipynb) | Regression-test a model swap: golden set, comparison, release gate (runs offline) | 2-3 hrs | AIE |
 
 ---
 

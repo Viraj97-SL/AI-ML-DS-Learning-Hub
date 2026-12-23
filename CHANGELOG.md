@@ -6,6 +6,13 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 
 ---
 
+## [Unreleased]
+
+### Added
+- `03_AI_Engineer/intermediate/08_model_context_protocol_mcp_in_practice_building_local_tool_s.ipynb` — Model Context Protocol (MCP) in Practice: Building Local Tool Servers and Clients
+
+---
+
 ## [3.3.0] - 2026-12
 
 ### Added

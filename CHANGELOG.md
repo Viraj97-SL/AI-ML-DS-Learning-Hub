@@ -6,6 +6,13 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 
 ---
 
+## [Unreleased]
+
+### Added
+- `03_AI_Engineer/intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb` — Agent Security: Zero Trust Architecture, Tool Sandboxing & Permission Boundaries
+
+---
+
 ## [3.3.0] - 2026-12
 
 ### Added

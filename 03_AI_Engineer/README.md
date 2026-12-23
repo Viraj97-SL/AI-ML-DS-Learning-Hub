@@ -104,6 +104,7 @@ PHASE 4: Expert (Ongoing)
 | 11-12 | LlamaIndex | [LlamaIndex Guide](intermediate/05_llamaindex.ipynb) | Complex document QA |
 | 13-14 | AI Evaluation | [Eval Guide](intermediate/06_ai_evaluation.ipynb) | Build eval suite |
 | 15-16 | Production AI Systems | [Production Guide](intermediate/07_production_ai.ipynb) | Prod-ready AI service |
+| — | Agent Security: Zero Trust Architecture, Tool Sandboxing & Permission Boundaries | [Agent Security: Zero Trust Architecture, Tool Sandboxing & Permission Boundaries](intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb) | — |
 
 **[→ Start Intermediate Phase](intermediate/)**
 

@@ -122,6 +122,7 @@
 - [ ] [LlamaIndex for Complex Document QA](03_AI_Engineer/intermediate/05_llamaindex.ipynb)
 - [ ] [Evaluating AI Systems](03_AI_Engineer/intermediate/06_ai_evaluation.ipynb)
 - [ ] [Production AI Systems](03_AI_Engineer/intermediate/07_production_ai.ipynb)
+- [ ] [Agent Security: Zero Trust Architecture, Tool Sandboxing & Permission Boundaries](03_AI_Engineer/intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb)
 - [ ] Completed at least 1 intermediate mini-project
 
 ### Advanced

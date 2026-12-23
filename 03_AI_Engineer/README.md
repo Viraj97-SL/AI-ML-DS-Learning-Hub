@@ -104,6 +104,7 @@ PHASE 4: Expert (Ongoing)
 | 11-12 | LlamaIndex | [LlamaIndex Guide](intermediate/05_llamaindex.ipynb) | Complex document QA |
 | 13-14 | AI Evaluation | [Eval Guide](intermediate/06_ai_evaluation.ipynb) | Build eval suite |
 | 15-16 | Production AI Systems | [Production Guide](intermediate/07_production_ai.ipynb) | Prod-ready AI service |
+| — | Model Context Protocol (MCP) in Practice: Building Client-Server Tool Interfaces | [Model Context Protocol (MCP) in Practice: Building Client-Server Tool Interfaces](intermediate/08_model_context_protocol_mcp_in_practice_building_client_serve.ipynb) | — |
 
 **[→ Start Intermediate Phase](intermediate/)**
 

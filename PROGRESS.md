@@ -122,6 +122,7 @@
 - [ ] [LlamaIndex for Complex Document QA](03_AI_Engineer/intermediate/05_llamaindex.ipynb)
 - [ ] [Evaluating AI Systems](03_AI_Engineer/intermediate/06_ai_evaluation.ipynb)
 - [ ] [Production AI Systems](03_AI_Engineer/intermediate/07_production_ai.ipynb)
+- [ ] [Model Context Protocol (MCP) in Practice: Building Client-Server Tool Interfaces](03_AI_Engineer/intermediate/08_model_context_protocol_mcp_in_practice_building_client_serve.ipynb)
 - [ ] Completed at least 1 intermediate mini-project
 
 ### Advanced

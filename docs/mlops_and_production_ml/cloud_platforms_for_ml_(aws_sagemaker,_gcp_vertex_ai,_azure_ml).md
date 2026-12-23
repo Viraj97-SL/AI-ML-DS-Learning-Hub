@@ -28,7 +28,6 @@ MLOps (Machine Learning Operations) is the practice of applying DevOps principle
 
 ##### Case Studies & Systems
 
-*   [Components of a Production ML System Using Only Python](https://mlops.community/a-production-ml-system-using-only-python/) - A practical article demonstrating how to build the basic components of an ML system with Python.
 *   [Implementation of MLOps for Deep Learning in Industry](https://www.geeksforgeeks.org/machine-learning/implementation-of-mlops-for-deep-learning-in-industry-case-studies/) - An overview of how MLOps is applied to deep learning projects in real-world industry settings.
 
 #### Projects/Exercises

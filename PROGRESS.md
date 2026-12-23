@@ -124,6 +124,7 @@
 - [ ] [LlamaIndex for Complex Document QA](03_AI_Engineer/intermediate/05_llamaindex.ipynb)
 - [ ] [Evaluating AI Systems](03_AI_Engineer/intermediate/06_ai_evaluation.ipynb)
 - [ ] [Production AI Systems](03_AI_Engineer/intermediate/07_production_ai.ipynb)
+- [ ] [Agentic Workflows: Routing, Orchestration, and Cost-Quality Control](03_AI_Engineer/intermediate/11_agentic_workflows_routing_orchestration_and_cost_quality_con.ipynb)
 - [ ] [Agent Security: Zero Trust Architecture, Tool Sandboxing & Permission Boundaries](03_AI_Engineer/intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb)
 - [ ] [Model Context Protocol (MCP) in Practice: Building Local Tool Servers and Clients](03_AI_Engineer/intermediate/08_model_context_protocol_mcp_in_practice_building_local_tool_s.ipynb)
 - [ ] Completed at least 1 intermediate mini-project

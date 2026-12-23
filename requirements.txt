@@ -25,6 +25,7 @@ transformers>=5.0.0  # fine-tuning examples use warmup_steps=<ratio>, which 4.x 
 datasets>=2.13.0
 sentence-transformers>=2.2.0
 tokenizers>=0.13.0
+spacy>=3.8
 
 # LLM & AI Engineering
 openai>=1.60.0  # reasoning_effort and max_completion_tokens
@@ -56,6 +57,7 @@ nbformat>=5.9.0
 
 # Utilities
 python-dotenv>=1.0.0
+pyyaml>=6.0
 tqdm>=4.65.0
 pydantic>=2.0.0
 rich>=13.0.0

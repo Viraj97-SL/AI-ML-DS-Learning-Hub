@@ -58,7 +58,7 @@
 | **MNIST** | 70K images | Classification | `torchvision.datasets` | Handwritten digit recognition |
 | **Fashion-MNIST** | 70K images | Classification | `torchvision.datasets` | Clothing item classification |
 | **CIFAR-10/100** | 60K images | Classification | `torchvision.datasets` | 10/100 class image recognition |
-| **ImageNet** | 1.2M images | Classification | [image-net.org](https://image-net.org/) | The benchmark for CV |
+| **ImageNet** | 1.2M images | Classification | [Hugging Face](https://huggingface.co/datasets/ILSVRC/imagenet-1k) | The benchmark for CV |
 | **COCO** | 200K images | Detection, segmentation | [cocodataset.org](https://cocodataset.org/) | Object detection standard |
 | **Open Images V7** | 9M images | Detection, segmentation | [Google](https://storage.googleapis.com/openimages/web/index.html) | Largest multi-label dataset |
 | **Chest X-Ray** | 108K images | Medical classification | [Kaggle](https://www.kaggle.com/datasets/nih-chest-xrays/data) | Pneumonia detection |

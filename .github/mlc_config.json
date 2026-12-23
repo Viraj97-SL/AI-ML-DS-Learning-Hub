@@ -23,6 +23,9 @@
     },
     {
       "pattern": "^https://ai.plainenglish.io"
+    },
+    {
+      "pattern": "^https://professional.mit.edu"
     }
   ],
   "timeout": "20s",

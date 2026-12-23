@@ -26,7 +26,6 @@ A curated list of resources to help you get started and build a solid foundation
 *   **Python for Data Engineering**
     *   [Python Essentials for Data Engineers](https://www.startdataengineering.com/post/python-for-de/) - A guide to the specific Python concepts you need for data engineering tasks.
     *   [Data Engineering with Python: 4 Libraries + 5 Code Examples](https://dagster.io/guides/data-engineering-with-python-4-libraries-5-code-examples) - An overview of key Python libraries for DE.
-    *   [Data Wrangling using Python](https://www.ijrte.org/wp-content/uploads/papers/v8i2S11/B14270982S1119.pdf) (PDF) - A research paper on data cleaning and transformation techniques.
     *   [Data Engineering in Python with Polars](https://www.youtube.com/watch?v=2Ohg8eKp5gE) (YouTube) - An introduction to Polars, a fast alternative to the pandas library.
 *   **Data Warehousing**
     *   [Learn Snowflake – Full 1-Hour Crash Course for Complete Beginners](https://www.youtube.com/watch?v=2t-ls6ekA8E) (YouTube) - A practical tutorial on using the popular cloud data platform.

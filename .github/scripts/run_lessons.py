@@ -45,7 +45,8 @@ DISTRIBUTIONS = {
     "pydantic_settings": "pydantic-settings", "presidio_analyzer": "presidio-analyzer",
     "presidio_anonymizer": "presidio-anonymizer", "rouge_score": "rouge-score",
     "huggingface_hub": "huggingface-hub", "prometheus_client": "prometheus-client",
-    "psycopg2": "psycopg2-binary",
+    "psycopg2": "psycopg2-binary", "fitz": "pymupdf", "umap": "umap-learn",
+    "skimage": "scikit-image",
 }  # fmt: skip
 _REQUIREMENT = re.compile(
     r"([A-Za-z0-9][A-Za-z0-9._-]*)(\[[A-Za-z0-9,._-]+\])?"

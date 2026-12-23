@@ -1,0 +1,60 @@
+# Runs the notebooks a pull request changes. The code is untrusted: keep the
+# token read-only, add no secrets, and never use pull_request_target.
+name: Run lessons
+
+on:
+  pull_request:
+    paths:
+      - "**.ipynb"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: run-lessons-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    name: Run changed notebooks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install the notebook runner
+        run: >-
+          python -I -m pip install --no-cache-dir
+          nbclient==0.11.0 nbformat==5.11.1 ipykernel==7.4.0
+
+      - name: Run changed notebooks
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Use the scripts from the base branch, so a pull request cannot replace them.
+          mkdir -p "$RUNNER_TEMP/scripts"
+          for name in run_lessons.py key_gate.py; do
+            git show "$BASE_SHA:.github/scripts/$name" > "$RUNNER_TEMP/scripts/$name"
+          done
+          python -I "$RUNNER_TEMP/scripts/run_lessons.py" --base "$BASE_SHA" --head "$HEAD_SHA" \
+            --out "$RUNNER_TEMP/lesson-results/results.json"
+
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lesson-run-results
+          path: ${{ runner.temp }}/lesson-results/results.json
+          if-no-files-found: error
+          retention-days: 90

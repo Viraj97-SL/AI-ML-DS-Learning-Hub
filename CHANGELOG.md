@@ -9,6 +9,7 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 ## [Unreleased]
 
 ### Added
+- `03_AI_Engineer/intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb`
 - `03_AI_Engineer/intermediate/08_model_context_protocol_mcp_in_practice_building_local_tool_s.ipynb`
 - `01_Data_Scientist/advanced/08_computer_vision.ipynb` (was `docs/computer_vision/`)
 - `02_ML_Engineer/advanced/07_cloud_ml_platforms.ipynb` (was `docs/mlops_and_production_ml/cloud_ml_platforms/`)

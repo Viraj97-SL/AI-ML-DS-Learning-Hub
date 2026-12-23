@@ -13,6 +13,7 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 - `02_ML_Engineer/advanced/07_cloud_ml_platforms.ipynb` (was `docs/mlops_and_production_ml/cloud_ml_platforms/`)
 
 ### Changed
+- `03_AI_Engineer/intermediate/02_langchain_deep_dive.ipynb`: outdated LangChain imports and calls replaced
 - The useful parts of six old pages moved into lessons:
   - data quality and observability: `02_ML_Engineer/intermediate/07_mlops_cicd.ipynb`
   - time series: `01_Data_Scientist/advanced/03_time_series.ipynb`

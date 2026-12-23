@@ -68,6 +68,7 @@
 - [ ] [Model Interpretability — LIME, SHAP & Partial Dependence](01_Data_Scientist/advanced/06_model_interpretability.ipynb)
 - [ ] [Causal Inference — Beyond Correlation](01_Data_Scientist/advanced/07_causal_inference.ipynb)
 - [ ] [Computer Vision](01_Data_Scientist/advanced/08_computer_vision.ipynb)
+- [ ] [Reinforcement Learning Fundamentals: MDPs, Q-Learning, and Policy Gradients](01_Data_Scientist/advanced/09_reinforcement_learning_fundamentals_mdps_q_learning_and_poli.ipynb)
 - [ ] Built and published a capstone project
 
 ---

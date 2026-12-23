@@ -16,6 +16,7 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 - `03_AI_Engineer/intermediate/08_model_context_protocol_mcp_in_practice_building_local_tool_s.ipynb`
 - `01_Data_Scientist/advanced/08_computer_vision.ipynb` (was `docs/computer_vision/`)
 - `02_ML_Engineer/advanced/07_cloud_ml_platforms.ipynb` (was `docs/mlops_and_production_ml/cloud_ml_platforms/`)
+- `01_Data_Scientist/advanced/09_reinforcement_learning_fundamentals_mdps_q_learning_and_poli.ipynb` — Reinforcement Learning Fundamentals: MDPs, Q-Learning, and Policy Gradients
 
 ### Changed
 - `03_AI_Engineer/intermediate/02_langchain_deep_dive.ipynb`: outdated LangChain imports and calls replaced

@@ -105,6 +105,9 @@ PHASE 4: Expert (Ongoing)
 | 13-14 | AI Evaluation | [Eval Guide](intermediate/06_ai_evaluation.ipynb) | Build eval suite |
 | 15-16 | Production AI Systems | [Production Guide](intermediate/07_production_ai.ipynb) | Prod-ready AI service |
 | — | Context Window Management & Compaction for Long-Running Agents | [Context Window Management & Compaction for Long-Running Agents](intermediate/09_context_window_management_and_compaction_for_long_running_ag.ipynb) | — |
+| — | Agentic Workflows: Routing, Orchestration, and Cost-Quality Control | [Agentic Workflows: Routing, Orchestration, and Cost-Quality Control](intermediate/11_agentic_workflows_routing_orchestration_and_cost_quality_con.ipynb) | — |
+| — | Agent Security: Zero Trust Architecture, Tool Sandboxing & Permission Boundaries | [Agent Security: Zero Trust Architecture, Tool Sandboxing & Permission Boundaries](intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb) | — |
+| — | Model Context Protocol (MCP) in Practice: Building Local Tool Servers and Clients | [Model Context Protocol (MCP) in Practice: Building Local Tool Servers and Clients](intermediate/08_model_context_protocol_mcp_in_practice_building_local_tool_s.ipynb) | — |
 
 **[→ Start Intermediate Phase](intermediate/)**
 

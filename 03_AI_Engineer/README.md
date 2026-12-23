@@ -104,10 +104,10 @@ PHASE 4: Expert (Ongoing)
 | 11-12 | LlamaIndex | [LlamaIndex Guide](intermediate/05_llamaindex.ipynb) | Complex document QA |
 | 13-14 | AI Evaluation | [Eval Guide](intermediate/06_ai_evaluation.ipynb) | Build eval suite |
 | 15-16 | Production AI Systems | [Production Guide](intermediate/07_production_ai.ipynb) | Prod-ready AI service |
-| — | Model Context Protocol (MCP) in Practice: Building Local Tool Servers and Clients | [Model Context Protocol (MCP) in Practice: Building Local Tool Servers and Clients](intermediate/08_model_context_protocol_mcp_in_practice_building_local_tool_s.ipynb) | — |
-| — | Context Window Management & Compaction for Long-Running Agents | [Context Window Management & Compaction for Long-Running Agents](intermediate/09_context_window_management_and_compaction_for_long_running_ag.ipynb) | — |
-| — | Agent Security: Zero Trust Architecture, Tool Sandboxing & Permission Boundaries | [Agent Security: Zero Trust Architecture, Tool Sandboxing & Permission Boundaries](intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb) | — |
-| — | Agentic Workflows: Routing, Orchestration, and Cost-Quality Control | [Agentic Workflows: Routing, Orchestration, and Cost-Quality Control](intermediate/11_agentic_workflows_routing_orchestration_and_cost_quality_con.ipynb) | — |
+| Extra | Model Context Protocol (MCP) | [MCP Guide](intermediate/08_model_context_protocol_mcp_in_practice_building_local_tool_s.ipynb) | Build a local tool server and client |
+| Extra | Context Compaction for Agents | [Context Compaction Guide](intermediate/09_context_window_management_and_compaction_for_long_running_ag.ipynb) | Keep a long-running agent inside a token budget |
+| Extra | Agent Security | [Agent Security Guide](intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb) | Add policy checks and approvals to agent tools |
+| Extra | Agentic Workflows | [Agentic Workflows Guide](intermediate/11_agentic_workflows_routing_orchestration_and_cost_quality_con.ipynb) | Compare three workflow designs on cost and coverage |
 
 **[→ Start Intermediate Phase](intermediate/)**
 
@@ -129,6 +129,7 @@ PHASE 4: Expert (Ongoing)
 | 16-18 | Custom LLM Evaluation | [Advanced Evals](advanced/06_advanced_evals.ipynb) | Custom eval framework |
 | 18 | Reasoning Control and Model Migration | [Adaptive Thinking and Effort](advanced/08_adaptive_thinking_and_effort.ipynb) · [Migration Regression Lab](../05_Hands_On_Labs/notebooks/21_model_migration_regression_eval.ipynb) | Effort router + release gate |
 | 19-21 | AI Product Case Studies | Case Studies (find and analyze 3 public post-mortems) | Analyze + present |
+| Extra | Reasoning Models | [Reasoning Models Guide](advanced/07_reasoning_models.ipynb) | Build a router that picks a reasoning or a standard model |
 
 **[→ Start Advanced Phase](advanced/)**
 

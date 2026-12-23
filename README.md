@@ -30,6 +30,10 @@
 
 | Addition | Description |
 |----------|-------------|
+| **🆕 AI Engineer: four agent lessons** | [Model Context Protocol](03_AI_Engineer/intermediate/08_model_context_protocol_mcp_in_practice_building_local_tool_s.ipynb), [context compaction](03_AI_Engineer/intermediate/09_context_window_management_and_compaction_for_long_running_ag.ipynb), [agent security](03_AI_Engineer/intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb) and [agentic workflows](03_AI_Engineer/intermediate/11_agentic_workflows_routing_orchestration_and_cost_quality_con.ipynb). They run offline, without an API key. |
+| **🆕 ML Engineer: two lessons** | [Job queues for ML systems](02_ML_Engineer/advanced/08_distributed_job_processing_and_asynchronous_task_queues_for.ipynb) and [cloud ML platforms](02_ML_Engineer/advanced/07_cloud_ml_platforms.ipynb). |
+| **🆕 Data Scientist: two lessons** | [Reinforcement learning](01_Data_Scientist/advanced/09_reinforcement_learning_fundamentals_mdps_q_learning_and_poli.ipynb) and [computer vision](01_Data_Scientist/advanced/08_computer_vision.ipynb). |
+| **LangChain lesson repaired** | [LangChain Deep Dive](03_AI_Engineer/intermediate/02_langchain_deep_dive.ipynb) no longer uses outdated imports and calls. |
 | **December 2026 model landscape** | [Stack Watch](11_Recent_Topics/stack_watch.md) rewritten with the Claude 5, GPT-6 and Gemini 4 families — API IDs, prices and context windows taken from the vendors' own pages. |
 | **Model ID migration table** | [What to change in your code](11_Recent_Topics/stack_watch.md#model-id-migration-table-what-to-change-in-your-code): shutdown dates and replacements for `gpt-4o`, `o3`, Claude 3.x/4.x and Gemini 2.5, plus the API gotchas (adaptive thinking, effort levels, removed `temperature`). |
 | **🆕 Migration Guides (new folder)** | [11_Recent_Topics/migration_guides/](11_Recent_Topics/migration_guides/) — a provider-neutral migration playbook plus step-by-step guides for [OpenAI GPT-4o → GPT-6](11_Recent_Topics/migration_guides/openai_gpt4o_to_gpt6.md), [Claude 3.x/4.x → Claude 5](11_Recent_Topics/migration_guides/claude_4x_to_5x.md) and [Gemini → Gemini 4](11_Recent_Topics/migration_guides/gemini_to_gemini4.md). |
@@ -80,7 +84,7 @@ The internet is full of scattered tutorials. This repo is different:
 - **Hands-on first** - learn by building real projects, not just watching videos
 - **Industry-aligned** - skills and stacks that companies actually hire for (2025-2026)
 - **Free** - 95% of resources linked are free or open-source
-- **Autonomously Updated** - Managed by AI to ensure the content never goes stale
+- **Updated weekly** - [RepoSentinel](https://github.com/viraj97-sl/reposentinel) proposes lessons, and a person reviews each one before it is added
 
 ---
 
@@ -135,7 +139,7 @@ The internet is full of scattered tutorials. This repo is different:
 |-------|--------|----------------------|
 | [Beginner](01_Data_Scientist/beginner/) | Python, SQL, Statistics, EDA | 2-3 months |
 | [Intermediate](01_Data_Scientist/intermediate/) | ML Algorithms, Feature Engineering, Visualization | 3-4 months |
-| [Advanced](01_Data_Scientist/advanced/) | Deep Learning, NLP, Time Series, A/B Testing | 4-6 months |
+| [Advanced](01_Data_Scientist/advanced/) | Deep Learning, NLP, Computer Vision, Time Series, A/B Testing, Reinforcement Learning | 4-6 months |
 | [Projects](01_Data_Scientist/projects/) | End-to-end capstone projects | Ongoing |
 
 **[→ Start Data Scientist Track](01_Data_Scientist/README.md)**
@@ -149,7 +153,7 @@ The internet is full of scattered tutorials. This repo is different:
 |-------|--------|----------------------|
 | [Beginner](02_ML_Engineer/beginner/) | Python, Git, Docker, ML Basics | 2-3 months |
 | [Intermediate](02_ML_Engineer/intermediate/) | MLflow, Feature Stores, Model APIs | 3-4 months |
-| [Advanced](02_ML_Engineer/advanced/) | Kubernetes, Spark, LLM Fine-tuning, Ray | 4-6 months |
+| [Advanced](02_ML_Engineer/advanced/) | Kubernetes, Distributed Training, LLM Fine-tuning, Cloud ML, Job Queues | 4-6 months |
 | [Projects](02_ML_Engineer/projects/) | Production ML pipelines | Ongoing |
 
 **[→ Start ML Engineer Track](02_ML_Engineer/README.md)**
@@ -162,7 +166,7 @@ The internet is full of scattered tutorials. This repo is different:
 | Phase | Topics | Duration (self-paced) |
 |-------|--------|----------------------|
 | [Beginner](03_AI_Engineer/beginner/) | Python, APIs, Prompt Engineering | 1-2 months |
-| [Intermediate](03_AI_Engineer/intermediate/) | RAG, LangChain, Vector DBs, Agents | 2-3 months |
+| [Intermediate](03_AI_Engineer/intermediate/) | RAG, LangChain, Vector DBs, Agents, MCP, Agent Security | 2-3 months |
 | [Advanced](03_AI_Engineer/advanced/) | Fine-tuning, Multi-agent systems, Evals | 3-5 months |
 | [Projects](03_AI_Engineer/projects/) | AI-powered apps & agents | Ongoing |
 
@@ -222,18 +226,17 @@ Keep up with the bleeding edge. AI/ML moves fast, and this section tracks what i
 
 ---
 
-## 🤖 RepoSentinel: The Autonomous Maintainer
+## 🤖 RepoSentinel: The Weekly Lesson Builder
 
-This repository is kept fresh, well-organized, and continuously improving by **[RepoSentinel](https://github.com/viraj97-sl/reposentinel)** - an autonomous multi-agent system.
+**[RepoSentinel](https://github.com/viraj97-sl/reposentinel)** helps to keep this hub current. Once a week it proposes one lesson:
 
-Instead of relying solely on manual updates, RepoSentinel runs a continuous pipeline to:
-1. **Analyze** the repo against a curated DS/ML/AI topic taxonomy to identify content gaps and stale material.
-2. **Scout** the web (arXiv, YouTube, GitHub, Tavily) for high-quality, up-to-date resources.
-3. **Synthesize** updates by merging new findings directly into our existing Markdown files.
-4. **Validate** via a strict 5-check quality gate (formatting, link validity, syntax, deduplication, and completeness).
-5. **Publish** approved changes autonomously via Pull Requests.
+1. **Choose:** it maps the existing lessons and picks a missing topic, or improves the lesson that already covers it.
+2. **Research:** it reads full sources from the web and arXiv, and keeps only claims that it can quote from them.
+3. **Write and review:** it writes a complete notebook, and a separate reviewer checks what the lesson promises against its code.
+4. **Test:** GitHub Actions runs the notebook. If some cells need an API key, the pull request says so.
+5. **Propose:** it opens one pull request. **A person reads it and decides whether to merge it.**
 
-Thanks to RepoSentinel's cross-run memory and self-improvement loop, this Learning Hub evolves at the speed of the AI industry itself.
+Found a mistake in a lesson? Please [open an issue](https://github.com/viraj97-sl/ai-ml-ds-learning-hub/issues).
 
 ---
 
@@ -285,7 +288,7 @@ Use the skill badge system to track your journey:
 
 ## Contributing
 
-This is a living document. Contributions are warmly welcomed alongside RepoSentinel's automated updates!
+This is a living document. Contributions are warmly welcomed alongside RepoSentinel's weekly lessons!
 
 - Found a broken link? Open an issue.
 - Have a better resource? Submit a PR.

@@ -67,6 +67,7 @@
 - [ ] [Bayesian Statistics with PyMC](01_Data_Scientist/advanced/05_bayesian_statistics.ipynb)
 - [ ] [Model Interpretability — LIME, SHAP & Partial Dependence](01_Data_Scientist/advanced/06_model_interpretability.ipynb)
 - [ ] [Causal Inference — Beyond Correlation](01_Data_Scientist/advanced/07_causal_inference.ipynb)
+- [ ] [Computer Vision Fundamentals: CNN Architectures, Transfer Learning, and Object Localization](01_Data_Scientist/advanced/08_computer_vision_fundamentals_cnn_architectures_transfer_lear.ipynb)
 - [ ] Built and published a capstone project
 
 ---

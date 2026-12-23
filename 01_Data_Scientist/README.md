@@ -132,11 +132,12 @@ Before starting this track, make sure you have:
 ### What You'll Learn
 1. Deep Learning fundamentals
 2. Natural Language Processing
-3. Computer Vision (overview)
+3. Computer Vision
 4. Time Series analysis
 5. Bayesian Statistics
 6. Causal Inference and A/B Testing
 7. Model interpretability (XAI)
+8. Reinforcement Learning (extra)
 
 ### Learning Path
 
@@ -150,7 +151,7 @@ Before starting this track, make sure you have:
 | 16-18 | Model Interpretability | [XAI Guide](advanced/06_model_interpretability.ipynb) | Explain black-box model |
 | 19-21 | Causal Inference | [Causality Guide](advanced/07_causal_inference.ipynb) | Propensity score matching |
 | 22-24 | Computer Vision | [Computer Vision Guide](advanced/08_computer_vision.ipynb) | Train a CNN from scratch on digits |
-| — | Reinforcement Learning Fundamentals: MDPs, Q-Learning, and Policy Gradients | [Reinforcement Learning Fundamentals: MDPs, Q-Learning, and Policy Gradients](advanced/09_reinforcement_learning_fundamentals_mdps_q_learning_and_poli.ipynb) | — |
+| Extra | Reinforcement Learning | [Reinforcement Learning Guide](advanced/09_reinforcement_learning_fundamentals_mdps_q_learning_and_poli.ipynb) | Train Q-learning, DQN and REINFORCE agents on a gridworld |
 
 **[→ Start Advanced Phase](advanced/)**
 

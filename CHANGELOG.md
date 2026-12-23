@@ -8,8 +8,22 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 
 ## [Unreleased]
 
+### Added
+- `01_Data_Scientist/advanced/08_computer_vision.ipynb` (was `docs/computer_vision/`)
+- `02_ML_Engineer/advanced/07_cloud_ml_platforms.ipynb` (was `docs/mlops_and_production_ml/cloud_ml_platforms/`)
+
 ### Changed
-- `03_AI_Engineer/intermediate/02_langchain_deep_dive.ipynb` — deepened: Update outdated code in LangChain — Chains, LCEL, and Retrievers
+- `03_AI_Engineer/intermediate/02_langchain_deep_dive.ipynb`: outdated LangChain imports and calls replaced
+- The useful parts of six old pages moved into lessons:
+  - data quality and observability: `02_ML_Engineer/intermediate/07_mlops_cicd.ipynb`
+  - time series: `01_Data_Scientist/advanced/03_time_series.ipynb`
+  - software engineering practices: `02_ML_Engineer/beginner/01_python_swe.ipynb`
+  - evaluating generative models: `03_AI_Engineer/intermediate/06_ai_evaluation.ipynb`
+  - natural language processing: `01_Data_Scientist/advanced/02_nlp_fundamentals.ipynb`
+  - bias audit exercise: `01_Data_Scientist/advanced/06_model_interpretability.ipynb`
+
+### Removed
+- The `docs/` folder and two other pages outside the track folders: 31 pages, 23 of them only lists of links. The "Advanced Topics" menu on the website went with them.
 
 ---
 

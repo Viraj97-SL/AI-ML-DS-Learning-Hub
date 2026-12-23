@@ -6,6 +6,13 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 
 ---
 
+## [Unreleased]
+
+### Added
+- `03_AI_Engineer/intermediate/09_context_window_management_and_compaction_for_long_running_ag.ipynb` — Context Window Management & Compaction for Long-Running Agents
+
+---
+
 ## [3.3.0] - 2026-12
 
 ### Added

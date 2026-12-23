@@ -104,6 +104,7 @@ PHASE 4: Expert (Ongoing)
 | 11-12 | LlamaIndex | [LlamaIndex Guide](intermediate/05_llamaindex.ipynb) | Complex document QA |
 | 13-14 | AI Evaluation | [Eval Guide](intermediate/06_ai_evaluation.ipynb) | Build eval suite |
 | 15-16 | Production AI Systems | [Production Guide](intermediate/07_production_ai.ipynb) | Prod-ready AI service |
+| — | Context Window Management & Compaction for Long-Running Agents | [Context Window Management & Compaction for Long-Running Agents](intermediate/09_context_window_management_and_compaction_for_long_running_ag.ipynb) | — |
 
 **[→ Start Intermediate Phase](intermediate/)**
 

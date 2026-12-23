@@ -67,6 +67,7 @@
 - [ ] [Bayesian Statistics with PyMC](01_Data_Scientist/advanced/05_bayesian_statistics.ipynb)
 - [ ] [Model Interpretability — LIME, SHAP & Partial Dependence](01_Data_Scientist/advanced/06_model_interpretability.ipynb)
 - [ ] [Causal Inference — Beyond Correlation](01_Data_Scientist/advanced/07_causal_inference.ipynb)
+- [ ] [Computer Vision](01_Data_Scientist/advanced/08_computer_vision.ipynb)
 - [ ] Built and published a capstone project
 
 ---
@@ -99,6 +100,7 @@
 - [ ] [ML Platform Architecture](02_ML_Engineer/advanced/04_ml_platform_architecture.ipynb)
 - [ ] [Feature Store Architecture](02_ML_Engineer/advanced/05_feature_store_architecture.ipynb)
 - [ ] [Inference Optimization](02_ML_Engineer/advanced/06_inference_optimization.ipynb)
+- [ ] [Cloud ML Platforms](02_ML_Engineer/advanced/07_cloud_ml_platforms.ipynb)
 - [ ] Built and published a production ML pipeline project
 
 ---

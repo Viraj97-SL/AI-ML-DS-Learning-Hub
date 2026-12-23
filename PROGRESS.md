@@ -99,6 +99,7 @@
 - [ ] [ML Platform Architecture](02_ML_Engineer/advanced/04_ml_platform_architecture.ipynb)
 - [ ] [Feature Store Architecture](02_ML_Engineer/advanced/05_feature_store_architecture.ipynb)
 - [ ] [Inference Optimization](02_ML_Engineer/advanced/06_inference_optimization.ipynb)
+- [ ] [Distributed Job Processing and Asynchronous Task Queues for ML Systems](02_ML_Engineer/advanced/07_distributed_job_processing_and_asynchronous_task_queues_for.ipynb)
 - [ ] Built and published a production ML pipeline project
 
 ---

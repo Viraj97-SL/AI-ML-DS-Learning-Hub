@@ -6,6 +6,13 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 
 ---
 
+## [Unreleased]
+
+### Added
+- `02_ML_Engineer/advanced/07_distributed_job_processing_and_asynchronous_task_queues_for.ipynb` — Distributed Job Processing and Asynchronous Task Queues for ML Systems
+
+---
+
 ## [3.3.0] - 2026-12
 
 ### Added

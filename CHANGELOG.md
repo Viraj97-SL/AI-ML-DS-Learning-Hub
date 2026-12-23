@@ -6,6 +6,13 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 
 ---
 
+## [Unreleased]
+
+### Changed
+- `03_AI_Engineer/intermediate/02_langchain_deep_dive.ipynb` — deepened: Update outdated code in LangChain — Chains, LCEL, and Retrievers
+
+---
+
 ## [3.3.0] - 2026-12
 
 ### Added

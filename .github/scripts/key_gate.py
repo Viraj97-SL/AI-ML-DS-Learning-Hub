@@ -88,7 +88,7 @@ class KeyGate:
                 kept.append(statement)
             else:
                 reasons.append(reason)
-                self.missing |= bound(statement)
+                self.missing |= bound(statement) | self._left_incomplete(statement)
         if not reasons:
             return source, None
         code = ast.unparse(ast.Module(body=kept, type_ignores=[])) if kept else None
@@ -105,6 +105,12 @@ class KeyGate:
                 self.clients |= bound(statement)
         self.missing -= bound(statement)
         return None
+
+    def _left_incomplete(self, statement: ast.stmt) -> set[str]:
+        """Objects a skipped method call would have filled, such as ``store.add(...)``."""
+        calls = [n for n in _walk_now(statement) if isinstance(n, ast.Call)]
+        roots = {_chain(n.func)[0] for n in calls if isinstance(n.func, ast.Attribute)}
+        return {root for root in roots if root in self.clients}
 
     def _define(self, node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef) -> None:
         inside = [n for child in node.body for n in ast.walk(child)]

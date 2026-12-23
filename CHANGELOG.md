@@ -9,6 +9,7 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 ## [Unreleased]
 
 ### Added
+- `03_AI_Engineer/intermediate/09_context_window_management_and_compaction_for_long_running_ag.ipynb`
 - `03_AI_Engineer/intermediate/11_agentic_workflows_routing_orchestration_and_cost_quality_con.ipynb`
 - `03_AI_Engineer/intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb`
 - `03_AI_Engineer/intermediate/08_model_context_protocol_mcp_in_practice_building_local_tool_s.ipynb`

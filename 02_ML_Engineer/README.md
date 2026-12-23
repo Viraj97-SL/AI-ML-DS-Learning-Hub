@@ -108,6 +108,7 @@ PHASE 4: Advanced (3-5 months)
 | 7-9 | LLM Fine-tuning (LoRA/QLoRA) | [LLM Fine-tuning Guide](advanced/03_llm_finetuning.ipynb) | Fine-tune Llama on custom data |
 | 10-12 | ML Platform Architecture | [Platform Architecture](advanced/04_ml_platform_architecture.ipynb) | Design ML platform spec |
 | 13-15 | Inference Optimization | [Optimization Guide](advanced/06_inference_optimization.ipynb) | Reduce latency by 50% |
+| — | Distributed Job Processing and Asynchronous Task Queues for ML Systems | [Distributed Job Processing and Asynchronous Task Queues for ML Systems](advanced/08_distributed_job_processing_and_asynchronous_task_queues_for.ipynb) | — |
 | 16-18 | Cloud ML Platforms | [Cloud ML Guide](advanced/07_cloud_ml_platforms.ipynb) | Portable training script and cost estimate |
 
 **[→ Start Advanced Phase](advanced/)**

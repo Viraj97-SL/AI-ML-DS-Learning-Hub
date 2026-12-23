@@ -100,6 +100,7 @@
 - [ ] [ML Platform Architecture](02_ML_Engineer/advanced/04_ml_platform_architecture.ipynb)
 - [ ] [Feature Store Architecture](02_ML_Engineer/advanced/05_feature_store_architecture.ipynb)
 - [ ] [Inference Optimization](02_ML_Engineer/advanced/06_inference_optimization.ipynb)
+- [ ] [Distributed Job Processing and Asynchronous Task Queues for ML Systems](02_ML_Engineer/advanced/08_distributed_job_processing_and_asynchronous_task_queues_for.ipynb)
 - [ ] [Cloud ML Platforms](02_ML_Engineer/advanced/07_cloud_ml_platforms.ipynb)
 - [ ] Built and published a production ML pipeline project
 
@@ -124,10 +125,10 @@
 - [ ] [LlamaIndex for Complex Document QA](03_AI_Engineer/intermediate/05_llamaindex.ipynb)
 - [ ] [Evaluating AI Systems](03_AI_Engineer/intermediate/06_ai_evaluation.ipynb)
 - [ ] [Production AI Systems](03_AI_Engineer/intermediate/07_production_ai.ipynb)
-- [ ] [Context Window Management & Compaction for Long-Running Agents](03_AI_Engineer/intermediate/09_context_window_management_and_compaction_for_long_running_ag.ipynb)
-- [ ] [Agentic Workflows: Routing, Orchestration, and Cost-Quality Control](03_AI_Engineer/intermediate/11_agentic_workflows_routing_orchestration_and_cost_quality_con.ipynb)
-- [ ] [Agent Security: Zero Trust Architecture, Tool Sandboxing & Permission Boundaries](03_AI_Engineer/intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb)
 - [ ] [Model Context Protocol (MCP) in Practice: Building Local Tool Servers and Clients](03_AI_Engineer/intermediate/08_model_context_protocol_mcp_in_practice_building_local_tool_s.ipynb)
+- [ ] [Context Window Management & Compaction for Long-Running Agents](03_AI_Engineer/intermediate/09_context_window_management_and_compaction_for_long_running_ag.ipynb)
+- [ ] [Agent Security: Zero Trust Architecture, Tool Sandboxing & Permission Boundaries](03_AI_Engineer/intermediate/10_agent_security_zero_trust_architecture_tool_sandboxing_and_p.ipynb)
+- [ ] [Agentic Workflows: Routing, Orchestration, and Cost-Quality Control](03_AI_Engineer/intermediate/11_agentic_workflows_routing_orchestration_and_cost_quality_con.ipynb)
 - [ ] Completed at least 1 intermediate mini-project
 
 ### Advanced

@@ -122,6 +122,7 @@
 - [ ] [LlamaIndex for Complex Document QA](03_AI_Engineer/intermediate/05_llamaindex.ipynb)
 - [ ] [Evaluating AI Systems](03_AI_Engineer/intermediate/06_ai_evaluation.ipynb)
 - [ ] [Production AI Systems](03_AI_Engineer/intermediate/07_production_ai.ipynb)
+- [ ] [Agentic Workflows: Routing, Orchestration, and Cost-Quality Control](03_AI_Engineer/intermediate/11_agentic_workflows_routing_orchestration_and_cost_quality_con.ipynb)
 - [ ] Completed at least 1 intermediate mini-project
 
 ### Advanced

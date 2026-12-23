@@ -104,6 +104,7 @@ PHASE 4: Expert (Ongoing)
 | 11-12 | LlamaIndex | [LlamaIndex Guide](intermediate/05_llamaindex.ipynb) | Complex document QA |
 | 13-14 | AI Evaluation | [Eval Guide](intermediate/06_ai_evaluation.ipynb) | Build eval suite |
 | 15-16 | Production AI Systems | [Production Guide](intermediate/07_production_ai.ipynb) | Prod-ready AI service |
+| — | Agentic Workflows: Routing, Orchestration, and Cost-Quality Control | [Agentic Workflows: Routing, Orchestration, and Cost-Quality Control](intermediate/11_agentic_workflows_routing_orchestration_and_cost_quality_con.ipynb) | — |
 
 **[→ Start Intermediate Phase](intermediate/)**
 

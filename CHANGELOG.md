@@ -6,6 +6,13 @@ This project follows [Semantic Versioning](https://semver.org/). Format: `## [ve
 
 ---
 
+## [Unreleased]
+
+### Added
+- `03_AI_Engineer/intermediate/11_agentic_workflows_routing_orchestration_and_cost_quality_con.ipynb` — Agentic Workflows: Routing, Orchestration, and Cost-Quality Control
+
+---
+
 ## [3.3.0] - 2026-12
 
 ### Added

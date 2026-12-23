@@ -149,6 +149,7 @@ Before starting this track, make sure you have:
 | 13-15 | Bayesian Statistics | [Bayesian Guide](advanced/05_bayesian_statistics.ipynb) | Bayesian A/B test |
 | 16-18 | Model Interpretability | [XAI Guide](advanced/06_model_interpretability.ipynb) | Explain black-box model |
 | 19-21 | Causal Inference | [Causality Guide](advanced/07_causal_inference.ipynb) | Propensity score matching |
+| 22-24 | Computer Vision | [Computer Vision Guide](advanced/08_computer_vision.ipynb) | Train a CNN from scratch on digits |
 
 **[→ Start Advanced Phase](advanced/)**
 

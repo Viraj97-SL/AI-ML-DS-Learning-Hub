@@ -130,6 +130,7 @@ PHASE 4: Expert (Ongoing)
 | 18 | Reasoning Control and Model Migration | [Adaptive Thinking and Effort](advanced/08_adaptive_thinking_and_effort.ipynb) · [Migration Regression Lab](../05_Hands_On_Labs/notebooks/21_model_migration_regression_eval.ipynb) | Effort router + release gate |
 | 19-21 | AI Product Case Studies | Case Studies (find and analyze 3 public post-mortems) | Analyze + present |
 | Extra | Reasoning Models | [Reasoning Models Guide](advanced/07_reasoning_models.ipynb) | Build a router that picks a reasoning or a standard model |
+| — | Parameter-Efficient Fine-Tuning Beyond LoRA: Prefix Tuning, (IA)^3, and Multi-Task Adapter Serving | [Parameter-Efficient Fine-Tuning Beyond LoRA: Prefix Tuning, (IA)^3, and Multi-Task Adapter Serving](advanced/09_parameter_efficient_fine_tuning_beyond_lora_prefix_tuning_ia.ipynb) | — |
 
 **[→ Start Advanced Phase](advanced/)**
 

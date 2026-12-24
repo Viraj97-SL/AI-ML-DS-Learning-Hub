@@ -141,6 +141,7 @@
 - [ ] [Advanced LLM Evaluation Frameworks](03_AI_Engineer/advanced/06_advanced_evals.ipynb)
 - [ ] [Reasoning Models: o1, o3, DeepSeek-R1, and the Future of Test-Time Compute](03_AI_Engineer/advanced/07_reasoning_models.ipynb)
 - [ ] [Adaptive Thinking and Effort Control](03_AI_Engineer/advanced/08_adaptive_thinking_and_effort.ipynb)
+- [ ] [Parameter-Efficient Fine-Tuning Beyond LoRA: Prefix Tuning, (IA)^3, and Multi-Task Adapter Serving](03_AI_Engineer/advanced/09_parameter_efficient_fine_tuning_beyond_lora_prefix_tuning_ia.ipynb)
 - [ ] Built and published an AI-powered application
 
 ---

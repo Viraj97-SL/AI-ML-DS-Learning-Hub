@@ -103,6 +103,7 @@
 - [ ] [Inference Optimization](02_ML_Engineer/advanced/06_inference_optimization.ipynb)
 - [ ] [Distributed Job Processing and Asynchronous Task Queues for ML Systems](02_ML_Engineer/advanced/08_distributed_job_processing_and_asynchronous_task_queues_for.ipynb)
 - [ ] [Cloud ML Platforms](02_ML_Engineer/advanced/07_cloud_ml_platforms.ipynb)
+- [ ] [Speculative Decoding and Verification: Draft-Then-Verify Inference Acceleration](02_ML_Engineer/advanced/09_speculative_decoding_and_verification_draft_then_verify_infe.ipynb)
 - [ ] Built and published a production ML pipeline project
 
 ---

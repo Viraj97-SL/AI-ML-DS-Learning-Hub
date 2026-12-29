@@ -111,6 +111,7 @@ PHASE 4: Advanced (3-5 months)
 | 16-18 | Cloud ML Platforms | [Cloud ML Guide](advanced/07_cloud_ml_platforms.ipynb) | Portable training script and cost estimate |
 | Extra | Feature Store Architecture | [Feature Store Architecture](advanced/05_feature_store_architecture.ipynb) | Build a feature store with Feast |
 | Extra | Job Queues for ML Systems | [Job Queue Guide](advanced/08_distributed_job_processing_and_asynchronous_task_queues_for.ipynb) | Build a job queue that survives worker crashes |
+| — | Speculative Decoding and Verification: Draft-Then-Verify Inference Acceleration | [Speculative Decoding and Verification: Draft-Then-Verify Inference Acceleration](advanced/09_speculative_decoding_and_verification_draft_then_verify_infe.ipynb) | — |
 
 **[→ Start Advanced Phase](advanced/)**
 
